@@ -95,7 +95,7 @@ In the ``simulation_options.yaml`` file the configurations of the low level simu
             RelativeTolerance[double]: 1.0e-08
     BlockIdsInputOrOutputAndIndexesToLog: []
     PluginDirs:
-    - /lib/pysyslink_plugins/block_type_supports
+        - /lib/pysyslink_plugins/block_type_supports
     PluginConfiguration:
         BasicCppSupport/libraryPluginPath[string]: /lib/pysyslink_plugins
         BasicPythonSupport/pythonModulePaths[vector<string>]:
