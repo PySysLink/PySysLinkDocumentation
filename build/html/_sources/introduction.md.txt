@@ -2,19 +2,20 @@
 
 **PySysLink** is a modular, open source simulation framework inspired by tools like Simulink. Designed for scientific computing, control engineering, and dynamic system modeling, PySysLink lets you define and simulate complex systems using a flexible architecture powered by **C++**, **Python**, and **VSCode**.
 
-📘 **Documentation**: [https://pysyslink.readthedocs.io/en/latest/](https://pysyslink.readthedocs.io/en/latest/)
+**Documentation**: [https://pysyslink.readthedocs.io/en/latest/](https://pysyslink.readthedocs.io/en/latest/)
+
 **Github Organization**: [https://github.com/PySysLink](https://github.com/PySysLink)
 
-## 🧩 What is PySysLink?
+## What is PySysLink?
 
 PySysLink is an open and extensible alternative to proprietary simulation tools. It allows users to:
 
-- ⚙️ **Define simulation models** using a visual block editor.
-- 🔄 **Run dynamic system simulations**, model physical systems, control loops, and cyber-physical architectures in a unified simulation engine.
-- 🧱 **Create and load plug-ins** for defining new blocks with greate flexibility.
-- 🐍 **Control simulations from Python**, using high-performance bindings to the C++ core.
+- **Define simulation models** using a visual block editor.
+- **Run dynamic system simulations**, model physical systems, control loops, and cyber-physical architectures in a unified simulation engine.
+- **Create and load plug-ins** for defining new blocks with greate flexibility.
+- **Control simulations from Python**, using high-performance bindings to the C++ core.
 
-## 🚀 Key Features
+## Key Features
 
 - **Modular Architecture:** Core simulation logic is decoupled from block implementations.
 - **Plug‑In Support:** Easily add new block libraries without modifying the core engine.

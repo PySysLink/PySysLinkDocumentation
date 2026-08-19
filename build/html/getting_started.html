@@ -9,6 +9,7 @@
   <title>Getting Started &mdash; PySysLink 0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
 
   
@@ -17,6 +18,8 @@
       <script src="_static/documentation_options.js?v=2709fde1"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
       <script src="_static/collapsible-lists/js/CollapsibleLists.compressed.js?v=73120307"></script>
       <script src="_static/collapsible-lists/js/apply-collapsible-lists.js?v=660e4f45"></script>
     <script src="_static/js/theme.js"></script>
@@ -50,6 +53,7 @@
 <li class="toctree-l1 current"><a class="current reference internal" href="#">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#first-run">First run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#text-view-of-pslk-file">Text View of pslk file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#next-steps">Next steps</a></li>
 </ul>
 </li>
@@ -114,35 +118,105 @@
 <h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
 <p>Install the PySysLinkBase bundle using the release artifact for your platform.
 The bundle release provides <code class="docutils literal notranslate"><span class="pre">tar.gz</span></code>, <code class="docutils literal notranslate"><span class="pre">deb</span></code>, and <code class="docutils literal notranslate"><span class="pre">rpm</span></code> packages.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>TODO: review</p>
-<p>Add the current release URL, package names, and the exact installation
-command for each supported platform.</p>
-</div>
-<p>Create a Python environment and install the Toolkit:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
-.<span class="w"> </span>.venv/bin/activate
-python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pysyslink-toolkit
+<p>You can find the artifacts on the releases of <a class="reference external" href="https://github.com/PySysLink/PySysLinkBaseBundle">PySysLinkBaseBundle</a>.</p>
+<p>Installing PySysLinkBaseBundle in Ubuntu:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>wget<span class="w"> </span>https://github.com/PySysLink/PySysLinkBaseBundle/releases/download/v0.2.0/PySysLinkBaseBundle-0.1.0-Linux-x86_64.deb
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>./PySysLinkBaseBundle-0.1.0-Linux-x86_64.deb
+
+PySysLinkBase<span class="w"> </span>--help
+which<span class="w"> </span>PySysLinkBase
 </pre></div>
 </div>
-<p>Install the PySysLink editor extension from the VS Code Marketplace.</p>
+<p>Create a Python environment and install the Toolkit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
+<span class="nb">source</span><span class="w"> </span>venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pysyslink-toolkit
+
+pysyslink<span class="w"> </span>--help
+</pre></div>
+</div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>TODO: verify</p>
-<p>Confirm the published extension name and the minimum supported VS Code and
-Python versions.</p>
+<p>Make sure that the python interpreter <em>bin</em> folder is in <em>$PATH</em></p>
+<p>(e.g. <code class="docutils literal notranslate"><span class="pre">~/pysyslink/PySysLinkExamples/getting_started/venv/bin</span></code>)</p>
 </div>
+<p>Install the PySysLink editor extension from the VS Code Marketplace.</p>
+<img alt="_images/pysyslinkeditor_vscodemarket.png" src="_images/pysyslinkeditor_vscodemarket.png" />
 </section>
 <section id="first-run">
 <h2>First run<a class="headerlink" href="#first-run" title="Link to this heading"></a></h2>
-<p>Open a <code class="docutils literal notranslate"><span class="pre">.pslk</span></code> model in VS Code and run it from the PySysLink editor. The
-model refers to a simulation configuration and a Toolkit configuration. Those
-paths are resolved relative to the model file.</p>
-<p>For a command-line run, see <a class="reference internal" href="quickstart_toolkit.html"><span class="doc">Toolkit Quickstart</span></a>. For the editor workflow,
-see <a class="reference internal" href="quickstart_editor.html"><span class="doc">Editor Quickstart</span></a>.</p>
-<p>The model is compiled before it is simulated. The generated low-level YAML is
-an intermediate file and normally should not be edited by hand.</p>
+<p>Open an empty folder in VS Code (or one containing just the python venv with pysyslink-toolkit installed).</p>
+<p>Create a file named <code class="docutils literal notranslate"><span class="pre">model.pslk</span></code>, and open it. An editor canvas should appear:</p>
+<img alt="_images/empty_pslk.png" src="_images/empty_pslk.png" />
+<p>Generate three new files, so that your folder looks like this:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>example/
+|-- .venv/
+    |-- bin/activate
+|-- model.pslk
+|-- simulation_options.yaml
+|-- toolkit_config.yaml
+|-- init_script.py
+</pre></div>
+</div>
+<p>In the <code class="docutils literal notranslate"><span class="pre">toolkit_config.yaml</span></code> file the configuration of the high level <code class="docutils literal notranslate"><span class="pre">pysyslink-toolkit</span></code> is defined.
+On it, the paths to discover block library plugins are defined:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">plugin_paths</span><span class="p">:</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/lib/pysyslink_plugins</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Check your actual installation path with the <code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">PySysLinkBase</span></code> command. You will find the <code class="docutils literal notranslate"><span class="pre">pysyslink_plugins</span></code> folder on the <code class="docutils literal notranslate"><span class="pre">../lib</span></code> folder</p>
+<p>(e.g. <code class="docutils literal notranslate"><span class="pre">/usr/local/bin/PySysLinkBase</span></code> -&gt; <code class="docutils literal notranslate"><span class="pre">/usr/local/lib/pysyslink_plugins</span></code>)</p>
+</div>
+<p>In the <code class="docutils literal notranslate"><span class="pre">simulation_options.yaml</span></code> file the configurations of the low level simulation are defined, used by <code class="docutils literal notranslate"><span class="pre">PySysLinkBase</span></code>:</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">StartTime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">0</span>
+<span class="nt">StopTime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">5</span>
+<span class="nt">RunInNaturalTime</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">false</span>
+<span class="nt">NaturalTimeSpeedMultiplier</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1</span>
+<span class="nt">SolversConfiguration</span><span class="p">:</span>
+<span class="nt">default</span><span class="p">:</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">Type[string]</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">odeint</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">ControlledSolver[string]</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rosenbrock4_controller</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">AbsoluteTolerance[double]</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-08</span>
+<span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">RelativeTolerance[double]</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-08</span>
+<span class="nt">BlockIdsInputOrOutputAndIndexesToLog</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
+<span class="nt">PluginDirs</span><span class="p">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/lib/pysyslink_plugins/block_type_supports</span>
+<span class="nt">PluginConfiguration</span><span class="p">:</span>
+<span class="l l-Scalar l-Scalar-Plain">BasicCppSupport/libraryPluginPath[string]</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/lib/pysyslink_plugins</span>
+<span class="l l-Scalar l-Scalar-Plain">BasicPythonSupport/pythonModulePaths[vector&lt;string&gt;]</span><span class="p p-Indicator">:</span>
+<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./</span>
+<span class="nt">SaveToJson</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+<span class="nt">OutputJsonFile</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./simulation_output.json</span>
+</pre></div>
+</div>
+<p>In the <code class="docutils literal notranslate"><span class="pre">init_script.py</span></code> file variables and objects can be initialized to parametrize the high level model:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">k</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mf">2.0</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>Configure the file references on the <code class="docutils literal notranslate"><span class="pre">model.pslk</span></code> file using the file selectors on the top menu:</p>
+<img alt="_images/configure_files.png" src="_images/configure_files.png" />
+<p>Now, you should be able to click the <code class="docutils literal notranslate"><span class="pre">Refresh</span> <span class="pre">Palette</span></code> button and read the available block libraries:</p>
+<img alt="_images/block_library.png" src="_images/block_library.png" />
+<p>Drag and drop the blocks from the block palette to the canvas. Connect the blocks to each other using links.
+You can build a model, for example the one below:</p>
+<img alt="_images/quickstart_model.png" src="_images/quickstart_model.png" />
+<p>To edit the parameters of a block, double click on it:</p>
+<img alt="_images/block_parameter_editor.png" src="_images/block_parameter_editor.png" />
+<p>Run the simulation clicking the run button on the top right of the editor. This will compile the high level <code class="docutils literal notranslate"><span class="pre">model.pslk</span></code>
+file, and generate the <code class="docutils literal notranslate"><span class="pre">model_low_level_system.yaml</span></code> file, containing the low level system description. This is simulated by
+<code class="docutils literal notranslate"><span class="pre">PySysLinkBase</span></code>, and the <code class="docutils literal notranslate"><span class="pre">simulation_output.json</span></code> file will be generated, containing the output captured by <code class="docutils literal notranslate"><span class="pre">scope</span></code> or
+<code class="docutils literal notranslate"><span class="pre">display</span></code> blocks. Double click on the <code class="docutils literal notranslate"><span class="pre">scope</span></code> block to see the plot of the output:</p>
+<img alt="_images/scope_output.png" src="_images/scope_output.png" />
+</section>
+<section id="text-view-of-pslk-file">
+<h2>Text View of pslk file<a class="headerlink" href="#text-view-of-pslk-file" title="Link to this heading"></a></h2>
+<p>You can inspect or edit the <code class="docutils literal notranslate"><span class="pre">model.pslk</span></code> file-s underlying text model opening it with the integrated
+text editor:</p>
+<img alt="_images/open_as_text.png" src="_images/open_as_text.png" />
 </section>
 <section id="next-steps">
 <h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>

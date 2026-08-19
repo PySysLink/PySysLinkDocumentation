@@ -1,11 +1,34 @@
 PySysLink
 =========
 
-PySysLink is a block-based simulation framework. Build a model in the VS Code
-editor, compile it with the Toolkit, and run it with the PySysLinkBase runtime.
+PySysLink is a block-based simulation framework for building and running
+dynamic system models.
 
-Start with :doc:`getting_started`, then follow the path that matches how you
-work:
+PySysLink Advantages
+--------------------
+
+* **Model visually in VS Code:** 
+   Build block diagrams, set parameters, connect typed ports, and run simulations 
+   without leaving the editor.
+* **Keep models readable and portable:** 
+   Models and intermediate artifacts are stored as text-based files that can be reviewed, 
+   shared, and tracked with version control.
+* **Modular and layered architecture:** 
+   The framework is divided into different components, as described on the 
+   :doc:`architecture` page. These components provide strong separation of concerns, 
+   and great extensibility, in order to facilitate further development.
+* **Extensible with custom blocks:** 
+   Add high-level Toolkit blocks or runtime plugin libraries without changing 
+   the core simulation engine.
+* **Integrated with Python:** 
+   Initialization scripts can define shared parameters and objects that are 
+   available while the model is compiled.
+* **Fully Open Source:** 
+   All the code is licensed under GPL 3 or Apache 2 licenses. The development is 
+   open for open source contributors and collaboration.
+
+Start with :doc:`getting_started`, then continue with the detailed descriptions of 
+each of the components on the framework.
 
 * :doc:`quickstart_editor` for visual model building.
 * :doc:`quickstart_toolkit` for compiling and running a model from the command line.

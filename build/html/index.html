@@ -9,6 +9,7 @@
   <title>PySysLink &mdash; PySysLink 0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
       <link rel="stylesheet" type="text/css" href="_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
 
   
@@ -17,6 +18,8 @@
       <script src="_static/documentation_options.js?v=2709fde1"></script>
       <script src="_static/doctools.js?v=9bcbadda"></script>
       <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
       <script src="_static/collapsible-lists/js/CollapsibleLists.compressed.js?v=73120307"></script>
       <script src="_static/collapsible-lists/js/apply-collapsible-lists.js?v=660e4f45"></script>
     <script src="_static/js/theme.js"></script>
@@ -98,10 +101,51 @@
              
   <section id="pysyslink">
 <h1>PySysLink<a class="headerlink" href="#pysyslink" title="Link to this heading"></a></h1>
-<p>PySysLink is a block-based simulation framework. Build a model in the VS Code
-editor, compile it with the Toolkit, and run it with the PySysLinkBase runtime.</p>
-<p>Start with <a class="reference internal" href="getting_started.html"><span class="doc">Getting Started</span></a>, then follow the path that matches how you
-work:</p>
+<p>PySysLink is a block-based simulation framework for building and running
+dynamic system models.</p>
+<section id="pysyslink-advantages">
+<h2>PySysLink Advantages<a class="headerlink" href="#pysyslink-advantages" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><dl class="simple">
+<dt><strong>Model visually in VS Code:</strong></dt><dd><p>Build block diagrams, set parameters, connect typed ports, and run simulations
+without leaving the editor.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Keep models readable and portable:</strong></dt><dd><p>Models and intermediate artifacts are stored as text-based files that can be reviewed,
+shared, and tracked with version control.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Modular and layered architecture:</strong></dt><dd><p>The framework is divided into different components, as described on the
+<a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a> page. These components provide strong separation of concerns,
+and great extensibility, in order to facilitate further development.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Extensible with custom blocks:</strong></dt><dd><p>Add high-level Toolkit blocks or runtime plugin libraries without changing
+the core simulation engine.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Integrated with Python:</strong></dt><dd><p>Initialization scripts can define shared parameters and objects that are
+available while the model is compiled.</p>
+</dd>
+</dl>
+</li>
+<li><dl class="simple">
+<dt><strong>Fully Open Source:</strong></dt><dd><p>All the code is licensed under GPL 3 or Apache 2 licenses. The development is
+open for open source contributors and collaboration.</p>
+</dd>
+</dl>
+</li>
+</ul>
+<p>Start with <a class="reference internal" href="getting_started.html"><span class="doc">Getting Started</span></a>, then continue with the detailed descriptions of
+each of the components on the framework.</p>
 <ul class="simple">
 <li><p><a class="reference internal" href="quickstart_editor.html"><span class="doc">Editor Quickstart</span></a> for visual model building.</p></li>
 <li><p><a class="reference internal" href="quickstart_toolkit.html"><span class="doc">Toolkit Quickstart</span></a> for compiling and running a model from the command line.</p></li>
@@ -119,6 +163,7 @@ against the release you are using.</p>
 <li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="getting_started.html#installation">Installation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting_started.html#first-run">First run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#text-view-of-pslk-file">Text View of pslk file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="getting_started.html#next-steps">Next steps</a></li>
 </ul>
 </li>
@@ -149,8 +194,8 @@ against the release you are using.</p>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#what-is-pysyslink">🧩 What is PySysLink?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#key-features">🚀 Key Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#what-is-pysyslink">What is PySysLink?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#key-features">Key Features</a></li>
 <li class="toctree-l2"><a class="reference internal" href="introduction.html#pysyslink-structure">PySysLink Structure</a></li>
 </ul>
 </li>
@@ -210,6 +255,7 @@ against the release you are using.</p>
 </li>
 </ul>
 </div>
+</section>
 </section>
 
 
