@@ -88,18 +88,18 @@ In the ``simulation_options.yaml`` file the configurations of the low level simu
     RunInNaturalTime: false
     NaturalTimeSpeedMultiplier: 1
     SolversConfiguration:
-    default:
-        Type[string]: odeint
-        ControlledSolver[string]: rosenbrock4_controller
-        AbsoluteTolerance[double]: 1.0e-08
-        RelativeTolerance[double]: 1.0e-08
+        default:
+            Type[string]: odeint
+            ControlledSolver[string]: rosenbrock4_controller
+            AbsoluteTolerance[double]: 1.0e-08
+            RelativeTolerance[double]: 1.0e-08
     BlockIdsInputOrOutputAndIndexesToLog: []
     PluginDirs:
     - /lib/pysyslink_plugins/block_type_supports
     PluginConfiguration:
-    BasicCppSupport/libraryPluginPath[string]: /lib/pysyslink_plugins
-    BasicPythonSupport/pythonModulePaths[vector<string>]:
-    - ./
+        BasicCppSupport/libraryPluginPath[string]: /lib/pysyslink_plugins
+        BasicPythonSupport/pythonModulePaths[vector<string>]:
+            - ./
     SaveToJson: true
     OutputJsonFile: ./simulation_output.json
 
