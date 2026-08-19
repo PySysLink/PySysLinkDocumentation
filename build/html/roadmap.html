@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PySysLink Roadmap &mdash; PySysLink 0.1 documentation</title>
+  <title>Roadmap &mdash; PySysLink 0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
@@ -22,8 +22,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Library API" href="api/library_root.html" />
-    <link rel="prev" title="PySysLink: Getting Started" href="getting_started.html" /> 
+    <link rel="prev" title="Contributing" href="contributing.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,26 +44,36 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_editor.html">Editor Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_toolkit.html">Toolkit Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
-<ul class="current">
-<li class="toctree-l1"><a class="reference internal" href="getting_started.html">PySysLink: Getting Started</a></li>
-<li class="toctree-l1 current"><a class="current reference internal" href="#">PySysLink Roadmap</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#improve-editor-visuals">Improve editor visuals:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#high-level-systems">High level systems:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#installation">Installation:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#pysyslinkbase">PySysLinkBase:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#blocktypesupports">BlockTypeSupports:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#others">Others:</a></li>
-</ul>
-</li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="model_format.html">Model Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation_configuration.html">Simulation Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_library_reference.html">Basic Block Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/library_root.html">Library API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#current-follow-up-areas">Current follow-up areas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#completed-or-active-editor-work">Completed or active editor work</a></li>
+</ul>
+</li>
 </ul>
 
         </div>
@@ -81,7 +90,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">PySysLink Roadmap</li>
+      <li class="breadcrumb-item active">Roadmap</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/roadmap.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -91,53 +100,37 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="pysyslink-roadmap">
-<h1>PySysLink Roadmap<a class="headerlink" href="#pysyslink-roadmap" title="Link to this heading"></a></h1>
-<section id="improve-editor-visuals">
-<h2>Improve editor visuals:<a class="headerlink" href="#improve-editor-visuals" title="Link to this heading"></a></h2>
+  <section id="roadmap">
+<h1>Roadmap<a class="headerlink" href="#roadmap" title="Link to this heading"></a></h1>
+<p>This page is a planning note, not a list of guaranteed features. It should be
+reviewed against the current repositories before each release.</p>
+<section id="current-follow-up-areas">
+<h2>Current follow-up areas<a class="headerlink" href="#current-follow-up-areas" title="Link to this heading"></a></h2>
 <ul class="simple">
-<li><p>Fix triangle blocks</p></li>
-<li><p>Arrows on links</p></li>
-<li><p>Proper port positioning</p></li>
-<li><p>Multi-output links</p></li>
-<li><p>Align grid</p></li>
-<li><p>Copy paste</p></li>
+<li><p>Improve editor visuals and port positioning.</p></li>
+<li><p>Continue work on high-level systems and subsystem references.</p></li>
+<li><p>Improve installation and plugin discovery.</p></li>
+<li><p>Profile and improve runtime performance.</p></li>
+<li><p>Evaluate event-based blocks and FMI integration.</p></li>
+<li><dl class="simple">
+<dt>Document the supported path for Python blocks and state-machine features if</dt><dd><p>they become part of a release.</p>
+</dd>
+</dl>
+</li>
+<li><p>Evaluate code generation from low-level systems.</p></li>
 </ul>
 </section>
-<section id="high-level-systems">
-<h2>High level systems:<a class="headerlink" href="#high-level-systems" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Subsystems</p></li>
-<li><p>Subsystem references</p></li>
-<li><p>Initialize blocks from python-control</p></li>
-</ul>
-</section>
-<section id="installation">
-<h2>Installation:<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Installation utility, kind of a simple package manager for plugins</p></li>
-</ul>
-</section>
-<section id="pysyslinkbase">
-<h2>PySysLinkBase:<a class="headerlink" href="#pysyslinkbase" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Profile performance, improve</p></li>
-<li><p>FMI export (check version)</p></li>
-</ul>
-</section>
-<section id="blocktypesupports">
-<h2>BlockTypeSupports:<a class="headerlink" href="#blocktypesupports" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>FMI support (check version)</p></li>
-<li><p>Python blocks</p></li>
-<li><p>Check best way to integrate hardware, sockets…</p></li>
-</ul>
-</section>
-<section id="others">
-<h2>Others:<a class="headerlink" href="#others" title="Link to this heading"></a></h2>
-<ul class="simple">
-<li><p>Code generation from low level system</p></li>
-</ul>
+<section id="completed-or-active-editor-work">
+<h2>Completed or active editor work<a class="headerlink" href="#completed-or-active-editor-work" title="Link to this heading"></a></h2>
+<p>Copy/paste and block resizing have already appeared in recent editor work.
+They should not be described as untouched future features, although their
+release status still needs confirmation.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TODO: review</p>
+<p>Add a release number and dates, then replace this page with links to tracked
+issues or milestones.</p>
+</div>
 </section>
 </section>
 
@@ -145,8 +138,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="getting_started.html" class="btn btn-neutral float-left" title="PySysLink: Getting Started" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api/library_root.html" class="btn btn-neutral float-right" title="Library API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="contributing.html" class="btn btn-neutral float-left" title="Contributing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
     </div>
 
   <hr/>

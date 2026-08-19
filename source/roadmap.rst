@@ -1,41 +1,29 @@
-PySysLink Roadmap
-==========================
+Roadmap
+-------
 
-Improve editor visuals:
--------------------------------------
+This page is a planning note, not a list of guaranteed features. It should be
+reviewed against the current repositories before each release.
 
-* Fix triangle blocks
-* Proper port positioning
-* Copy paste
+Current follow-up areas
+~~~~~~~~~~~~~~~~~~~~~~~
 
-High level systems:
--------------------------------------
+* Improve editor visuals and port positioning.
+* Continue work on high-level systems and subsystem references.
+* Improve installation and plugin discovery.
+* Profile and improve runtime performance.
+* Evaluate event-based blocks and FMI integration.
+* Document the supported path for Python blocks and state-machine features if
+	they become part of a release.
+* Evaluate code generation from low-level systems.
 
-* Subsystems
-* Subsystem references
-* Initialize blocks from python-control
+Completed or active editor work
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Installation:
--------------------------------------
+Copy/paste and block resizing have already appeared in recent editor work.
+They should not be described as untouched future features, although their
+release status still needs confirmation.
 
-* Installation utility, kind of a simple package manager for plugins
+.. note:: TODO: review
 
-PySysLinkBase:
--------------------------------------
-
-* Profile performance, improve
-* FMI export (check version)
-* Support event based blocks
-
-BlockTypeSupports:
--------------------------------------
-
-* FMI support (check version)
-* Python blocks
-* State machines
-* Check best way to integrate hardware, sockets...
-
-Others:
--------------------------------------
-
-* Code generation from low level system
+	 Add a release number and dates, then replace this page with links to tracked
+	 issues or milestones.

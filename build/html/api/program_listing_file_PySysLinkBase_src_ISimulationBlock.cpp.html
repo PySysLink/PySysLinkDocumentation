@@ -43,18 +43,32 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart_editor.html">Editor Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart_toolkit.html">Toolkit Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">PySysLink: Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">PySysLink Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../model_format.html">Model Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation_configuration.html">Simulation Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../block_library_reference.html">Basic Block Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="library_root.html">Library API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
 </ul>
 
         </div>
@@ -84,15 +98,15 @@
   <section id="program-listing-for-file-isimulationblock-cpp">
 <span id="program-listing-file-pysyslinkbase-src-isimulationblock-cpp"></span><h1>Program Listing for File ISimulationBlock.cpp<a class="headerlink" href="#program-listing-for-file-isimulationblock-cpp" title="Link to this heading"></a></h1>
 <p>↰ <a class="reference internal" href="file_PySysLinkBase_src_ISimulationBlock.cpp.html#file-pysyslinkbase-src-isimulationblock-cpp"><span class="std std-ref">Return to documentation for file</span></a> (<code class="docutils literal notranslate"><span class="pre">PySysLinkBase/src/ISimulationBlock.cpp</span></code>)</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ISimulationBlock.h&quot;</span>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"ISimulationBlock.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;algorithm&gt;</span>
 
 <span class="k">namespace</span><span class="w"> </span><span class="nn">PySysLinkBase</span>
 <span class="p">{</span>
 <span class="w">    </span><span class="n">ISimulationBlock</span><span class="o">::</span><span class="n">ISimulationBlock</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">map</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="p">,</span><span class="w"> </span><span class="n">ConfigurationValue</span><span class="o">&gt;</span><span class="w"> </span><span class="n">blockConfiguration</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">IBlockEventsHandler</span><span class="o">&gt;</span><span class="w"> </span><span class="n">blockEventsHandler</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
-<span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ConfigurationValueManager</span><span class="o">::</span><span class="n">TryGetConfigurationValue</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Name&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">blockConfiguration</span><span class="p">);</span>
-<span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ConfigurationValueManager</span><span class="o">::</span><span class="n">TryGetConfigurationValue</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;Id&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">blockConfiguration</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ConfigurationValueManager</span><span class="o">::</span><span class="n">TryGetConfigurationValue</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Name"</span><span class="p">,</span><span class="w"> </span><span class="n">blockConfiguration</span><span class="p">);</span>
+<span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ConfigurationValueManager</span><span class="o">::</span><span class="n">TryGetConfigurationValue</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="o">&gt;</span><span class="p">(</span><span class="s">"Id"</span><span class="p">,</span><span class="w"> </span><span class="n">blockConfiguration</span><span class="p">);</span>
 
 <span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">blockEventsHandler</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockEventsHandler</span><span class="p">;</span>
 
@@ -119,7 +133,7 @@
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">else</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">out_of_range</span><span class="p">(</span><span class="s">&quot;Block with id: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; not found in provided set.&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">out_of_range</span><span class="p">(</span><span class="s">"Block with id: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" not found in provided set."</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 

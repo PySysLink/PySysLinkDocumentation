@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PySysLink Documentation &mdash; PySysLink 0.1 documentation</title>
+  <title>PySysLink &mdash; PySysLink 0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
@@ -22,7 +22,7 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="PySysLink – Open Source Block-Based Simulation Framework" href="introduction.html" /> 
+    <link rel="next" title="Getting Started" href="getting_started.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -44,18 +44,32 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_editor.html">Editor Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_toolkit.html">Toolkit Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="getting_started.html">PySysLink: Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="roadmap.html">PySysLink Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="model_format.html">Model Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation_configuration.html">Simulation Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_library_reference.html">Basic Block Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/library_root.html">Library API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
 </ul>
 
         </div>
@@ -72,7 +86,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">PySysLink Documentation</li>
+      <li class="breadcrumb-item active">PySysLink</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/index.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -82,49 +96,116 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="pysyslink-documentation">
-<h1>PySysLink Documentation<a class="headerlink" href="#pysyslink-documentation" title="Link to this heading"></a></h1>
-<p>Welcome to the documentation for <strong>PySysLink</strong>, the open-source block-based simulation framework.</p>
+  <section id="pysyslink">
+<h1>PySysLink<a class="headerlink" href="#pysyslink" title="Link to this heading"></a></h1>
+<p>PySysLink is a block-based simulation framework. Build a model in the VS Code
+editor, compile it with the Toolkit, and run it with the PySysLinkBase runtime.</p>
+<p>Start with <a class="reference internal" href="getting_started.html"><span class="doc">Getting Started</span></a>, then follow the path that matches how you
+work:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="quickstart_editor.html"><span class="doc">Editor Quickstart</span></a> for visual model building.</p></li>
+<li><p><a class="reference internal" href="quickstart_toolkit.html"><span class="doc">Toolkit Quickstart</span></a> for compiling and running a model from the command line.</p></li>
+<li><p><a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a> for the system boundaries and generated files.</p></li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This documentation is an initial rewrite. Commands, release links, and
+screenshots marked <code class="docutils literal notranslate"><span class="pre">TODO:</span> <span class="pre">review</span></code> or <code class="docutils literal notranslate"><span class="pre">TODO:</span> <span class="pre">verify</span></code> need confirmation
+against the release you are using.</p>
+</div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+<p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#what-is-pysyslink">🧩 What is PySysLink?</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#key-features">🚀 Key Features</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#pysyslink-structure">PySysLink Structure</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#components-of-pysyslink">Components of PySysLink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="introduction.html#summary-of-workflow">Summary of Workflow</a></li>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#first-run">First run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started.html#next-steps">Next steps</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_editor.html">Editor Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart_editor.html#open-and-run-a-model">Open and run a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart_editor.html#the-editor-model">The editor model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart_editor.html#generated-files">Generated files</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_toolkit.html">Toolkit Quickstart</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="quickstart_toolkit.html#compile-a-model">Compile a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart_toolkit.html#run-a-model">Run a model</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart_toolkit.html#relative-paths">Relative paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="quickstart_toolkit.html#initialization-scripts">Initialization scripts</a></li>
 </ul>
 </li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="getting_started.html">PySysLink: Getting Started</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="getting_started.html#installation-quickstart-with-docker">Installation (Quickstart with Docker)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="getting_started.html#example-execution">Example Execution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="getting_started.html#troubleshooting-glibcxx-compatibility-errors">Troubleshooting: GLIBCXX Compatibility Errors</a></li>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#the-model-lifecycle">The model lifecycle</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#model-editing">Model editing</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#compilation">Compilation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#simulation">Simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="architecture.html#plugin-boundaries">Plugin boundaries</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="roadmap.html">PySysLink Roadmap</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#improve-editor-visuals">Improve editor visuals:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#high-level-systems">High level systems:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#installation">Installation:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#pysyslinkbase">PySysLinkBase:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#blocktypesupports">BlockTypeSupports:</a></li>
-<li class="toctree-l2"><a class="reference internal" href="roadmap.html#others">Others:</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#what-is-pysyslink">🧩 What is PySysLink?</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#key-features">🚀 Key Features</a></li>
+<li class="toctree-l2"><a class="reference internal" href="introduction.html#pysyslink-structure">PySysLink Structure</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="model_format.html">Model Format</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="model_format.html#paths">Paths</a></li>
+<li class="toctree-l2"><a class="reference internal" href="model_format.html#properties-and-expressions">Properties and expressions</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="simulation_configuration.html">Simulation Configuration</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="simulation_configuration.html#continuous-simulation">Continuous simulation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="simulation_configuration.html#initialization-scripts">Initialization scripts</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_library_reference.html">Basic Block Library</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="block_library_reference.html#observed-blocks">Observed blocks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="block_library_reference.html#example-properties">Example properties</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#plugin-discovery">Plugin discovery</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#shared-library-errors">Shared-library errors</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html#model-and-configuration-errors">Model and configuration errors</a></li>
+</ul>
+</li>
 <li class="toctree-l1"><a class="reference internal" href="api/library_root.html">Library API</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="api/library_root.html#class-hierarchy">Class Hierarchy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/library_root.html#file-hierarchy">File Hierarchy</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/library_root.html#full-api">Full API</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<div class="toctree-wrapper compound">
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="plugins.html#toolkit-plugins">Toolkit plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins.html#runtime-plugins">Runtime plugins</a></li>
+<li class="toctree-l2"><a class="reference internal" href="plugins.html#installation-layout">Installation layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="contributing.html#typical-development-areas">Typical development areas</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#current-follow-up-areas">Current follow-up areas</a></li>
+<li class="toctree-l2"><a class="reference internal" href="roadmap.html#completed-or-active-editor-work">Completed or active editor work</a></li>
 </ul>
 </li>
 </ul>
@@ -135,7 +216,7 @@
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="introduction.html" class="btn btn-neutral float-right" title="PySysLink – Open Source Block-Based Simulation Framework" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="getting_started.html" class="btn btn-neutral float-right" title="Getting Started" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

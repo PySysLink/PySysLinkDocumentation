@@ -43,18 +43,32 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart_editor.html">Editor Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart_toolkit.html">Toolkit Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">PySysLink: Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">PySysLink Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../model_format.html">Model Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation_configuration.html">Simulation Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../block_library_reference.html">Basic Block Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="library_root.html">Library API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
 </ul>
 
         </div>
@@ -132,7 +146,7 @@
 <span class="w">            </span><span class="n">ConfigurationValue</span><span class="w"> </span><span class="n">foundValue</span><span class="p">;</span>
 <span class="w">            </span><span class="k">auto</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">configurationValues</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="n">keyName</span><span class="p">);</span>
 <span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">it</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">configurationValues</span><span class="p">.</span><span class="n">end</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-<span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">out_of_range</span><span class="p">(</span><span class="s">&quot;Key name: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">keyName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; not found in configuration.&quot;</span><span class="p">);</span>
+<span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">out_of_range</span><span class="p">(</span><span class="s">"Key name: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">keyName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" not found in configuration."</span><span class="p">);</span>
 <span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="n">foundValue</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="o">-&gt;</span><span class="n">second</span><span class="p">;</span>
 <span class="w">            </span><span class="p">}</span>
@@ -142,7 +156,7 @@
 <span class="w">            </span><span class="p">}</span>
 <span class="w">            </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">bad_variant_access</span><span class="w"> </span><span class="k">const</span><span class="o">&amp;</span><span class="w"> </span><span class="n">ex</span><span class="p">)</span>
 <span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">invalid_argument</span><span class="p">(</span><span class="s">&quot;Configuration option of key: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">keyName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">&quot; was not of expected type: &quot;</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="n">what</span><span class="p">());</span>
+<span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">invalid_argument</span><span class="p">(</span><span class="s">"Configuration option of key: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">keyName</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" was not of expected type: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ex</span><span class="p">.</span><span class="n">what</span><span class="p">());</span>
 <span class="w">            </span><span class="p">}</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">};</span>

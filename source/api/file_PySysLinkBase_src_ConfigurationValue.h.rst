@@ -85,7 +85,7 @@ Typedefs
 --------
 
 
-- :ref:`exhale_typedef_ConfigurationValue_8h_1a283f92b24f18044778ccff4ee920625a`
+- :ref:`exhale_typedef_ConfigurationValue_8h_1a9ddd9510122ac439d281949f5adc7d16`
 
-- :ref:`exhale_typedef_ConfigurationValue_8h_1ac58c734677576f1fafeb90780e0868dd`
+- :ref:`exhale_typedef_ConfigurationValue_8h_1aa9a43a7a5d0f8917c0cc01e81db71b77`
 

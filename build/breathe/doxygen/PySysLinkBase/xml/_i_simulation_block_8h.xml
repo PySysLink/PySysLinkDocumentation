@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8' standalone='no'?>
-<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.8" xml:lang="en-US">
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.14.0" xml:lang="en-US">
   <compounddef id="_i_simulation_block_8h" kind="file" language="C++">
     <compoundname>ISimulationBlock.h</compoundname>
     <includes local="no">string</includes>
@@ -13,10 +13,10 @@
     <includes local="yes">ConfigurationValue.h</includes>
     <includes local="yes">BlockEvents/BlockEvent.h</includes>
     <includes local="yes">IBlockEventsHandler.h</includes>
-    <includedby refid="_simulation_model_8h" local="yes">/home/pello/docs-site/PySysLinkBase/src/SimulationModel.h</includedby>
+    <includedby refid="_simulation_model_8h" local="yes">/home/pellousabiaga/pysyslink/PySysLinkDocumentation/PySysLinkBase/src/SimulationModel.h</includedby>
     <incdepgraph>
       <node id="1">
-        <label>/home/pello/docs-site/PySysLinkBase/src/ISimulationBlock.h</label>
+        <label>/home/pellousabiaga/pysyslink/PySysLinkDocumentation/PySysLinkBase/src/ISimulationBlock.h</label>
         <link refid="_i_simulation_block_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
@@ -77,13 +77,13 @@
     </incdepgraph>
     <invincdepgraph>
       <node id="1">
-        <label>/home/pello/docs-site/PySysLinkBase/src/ISimulationBlock.h</label>
+        <label>/home/pellousabiaga/pysyslink/PySysLinkDocumentation/PySysLinkBase/src/ISimulationBlock.h</label>
         <link refid="_i_simulation_block_8h"/>
         <childnode refid="2" relation="include">
         </childnode>
       </node>
       <node id="2">
-        <label>/home/pello/docs-site/PySysLinkBase/src/SimulationModel.h</label>
+        <label>/home/pellousabiaga/pysyslink/PySysLinkDocumentation/PySysLinkBase/src/SimulationModel.h</label>
         <link refid="_simulation_model_8h_source"/>
       </node>
     </invincdepgraph>
@@ -111,7 +111,7 @@
 <codeline lineno="15"><highlight class="normal"></highlight></codeline>
 <codeline lineno="16"><highlight class="normal"></highlight><highlight class="keyword">namespace<sp/></highlight><highlight class="normal">PySysLinkBase</highlight></codeline>
 <codeline lineno="17"><highlight class="normal">{</highlight></codeline>
-<codeline lineno="18" refid="class_py_sys_link_base_1_1_i_simulation_block" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="class_py_sys_link_base_1_1_i_simulation_block" kindref="compound">ISimulationBlock</ref><sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="18" refid="class_py_sys_link_base_1_1_i_simulation_block" refkind="compound"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">ISimulationBlock<sp/>{<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
 <codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">protected</highlight><highlight class="normal">:</highlight></codeline>
 <codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>std::shared_ptr&lt;IBlockEventsHandler&gt;<sp/>blockEventsHandler;</highlight></codeline>
 <codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight></codeline>
@@ -125,8 +125,8 @@
 <codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/>GetId()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>std::string<sp/>GetName()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="31"><highlight class="normal"></highlight></codeline>
-<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_py_sys_link_base_1_1_i_simulation_block" kindref="compound">ISimulationBlock</ref>(std::map&lt;std::string,<sp/>ConfigurationValue&gt;<sp/>blockConfiguration,<sp/>std::shared_ptr&lt;IBlockEventsHandler&gt;<sp/>blockEventsHandler);</highlight></codeline>
-<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/><ref refid="class_py_sys_link_base_1_1_i_simulation_block" kindref="compound">~ISimulationBlock</ref>()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ISimulationBlock(std::map&lt;std::string,<sp/>ConfigurationValue&gt;<sp/>blockConfiguration,<sp/>std::shared_ptr&lt;IBlockEventsHandler&gt;<sp/>blockEventsHandler);</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>~ISimulationBlock()<sp/>=<sp/></highlight><highlight class="keywordflow">default</highlight><highlight class="normal">;</highlight></codeline>
 <codeline lineno="34"><highlight class="normal"></highlight></codeline>
 <codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/>std::shared_ptr&lt;SampleTime&gt;<sp/>GetSampleTime()<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>=<sp/>0;</highlight></codeline>
 <codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/>SetSampleTime(std::shared_ptr&lt;SampleTime&gt;<sp/>sampleTime)<sp/>=<sp/>0;</highlight></codeline>
@@ -164,6 +164,6 @@
 <codeline lineno="68"><highlight class="normal"></highlight></codeline>
 <codeline lineno="69"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">/*<sp/>SRC_ISIMULATION_BLOCK<sp/>*/</highlight><highlight class="preprocessor"></highlight></codeline>
     </programlisting>
-    <location file="/home/pello/docs-site/PySysLinkBase/src/ISimulationBlock.h"/>
+    <location file="/home/pellousabiaga/pysyslink/PySysLinkDocumentation/PySysLinkBase/src/ISimulationBlock.h"/>
   </compounddef>
 </doxygen>

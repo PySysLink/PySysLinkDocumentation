@@ -1,108 +1,54 @@
-PySysLink: Getting Started
-==========================
+Getting Started
+===============
 
-Welcome to the **PySysLink** documentation!
+The supported user workflow has three parts:
 
-This guide walks you through installing and running PySysLink with basic C++ block support.
+* the PySysLinkBase bundle, which provides the simulation runtime and plugins;
+* the ``pysyslink-toolkit`` Python package, which compiles high-level models;
+* the PySysLink VS Code extension, which edits ``.pslk`` files and starts simulations.
 
----
+Installation
+------------
 
-Installation (Quickstart with Docker)
--------------------------------------
+Install the PySysLinkBase bundle using the release artifact for your platform.
+The bundle release provides ``tar.gz``, ``deb``, and ``rpm`` packages.
 
-To test PySysLink inside a clean containerized environment, use Docker with Ubuntu 22.04:
+.. note:: TODO: review
 
-.. code-block:: bash
+   Add the current release URL, package names, and the exact installation
+   command for each supported platform.
 
-    docker run -it --rm ubuntu:22.04 /bin/bash
-
-Then run the following commands to install Python, PySysLink, and required block plugins:
-
-**1. Install base system packages and Python:**
-
-.. code-block:: bash
-
-    apt update
-    apt install -y python3 python3-pip wget git
-    pip install pysyslink_base
-
-**2. Prepare plugin directory layout:**
+Create a Python environment and install the Toolkit:
 
 .. code-block:: bash
 
-    cd /usr/local/lib/
-    mkdir -p pysyslink_plugins/block_type_supports/basic_cpp_support_0_1_0
-    mkdir -p pysyslink_plugins/basic_blocks_basic_cpp_0_1_0
+    python -m venv .venv
+    . .venv/bin/activate
+    python -m pip install pysyslink-toolkit
 
-**3. Download plugin artifacts:**
+Install the PySysLink editor extension from the VS Code Marketplace.
 
-**Basic C++ Block Type Support:**
+.. note:: TODO: verify
 
-.. code-block:: bash
+   Confirm the published extension name and the minimum supported VS Code and
+   Python versions.
 
-    cd /usr/local/lib/pysyslink_plugins/block_type_supports/basic_cpp_support_0_1_0
+First run
+---------
 
-    wget https://github.com/PySysLink/BlockTypeSupportsBasicCpp/releases/download/v0.1.0/basic_cpp_support.0_1_0.pslkbtsp.yaml
-    wget https://github.com/PySysLink/BlockTypeSupportsBasicCpp/releases/download/v0.1.0/libBlockTypeSupportsBasicCppSupport-0.1.0.so
-    wget https://github.com/PySysLink/BlockTypeSupportsBasicCpp/releases/download/v0.1.0/libBlockTypeSupportsBasicCppSupport-0.1.0.so.0.1.0
+Open a ``.pslk`` model in VS Code and run it from the PySysLink editor. The
+model refers to a simulation configuration and a Toolkit configuration. Those
+paths are resolved relative to the model file.
 
-**Basic C++ Block Library:**
+For a command-line run, see :doc:`quickstart_toolkit`. For the editor workflow,
+see :doc:`quickstart_editor`.
 
-.. code-block:: bash
+The model is compiled before it is simulated. The generated low-level YAML is
+an intermediate file and normally should not be edited by hand.
 
-    cd /usr/local/lib/pysyslink_plugins/basic_blocks_basic_cpp_0_1_0
+Next steps
+----------
 
-    wget https://github.com/PySysLink/BlockLibrariesBasicBlocksBasicCpp/releases/download/v0.1.0/basic_blocks_basic_cpp.0_1_0.pslkp.yaml
-    wget https://github.com/PySysLink/BlockLibrariesBasicBlocksBasicCpp/releases/download/v0.1.0/libBlockLibrariesBasicBlocksBasicCpp-0.1.0.so
-    wget https://github.com/PySysLink/BlockLibrariesBasicBlocksBasicCpp/releases/download/v0.1.0/libBlockLibrariesBasicBlocksBasicCpp-0.1.0.so.0.1.0
-
----
-
-Example Execution
------------------
-
-Clone the Python bindings and run the example script:
-
-.. code-block:: bash
-
-    cd /home
-
-    git clone https://github.com/PySysLink/PySysLinkBasePythonBindings.git
-    cd PySysLinkBasePythonBindings/examples/
-    python3 test_continuous.py
-
----
-
-Troubleshooting: GLIBCXX Compatibility Errors
----------------------------------------------
-
-If you encounter an error like:
-
-::
-
-    /lib/x86_64-linux-gnu/libstdc++.so.6: version `GLIBCXX_3.4.32' not found
-
-This means the `.so` plugin was compiled with a newer GCC/libstdc++ than your system provides.
-
-**What Introduced `GLIBCXX_3.4.30` and `GLIBCXX_3.4.32`?**
-
-- ``GLIBCXX_3.4.30``: Introduced in **GCC 12** (April 2022)
-- ``GLIBCXX_3.4.32``: Introduced in **GCC 13** (April 2023)
-
-**Solutions:**
-
-1. **Upgrade libstdc++:**
-
-   .. code-block:: bash
-
-       sudo add-apt-repository ppa:ubuntu-toolchain-r/test
-       sudo apt update
-       sudo apt install libstdc++6
-
-2. **Use Ubuntu 22.04 or newer**, where GCC 11 or 12 is the default.
-
-3. **Compile plugins with gcc-9 or gcc-10** for better backward compatibility.
-
----
-
-**Happy simulating!** 🚀
+* Read :doc:`architecture` to understand the files and components involved.
+* Read :doc:`model_format` when writing or reviewing a ``.pslk`` file.
+* Read :doc:`troubleshooting` when plugin discovery or shared-library loading fails.

@@ -43,18 +43,32 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart_editor.html">Editor Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart_toolkit.html">Toolkit Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">PySysLink: Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">PySysLink Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../model_format.html">Model Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation_configuration.html">Simulation Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../block_library_reference.html">Basic Block Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="library_root.html">Library API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
 </ul>
 
         </div>
@@ -84,7 +98,7 @@
   <section id="program-listing-for-file-port-cpp">
 <span id="program-listing-file-pysyslinkbase-src-portsandsignalvalues-port-cpp"></span><h1>Program Listing for File Port.cpp<a class="headerlink" href="#program-listing-for-file-port-cpp" title="Link to this heading"></a></h1>
 <p>↰ <a class="reference internal" href="file_PySysLinkBase_src_PortsAndSignalValues_Port.cpp.html#file-pysyslinkbase-src-portsandsignalvalues-port-cpp"><span class="std std-ref">Return to documentation for file</span></a> (<code class="docutils literal notranslate"><span class="pre">PySysLinkBase/src/PortsAndSignalValues/Port.cpp</span></code>)</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;Port.h&quot;</span>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"Port.h"</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;typeinfo&gt;</span>
 <span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;stdexcept&gt;</span>
 
@@ -96,7 +110,7 @@
 <span class="w">    </span><span class="p">}</span>
 
 
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">Port</span><span class="o">::</span><span class="n">TryCopyValueToPort</span><span class="p">(</span><span class="n">Port</span><span class="w"> </span><span class="o">&amp;</span><span class="n">otherPort</span><span class="p">)</span><span class="w"> </span><span class="k">const</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Port::TryCopyValueToPort</span><span class="p">(</span><span class="n">Port</span><span class="w"> </span><span class="o">&amp;</span><span class="n">otherPort</span><span class="p">)</span><span class="w"> </span><span class="k">const</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">GetValue</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">GetTypeId</span><span class="p">()</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">otherPort</span><span class="p">.</span><span class="n">GetValue</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">GetTypeId</span><span class="p">())</span>
 <span class="w">        </span><span class="p">{</span>
@@ -108,7 +122,7 @@
 <span class="w">        </span><span class="p">}</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">Port</span><span class="o">::</span><span class="n">SetValue</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">UnknownTypeSignalValue</span><span class="o">&gt;</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
+<span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">Port::SetValue</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">shared_ptr</span><span class="o">&lt;</span><span class="n">UnknownTypeSignalValue</span><span class="o">&gt;</span><span class="w"> </span><span class="n">value</span><span class="p">)</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">value</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
@@ -116,7 +130,7 @@
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="k">this</span><span class="o">-&gt;</span><span class="n">value</span><span class="p">)</span>
 <span class="w">        </span><span class="p">{</span>
-<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s">&quot;Value was null, should not be&quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">runtime_error</span><span class="p">(</span><span class="s">"Value was null, should not be"</span><span class="p">);</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">value</span><span class="o">-&gt;</span><span class="n">clone</span><span class="p">();</span>
 <span class="w">    </span><span class="p">}</span>

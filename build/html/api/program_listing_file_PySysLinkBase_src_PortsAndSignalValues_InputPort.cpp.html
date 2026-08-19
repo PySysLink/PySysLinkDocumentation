@@ -43,18 +43,32 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart_editor.html">Editor Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../quickstart_toolkit.html">Toolkit Quickstart</a></li>
 </ul>
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
-<li class="toctree-l1"><a class="reference internal" href="../getting_started.html">PySysLink: Getting Started</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">PySysLink Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="../model_format.html">Model Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../simulation_configuration.html">Simulation Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../block_library_reference.html">Basic Block Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../troubleshooting.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="library_root.html">Library API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../roadmap.html">Roadmap</a></li>
 </ul>
 
         </div>
@@ -84,7 +98,7 @@
   <section id="program-listing-for-file-inputport-cpp">
 <span id="program-listing-file-pysyslinkbase-src-portsandsignalvalues-inputport-cpp"></span><h1>Program Listing for File InputPort.cpp<a class="headerlink" href="#program-listing-for-file-inputport-cpp" title="Link to this heading"></a></h1>
 <p>↰ <a class="reference internal" href="file_PySysLinkBase_src_PortsAndSignalValues_InputPort.cpp.html#file-pysyslinkbase-src-portsandsignalvalues-inputport-cpp"><span class="std std-ref">Return to documentation for file</span></a> (<code class="docutils literal notranslate"><span class="pre">PySysLinkBase/src/PortsAndSignalValues/InputPort.cpp</span></code>)</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;InputPort.h&quot;</span>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">"InputPort.h"</span>
 
 <span class="k">namespace</span><span class="w"> </span><span class="nn">PySysLinkBase</span>
 <span class="p">{</span>
@@ -93,7 +107,7 @@
 <span class="w">        </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">hasDirectFeedthrough</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">hasDirectFeedthrough</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>
 
-<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="n">InputPort</span><span class="o">::</span><span class="n">HasDirectFeedthrough</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="nf">InputPort::HasDirectFeedthrough</span><span class="p">()</span><span class="w"> </span><span class="k">const</span>
 <span class="w">    </span><span class="p">{</span>
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="o">-&gt;</span><span class="n">hasDirectFeedthrough</span><span class="p">;</span>
 <span class="w">    </span><span class="p">}</span>

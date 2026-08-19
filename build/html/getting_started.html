@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PySysLink: Getting Started &mdash; PySysLink 0.1 documentation</title>
+  <title>Getting Started &mdash; PySysLink 0.1 documentation</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
       <link rel="stylesheet" type="text/css" href="_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
@@ -22,8 +22,8 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="PySysLink Roadmap" href="roadmap.html" />
-    <link rel="prev" title="PySysLink – Open Source Block-Based Simulation Framework" href="introduction.html" /> 
+    <link rel="next" title="Editor Quickstart" href="quickstart_editor.html" />
+    <link rel="prev" title="PySysLink" href="index.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -45,23 +45,37 @@
   </form>
 </div>
         </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
-              <p class="caption" role="heading"><span class="caption-text">Introduction</span></p>
-<ul>
-<li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
-</ul>
-<p class="caption" role="heading"><span class="caption-text">Getting Started</span></p>
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
 <ul class="current">
-<li class="toctree-l1 current"><a class="current reference internal" href="#">PySysLink: Getting Started</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="#installation-quickstart-with-docker">Installation (Quickstart with Docker)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#example-execution">Example Execution</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#troubleshooting-glibcxx-compatibility-errors">Troubleshooting: GLIBCXX Compatibility Errors</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Getting Started</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#installation">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#first-run">First run</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#next-steps">Next steps</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="roadmap.html">PySysLink Roadmap</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_editor.html">Editor Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_toolkit.html">Toolkit Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
+<li class="toctree-l1"><a class="reference internal" href="model_format.html">Model Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation_configuration.html">Simulation Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_library_reference.html">Basic Block Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
 <li class="toctree-l1"><a class="reference internal" href="api/library_root.html">Library API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
 </ul>
 
         </div>
@@ -78,7 +92,7 @@
           <div role="navigation" aria-label="Page navigation">
   <ul class="wy-breadcrumbs">
       <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
-      <li class="breadcrumb-item active">PySysLink: Getting Started</li>
+      <li class="breadcrumb-item active">Getting Started</li>
       <li class="wy-breadcrumbs-aside">
             <a href="_sources/getting_started.rst.txt" rel="nofollow"> View page source</a>
       </li>
@@ -88,87 +102,55 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <section id="pysyslink-getting-started">
-<h1>PySysLink: Getting Started<a class="headerlink" href="#pysyslink-getting-started" title="Link to this heading"></a></h1>
-<p>Welcome to the <strong>PySysLink</strong> documentation!</p>
-<p>This guide walks you through installing and running PySysLink with basic C++ block support.</p>
-<p>—</p>
-<section id="installation-quickstart-with-docker">
-<h2>Installation (Quickstart with Docker)<a class="headerlink" href="#installation-quickstart-with-docker" title="Link to this heading"></a></h2>
-<p>To test PySysLink inside a clean containerized environment, use Docker with Ubuntu 22.04:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>docker<span class="w"> </span>run<span class="w"> </span>-it<span class="w"> </span>--rm<span class="w"> </span>ubuntu:22.04<span class="w"> </span>/bin/bash
-</pre></div>
-</div>
-<p>Then run the following commands to install Python, PySysLink, and required block plugins:</p>
-<p><strong>1. Install base system packages and Python:</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>apt<span class="w"> </span>update
-apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>python3<span class="w"> </span>python3-pip<span class="w"> </span>wget<span class="w"> </span>git
-pip<span class="w"> </span>install<span class="w"> </span>pysyslink_base
-</pre></div>
-</div>
-<p><strong>2. Prepare plugin directory layout:</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/usr/local/lib/
-mkdir<span class="w"> </span>-p<span class="w"> </span>pysyslink_plugins/block_type_supports/basic_cpp_support_0_1_0
-mkdir<span class="w"> </span>-p<span class="w"> </span>pysyslink_plugins/basic_blocks_basic_cpp_0_1_0
-</pre></div>
-</div>
-<p><strong>3. Download plugin artifacts:</strong></p>
-<p><strong>Basic C++ Block Type Support:</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/usr/local/lib/pysyslink_plugins/block_type_supports/basic_cpp_support_0_1_0
-
-wget<span class="w"> </span>https://github.com/PySysLink/BlockTypeSupportsBasicCpp/releases/download/v0.1.0/basic_cpp_support.0_1_0.pslkbtsp.yaml
-wget<span class="w"> </span>https://github.com/PySysLink/BlockTypeSupportsBasicCpp/releases/download/v0.1.0/libBlockTypeSupportsBasicCppSupport-0.1.0.so
-wget<span class="w"> </span>https://github.com/PySysLink/BlockTypeSupportsBasicCpp/releases/download/v0.1.0/libBlockTypeSupportsBasicCppSupport-0.1.0.so.0.1.0
-</pre></div>
-</div>
-<p><strong>Basic C++ Block Library:</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/usr/local/lib/pysyslink_plugins/basic_blocks_basic_cpp_0_1_0
-
-wget<span class="w"> </span>https://github.com/PySysLink/BlockLibrariesBasicBlocksBasicCpp/releases/download/v0.1.0/basic_blocks_basic_cpp.0_1_0.pslkp.yaml
-wget<span class="w"> </span>https://github.com/PySysLink/BlockLibrariesBasicBlocksBasicCpp/releases/download/v0.1.0/libBlockLibrariesBasicBlocksBasicCpp-0.1.0.so
-wget<span class="w"> </span>https://github.com/PySysLink/BlockLibrariesBasicBlocksBasicCpp/releases/download/v0.1.0/libBlockLibrariesBasicBlocksBasicCpp-0.1.0.so.0.1.0
-</pre></div>
-</div>
-<p>—</p>
-</section>
-<section id="example-execution">
-<h2>Example Execution<a class="headerlink" href="#example-execution" title="Link to this heading"></a></h2>
-<p>Clone the Python bindings and run the example script:</p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>/home
-
-git<span class="w"> </span>clone<span class="w"> </span>https://github.com/PySysLink/PySysLinkBasePythonBindings.git
-<span class="nb">cd</span><span class="w"> </span>PySysLinkBasePythonBindings/examples/
-python3<span class="w"> </span>test_continuous.py
-</pre></div>
-</div>
-<p>—</p>
-</section>
-<section id="troubleshooting-glibcxx-compatibility-errors">
-<h2>Troubleshooting: GLIBCXX Compatibility Errors<a class="headerlink" href="#troubleshooting-glibcxx-compatibility-errors" title="Link to this heading"></a></h2>
-<p>If you encounter an error like:</p>
-<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">x86_64</span><span class="o">-</span><span class="n">linux</span><span class="o">-</span><span class="n">gnu</span><span class="o">/</span><span class="n">libstdc</span><span class="o">++</span><span class="p">.</span><span class="n">so</span><span class="mf">.6</span><span class="o">:</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="err">`</span><span class="n">GLIBCXX_3</span><span class="mf">.4.32</span><span class="err">&#39;</span><span class="w"> </span><span class="k">not</span><span class="w"> </span><span class="n">found</span>
-</pre></div>
-</div>
-<p>This means the <cite>.so</cite> plugin was compiled with a newer GCC/libstdc++ than your system provides.</p>
-<p><strong>What Introduced `GLIBCXX_3.4.30` and `GLIBCXX_3.4.32`?</strong></p>
+  <section id="getting-started">
+<h1>Getting Started<a class="headerlink" href="#getting-started" title="Link to this heading"></a></h1>
+<p>The supported user workflow has three parts:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">GLIBCXX_3.4.30</span></code>: Introduced in <strong>GCC 12</strong> (April 2022)</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">GLIBCXX_3.4.32</span></code>: Introduced in <strong>GCC 13</strong> (April 2023)</p></li>
+<li><p>the PySysLinkBase bundle, which provides the simulation runtime and plugins;</p></li>
+<li><p>the <code class="docutils literal notranslate"><span class="pre">pysyslink-toolkit</span></code> Python package, which compiles high-level models;</p></li>
+<li><p>the PySysLink VS Code extension, which edits <code class="docutils literal notranslate"><span class="pre">.pslk</span></code> files and starts simulations.</p></li>
 </ul>
-<p><strong>Solutions:</strong></p>
-<ol class="arabic">
-<li><p><strong>Upgrade libstdc++:</strong></p>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>add-apt-repository<span class="w"> </span>ppa:ubuntu-toolchain-r/test
-sudo<span class="w"> </span>apt<span class="w"> </span>update
-sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>libstdc++6
+<section id="installation">
+<h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<p>Install the PySysLinkBase bundle using the release artifact for your platform.
+The bundle release provides <code class="docutils literal notranslate"><span class="pre">tar.gz</span></code>, <code class="docutils literal notranslate"><span class="pre">deb</span></code>, and <code class="docutils literal notranslate"><span class="pre">rpm</span></code> packages.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TODO: review</p>
+<p>Add the current release URL, package names, and the exact installation
+command for each supported platform.</p>
+</div>
+<p>Create a Python environment and install the Toolkit:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+.<span class="w"> </span>.venv/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>pysyslink-toolkit
 </pre></div>
 </div>
-</li>
-<li><p><strong>Use Ubuntu 22.04 or newer</strong>, where GCC 11 or 12 is the default.</p></li>
-<li><p><strong>Compile plugins with gcc-9 or gcc-10</strong> for better backward compatibility.</p></li>
-</ol>
-<p>—</p>
-<p><strong>Happy simulating!</strong> 🚀</p>
+<p>Install the PySysLink editor extension from the VS Code Marketplace.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>TODO: verify</p>
+<p>Confirm the published extension name and the minimum supported VS Code and
+Python versions.</p>
+</div>
+</section>
+<section id="first-run">
+<h2>First run<a class="headerlink" href="#first-run" title="Link to this heading"></a></h2>
+<p>Open a <code class="docutils literal notranslate"><span class="pre">.pslk</span></code> model in VS Code and run it from the PySysLink editor. The
+model refers to a simulation configuration and a Toolkit configuration. Those
+paths are resolved relative to the model file.</p>
+<p>For a command-line run, see <a class="reference internal" href="quickstart_toolkit.html"><span class="doc">Toolkit Quickstart</span></a>. For the editor workflow,
+see <a class="reference internal" href="quickstart_editor.html"><span class="doc">Editor Quickstart</span></a>.</p>
+<p>The model is compiled before it is simulated. The generated low-level YAML is
+an intermediate file and normally should not be edited by hand.</p>
+</section>
+<section id="next-steps">
+<h2>Next steps<a class="headerlink" href="#next-steps" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Read <a class="reference internal" href="architecture.html"><span class="doc">Architecture</span></a> to understand the files and components involved.</p></li>
+<li><p>Read <a class="reference internal" href="model_format.html"><span class="doc">Model Format</span></a> when writing or reviewing a <code class="docutils literal notranslate"><span class="pre">.pslk</span></code> file.</p></li>
+<li><p>Read <a class="reference internal" href="troubleshooting.html"><span class="doc">Troubleshooting</span></a> when plugin discovery or shared-library loading fails.</p></li>
+</ul>
 </section>
 </section>
 
@@ -176,8 +158,8 @@ sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> <
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="introduction.html" class="btn btn-neutral float-left" title="PySysLink – Open Source Block-Based Simulation Framework" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="roadmap.html" class="btn btn-neutral float-right" title="PySysLink Roadmap" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="index.html" class="btn btn-neutral float-left" title="PySysLink" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="quickstart_editor.html" class="btn btn-neutral float-right" title="Editor Quickstart" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>

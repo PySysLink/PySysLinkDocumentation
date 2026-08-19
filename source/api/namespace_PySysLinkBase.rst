@@ -106,8 +106,8 @@ Typedefs
 --------
 
 
-- :ref:`exhale_typedef_ConfigurationValue_8h_1a283f92b24f18044778ccff4ee920625a`
+- :ref:`exhale_typedef_ConfigurationValue_8h_1a9ddd9510122ac439d281949f5adc7d16`
 
-- :ref:`exhale_typedef_ConfigurationValue_8h_1ac58c734677576f1fafeb90780e0868dd`
+- :ref:`exhale_typedef_ConfigurationValue_8h_1aa9a43a7a5d0f8917c0cc01e81db71b77`
 
-- :ref:`exhale_typedef_FullySupportedSignalValue_8h_1a9171452032661969df90db630edd0c2f`
+- :ref:`exhale_typedef_FullySupportedSignalValue_8h_1a42e101c29d318b7fd24d5ea0f8bb8cd4`
