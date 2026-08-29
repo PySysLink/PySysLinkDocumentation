@@ -30,9 +30,9 @@ PySysLink Advantages
 Start with :doc:`getting_started`, then continue with the detailed descriptions of 
 each of the components on the framework.
 
-* :doc:`quickstart_editor` for visual model building.
-* :doc:`quickstart_toolkit` for compiling and running a model from the command line.
-* :doc:`architecture` for the system boundaries and generated files.
+.. * :doc:`quickstart_editor` for visual model building.
+.. * :doc:`quickstart_toolkit` for compiling and running a model from the command line.
+.. * :doc:`architecture` for the system boundaries and generated files.
 
 .. note::
 
@@ -45,8 +45,8 @@ each of the components on the framework.
    :caption: User Guide
 
    getting_started
-   quickstart_editor
-   quickstart_toolkit
+   .. quickstart_editor
+   .. quickstart_toolkit
 
 .. toctree::
    :maxdepth: 2
@@ -59,24 +59,24 @@ each of the components on the framework.
    :maxdepth: 2
    :caption: Concepts
 
-   architecture
+   .. architecture
    introduction
 
 .. toctree::
    :maxdepth: 2
    :caption: Reference
 
-   model_format
-   simulation_configuration
-   signal_types
-   block_library_reference
-   troubleshooting
+   .. model_format
+   .. simulation_configuration
+   .. signal_types
+   .. block_library_reference
+   .. troubleshooting
    api/library_root
 
 .. toctree::
    :maxdepth: 2
    :caption: Development
 
-   plugins
-   contributing
+   .. plugins
+   .. contributing
    roadmap

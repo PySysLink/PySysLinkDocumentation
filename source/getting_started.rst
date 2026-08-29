@@ -153,9 +153,9 @@ text editor:
 .. image:: _static/media/open_as_text.png
 
 
-Next steps
-----------
+.. Next steps
+.. ----------
 
-* Read :doc:`architecture` to understand the files and components involved.
-* Read :doc:`model_format` when writing or reviewing a ``.pslk`` file.
-* Read :doc:`troubleshooting` when plugin discovery or shared-library loading fails.
+.. * Read :doc:`architecture` to understand the files and components involved.
+.. * Read :doc:`model_format` when writing or reviewing a ``.pslk`` file.
+.. * Read :doc:`troubleshooting` when plugin discovery or shared-library loading fails.
