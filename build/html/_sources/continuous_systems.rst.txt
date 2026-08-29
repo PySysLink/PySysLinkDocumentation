@@ -1,6 +1,10 @@
 Continuous Systems Examples
 ===================
 
+.. note::
+    The full code for the continuous systems examples is available in `continuous_systems <https://github.com/PySysLink/PySysLinkExamples/tree/main/continuous_system>`_.
+
+
 Create a new model, and configure the ``toolkit_config``, ``initialization_script`` and ``simulation_options`` files.
 
 You can create systems with continuous states using integrator blocks:
