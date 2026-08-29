@@ -1,0 +1,295 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Continuous System Example &mdash; PySysLink 0.1 documentation</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=e59714d7" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/collapsible-lists/css/tree_view.css?v=a885cde7" />
+
+  
+      <script src="_static/jquery.js?v=5d32c60e"></script>
+      <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="_static/documentation_options.js?v=2709fde1"></script>
+      <script src="_static/doctools.js?v=9bcbadda"></script>
+      <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+      <script src="_static/copybutton.js?v=f281be69"></script>
+      <script src="_static/collapsible-lists/js/CollapsibleLists.compressed.js?v=73120307"></script>
+      <script src="_static/collapsible-lists/js/apply-collapsible-lists.js?v=660e4f45"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="Solvers Example" href="solvers.html" />
+    <link rel="prev" title="Toolkit Quickstart" href="quickstart_toolkit.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="index.html" class="icon icon-home">
+            PySysLink
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <p class="caption" role="heading"><span class="caption-text">User Guide</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="getting_started.html">Getting Started</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_editor.html">Editor Quickstart</a></li>
+<li class="toctree-l1"><a class="reference internal" href="quickstart_toolkit.html">Toolkit Quickstart</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul class="current">
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Continuous System Example</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#initializing-blocks-from-python-control">Initializing blocks from Python Control</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers Example</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
+<li class="toctree-l1"><a class="reference internal" href="introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Reference</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="model_format.html">Model Format</a></li>
+<li class="toctree-l1"><a class="reference internal" href="simulation_configuration.html">Simulation Configuration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="signal_types.html">Signal Types</a></li>
+<li class="toctree-l1"><a class="reference internal" href="block_library_reference.html">Basic Block Library</a></li>
+<li class="toctree-l1"><a class="reference internal" href="troubleshooting.html">Troubleshooting</a></li>
+<li class="toctree-l1"><a class="reference internal" href="api/library_root.html">Library API</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Development</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="plugins.html">Plugins</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contributing.html">Contributing</a></li>
+<li class="toctree-l1"><a class="reference internal" href="roadmap.html">Roadmap</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">PySysLink</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="index.html" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">Continuous System Example</li>
+      <li class="wy-breadcrumbs-aside">
+            <a href="_sources/continuous_system.rst.txt" rel="nofollow"> View page source</a>
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="continuous-system-example">
+<h1>Continuous System Example<a class="headerlink" href="#continuous-system-example" title="Link to this heading"></a></h1>
+<p>Create a new model, and configure the <code class="docutils literal notranslate"><span class="pre">toolkit_config</span></code>, <code class="docutils literal notranslate"><span class="pre">initialization_script</span></code> and <code class="docutils literal notranslate"><span class="pre">simulation_options</span></code> files.</p>
+<p>You can create systems with continuous states using integrator blocks:</p>
+<img alt="_images/integrator.png" src="_images/integrator.png" />
+<p>You can combine them in different configurations in order to get the desired models, including feedback systems:</p>
+<img alt="_images/three_integrators.png" src="_images/three_integrators.png" />
+<p>As an alternative, you can define continuous systems using ContinuousStateSpaceSISO blocks:</p>
+<img alt="_images/siso_system_feedback.png" src="_images/siso_system_feedback.png" />
+<p>Or MIMO blocks:</p>
+<img alt="_images/mimo_system.png" src="_images/mimo_system.png" />
+<p>Which can be defined with <a href="#id1"><span class="problematic" id="id2">``</span></a>ContinuousStateSpaceMIMO``blocks. The properties of the blocks are some times better edited on the text view of the model, as shown in here <a class="reference internal" href="getting_started.html#text-view-label"><span class="std std-ref">Text View of pslk file</span></a>.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can find the block you want to edit by copying the block ID from its properties editor window, and searching it on the text view of the model.</p>
+</div>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tdpSsU75RqSecklvpXp63M9cLZwLAKSq"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blockLibrary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"core_BasicBlocks"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"blockType"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ContinuousStateSpaceMIMO"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ContinuousStateSpaceMIMO"</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"x"</span><span class="p">:</span><span class="w"> </span><span class="mi">920</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"y"</span><span class="p">:</span><span class="w"> </span><span class="mi">1330</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"rotation"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"inputPorts"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"outputPorts"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"inputPortTypes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"port_category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FullySupportedSignalValue"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"inheritance_group"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"signal_value_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"matrix&lt;double&gt;"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"outputPortTypes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"port_category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FullySupportedSignalValue"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"inheritance_group"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"signal_value_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"matrix&lt;double&gt;"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"A"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"matrix&lt;double&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[[0.0, 1.0, 0.01, 0.01],[-0.25, -1.0, 0.01, 0.01],[0.01, 0.01, 0.0, 1.0],[0.01, 0.01, -0.15625, -0.25]]"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"B"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"matrix&lt;double&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[[0.0, 0.0],[0.25, 0],[0.0, 0.0],[0, 0.015625]]"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"C"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"matrix&lt;double&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[[1.0, 0.0, 0.0, 0.0],[0.0, 0.0, 1.0, 0.0]]"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"D"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"matrix&lt;double&gt;"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"[[0.0, 0.0],[0.0, 0.0]]"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"InitialState"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"double[]"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">0</span>
+<span class="w">      </span><span class="p">]</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"ContinuousSampleTimeGroup"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"int"</span><span class="p">,</span>
+<span class="w">      </span><span class="nt">"value"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1"</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">  </span><span class="p">},</span>
+<span class="w">  </span><span class="nt">"blockRenderInformation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"shape"</span><span class="p">:</span><span class="w"> </span><span class="s2">"square"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"icon"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ContinuousStateSpaceMIMO"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"show_image_and_text"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"figure"</span><span class="p">:</span><span class="w"> </span><span class="kc">null</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"default_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">140</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"default_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"min_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"min_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">20</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max_width"</span><span class="p">:</span><span class="w"> </span><span class="mi">360</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"max_height"</span><span class="p">:</span><span class="w"> </span><span class="mi">160</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"input_ports"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"output_ports"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"input_port_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"port_category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FullySupportedSignalValue"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"inheritance_group"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"signal_value_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"matrix&lt;double&gt;"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"output_port_types"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"port_category"</span><span class="p">:</span><span class="w"> </span><span class="s2">"FullySupportedSignalValue"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"inheritance_group"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"signal_value_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"matrix&lt;double&gt;"</span>
+<span class="w">      </span><span class="p">}</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"input_port_labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"output_port_labels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">      </span><span class="kc">null</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<section id="initializing-blocks-from-python-control">
+<h2>Initializing blocks from Python Control<a class="headerlink" href="#initializing-blocks-from-python-control" title="Link to this heading"></a></h2>
+<p>Any blocks properties can be initialized using the python initialization script, and so is possible with the <code class="docutils literal notranslate"><span class="pre">ContinuousStateSpaceSISO</span></code> and <code class="docutils literal notranslate"><span class="pre">ContinuousStateSpaceMIMO</span></code> blocks.
+The systems can be defined using <a class="reference external" href="https://python-control.readthedocs.io/en/0.10.2/">python-control</a> in the <code class="docutils literal notranslate"><span class="pre">init_script.py</span></code> (or your scripts name) file:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">control</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">second_order_state_space</span><span class="p">(</span><span class="n">wn</span><span class="p">,</span> <span class="n">zeta</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Create a second-order transfer function and convert it to state space."""</span>
+
+    <span class="c1"># G(s) = wn² / (s² + 2*zeta*wn*s + wn²)</span>
+    <span class="n">numerator</span> <span class="o">=</span> <span class="p">[</span><span class="n">wn</span><span class="o">**</span><span class="mi">2</span><span class="p">]</span>
+    <span class="n">denominator</span> <span class="o">=</span> <span class="p">[</span><span class="mf">1.0</span><span class="p">,</span> <span class="mf">2.0</span> <span class="o">*</span> <span class="n">zeta</span> <span class="o">*</span> <span class="n">wn</span><span class="p">,</span> <span class="n">wn</span><span class="o">**</span><span class="mi">2</span><span class="p">]</span>
+
+    <span class="n">transfer_function</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">tf</span><span class="p">(</span><span class="n">numerator</span><span class="p">,</span> <span class="n">denominator</span><span class="p">)</span>
+
+    <span class="c1"># Convert transfer function to state-space</span>
+    <span class="n">state_space</span> <span class="o">=</span> <span class="n">control</span><span class="o">.</span><span class="n">ss</span><span class="p">(</span><span class="n">transfer_function</span><span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">state_space</span>
+
+
+<span class="c1"># Example</span>
+<span class="n">wn</span> <span class="o">=</span> <span class="mf">2.0</span>
+<span class="n">zeta</span> <span class="o">=</span> <span class="mf">0.7</span>
+
+<span class="n">system</span> <span class="o">=</span> <span class="n">second_order_state_space</span><span class="p">(</span><span class="n">wn</span><span class="p">,</span> <span class="n">zeta</span><span class="p">)</span>
+
+<span class="n">A</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">A</span>
+<span class="n">B</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">B</span>
+<span class="n">C</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">C</span>
+<span class="n">D</span> <span class="o">=</span> <span class="n">system</span><span class="o">.</span><span class="n">D</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"A ="</span><span class="p">,</span> <span class="n">A</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"B ="</span><span class="p">,</span> <span class="n">B</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"C ="</span><span class="p">,</span> <span class="n">C</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"D ="</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>And then these variables can be used to initialize the properties of the block:</p>
+<img alt="_images/python_control.png" src="_images/python_control.png" />
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="quickstart_toolkit.html" class="btn btn-neutral float-left" title="Toolkit Quickstart" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="solvers.html" class="btn btn-neutral float-right" title="Solvers Example" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2025, Pello Usabiaga.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

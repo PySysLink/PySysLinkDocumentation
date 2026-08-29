@@ -60,6 +60,11 @@
 <li class="toctree-l1"><a class="reference internal" href="quickstart_editor.html">Editor Quickstart</a></li>
 <li class="toctree-l1"><a class="reference internal" href="quickstart_toolkit.html">Toolkit Quickstart</a></li>
 </ul>
+<p class="caption" role="heading"><span class="caption-text">Examples</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="continuous_system.html">Continuous System Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers Example</a></li>
+</ul>
 <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="architecture.html">Architecture</a></li>
@@ -116,6 +121,10 @@
 </ul>
 <section id="installation">
 <h2>Installation<a class="headerlink" href="#installation" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>Windows is not yet supported. You can test PySysLink on a Windows machine using wsl</p>
+</div>
 <p>Install the PySysLinkBase bundle using the release artifact for your platform.
 The bundle release provides <code class="docutils literal notranslate"><span class="pre">tar.gz</span></code>, <code class="docutils literal notranslate"><span class="pre">deb</span></code>, and <code class="docutils literal notranslate"><span class="pre">rpm</span></code> packages.</p>
 <p>You can find the artifacts on the releases of <a class="reference external" href="https://github.com/PySysLink/PySysLinkBaseBundle">PySysLinkBaseBundle</a>.</p>
@@ -145,6 +154,10 @@ pysyslink<span class="w"> </span>--help
 </section>
 <section id="first-run">
 <h2>First run<a class="headerlink" href="#first-run" title="Link to this heading"></a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The full code for the getting started example is available in <a class="reference external" href="https://github.com/PySysLink/PySysLinkExamples/tree/main/getting_started">getting_started</a>.</p>
+</div>
 <p>Open an empty folder in VS Code (or one containing just the python venv with pysyslink-toolkit installed).</p>
 <p>Create a file named <code class="docutils literal notranslate"><span class="pre">model.pslk</span></code>, and open it. An editor canvas should appear:</p>
 <img alt="_images/empty_pslk.png" src="_images/empty_pslk.png" />
@@ -182,7 +195,7 @@ On it, the paths to discover block library plugins are defined:</p>
 <span class="w">        </span><span class="l l-Scalar l-Scalar-Plain">RelativeTolerance[double]</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0e-08</span>
 <span class="nt">BlockIdsInputOrOutputAndIndexesToLog</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[]</span>
 <span class="nt">PluginDirs</span><span class="p">:</span>
-<span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/lib/pysyslink_plugins/block_type_supports</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/lib/pysyslink_plugins/block_type_supports</span>
 <span class="nt">PluginConfiguration</span><span class="p">:</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">BasicCppSupport/libraryPluginPath[string]</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">/lib/pysyslink_plugins</span>
 <span class="w">    </span><span class="l l-Scalar l-Scalar-Plain">BasicPythonSupport/pythonModulePaths[vector&lt;string&gt;]</span><span class="p p-Indicator">:</span>
@@ -213,7 +226,7 @@ file, and generate the <code class="docutils literal notranslate"><span class="p
 <img alt="_images/scope_output.png" src="_images/scope_output.png" />
 </section>
 <section id="text-view-of-pslk-file">
-<h2>Text View of pslk file<a class="headerlink" href="#text-view-of-pslk-file" title="Link to this heading"></a></h2>
+<span id="text-view-label"></span><h2>Text View of pslk file<a class="headerlink" href="#text-view-of-pslk-file" title="Link to this heading"></a></h2>
 <p>You can inspect or edit the <code class="docutils literal notranslate"><span class="pre">model.pslk</span></code> file-s underlying text model opening it with the integrated
 text editor:</p>
 <img alt="_images/open_as_text.png" src="_images/open_as_text.png" />

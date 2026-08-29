@@ -10,6 +10,9 @@ The supported user workflow has three parts:
 Installation
 ------------
 
+.. note::
+    Windows is not yet supported. You can test PySysLink on a Windows machine using wsl
+
 Install the PySysLinkBase bundle using the release artifact for your platform.
 The bundle release provides ``tar.gz``, ``deb``, and ``rpm`` packages.
 
@@ -47,6 +50,9 @@ Install the PySysLink editor extension from the VS Code Marketplace.
 
 First run
 ---------
+
+.. note::
+    The full code for the getting started example is available in `getting_started <https://github.com/PySysLink/PySysLinkExamples/tree/main/getting_started>`_.
 
 Open an empty folder in VS Code (or one containing just the python venv with pysyslink-toolkit installed).
 
@@ -95,7 +101,7 @@ In the ``simulation_options.yaml`` file the configurations of the low level simu
             RelativeTolerance[double]: 1.0e-08
     BlockIdsInputOrOutputAndIndexesToLog: []
     PluginDirs:
-    - /lib/pysyslink_plugins/block_type_supports
+        - /lib/pysyslink_plugins/block_type_supports
     PluginConfiguration:
         BasicCppSupport/libraryPluginPath[string]: /lib/pysyslink_plugins
         BasicPythonSupport/pythonModulePaths[vector<string>]:
@@ -135,6 +141,8 @@ file, and generate the ``model_low_level_system.yaml`` file, containing the low 
 
 .. image:: _static/media/scope_output.png
 
+
+.. _text-view-label:
 
 Text View of pslk file
 ----------------------

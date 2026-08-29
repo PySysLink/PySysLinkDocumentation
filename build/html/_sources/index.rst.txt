@@ -50,6 +50,13 @@ each of the components on the framework.
 
 .. toctree::
    :maxdepth: 2
+   :caption: Examples
+
+   continuous_systems
+   solvers
+
+.. toctree::
+   :maxdepth: 2
    :caption: Concepts
 
    architecture
