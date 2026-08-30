@@ -53,7 +53,7 @@ each of the components on the framework.
    :caption: Examples
 
    continuous_systems
-   solvers
+   solvers_example
 
 .. toctree::
    :maxdepth: 2
@@ -61,6 +61,7 @@ each of the components on the framework.
 
    .. architecture
    introduction
+   continuous_solvers
 
 .. toctree::
    :maxdepth: 2

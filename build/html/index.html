@@ -54,12 +54,12 @@
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="continuous_systems.html">Continuous Systems Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers_example.html">Solver Implementation and Testing</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="introduction.html">PySysLink – Open Source Block-Based Simulation Framework</a></li>
-<li class="toctree-l1"><a class="reference internal" href="introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuous_solvers.html">Supported Continuous Solvers</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -165,7 +165,16 @@ against the release you are using.</p>
 <li class="toctree-l2"><a class="reference internal" href="continuous_systems.html#initializing-blocks-from-python-control">Initializing blocks from Python Control</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers_example.html">Solver Implementation and Testing</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="solvers_example.html#system-description">System Description</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers_example.html#configuration">Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers_example.html#testing-euler-forward-with-stable-configuration">Testing Euler Forward with Stable Configuration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers_example.html#testing-euler-backward">Testing Euler Backward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers_example.html#comparison-forward-vs-backward">Comparison: Forward vs. Backward</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers_example.html#testing-stability-limits">Testing Stability Limits</a></li>
+<li class="toctree-l2"><a class="reference internal" href="solvers_example.html#conclusions">Conclusions</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">
@@ -177,7 +186,14 @@ against the release you are using.</p>
 <li class="toctree-l2"><a class="reference internal" href="introduction.html#pysyslink-structure">PySysLink Structure</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="introduction.html#pysyslink-in-one-page">PySysLink in one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuous_solvers.html">Supported Continuous Solvers</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="continuous_solvers.html#odeint-solver-family">Odeint Solver Family</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous_solvers.html#euler-forward-solver">Euler Forward Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous_solvers.html#euler-backward-solver">Euler Backward Solver</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous_solvers.html#shared-continuous-solver-settings">Shared Continuous-Solver Settings</a></li>
+<li class="toctree-l2"><a class="reference internal" href="continuous_solvers.html#supported-controllers-summary">Supported Controllers Summary</a></li>
+</ul>
+</li>
 </ul>
 </div>
 <div class="toctree-wrapper compound">

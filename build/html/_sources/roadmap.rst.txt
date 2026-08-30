@@ -49,4 +49,5 @@ General
 
 * Logging is to be addressed, probably with tag based logs
 * Study the possibility of code generation
+* Create schemas and specs for the different files of PySysLink
 

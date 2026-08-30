@@ -54,32 +54,3 @@ PySysLink’s power comes from its flexible plug‑in model, allowing you to ext
 
 ![structure](./_static/media/pysyslink_general_structure.drawio.png "PySysLink Structure")
 
-
-#### 1. Low‑Level Plug‑Ins (PySysLinkBase)
-
-- **BlockTypeSupport Modules**  
-# PySysLink in one page
-
-PySysLink is a block-based simulation framework. A model is edited as a
-``.pslk`` document, compiled into a runtime model, and then executed by the
-PySysLinkBase simulation engine.
-
-The normal user path is:
-
-1. Build or open a model in the VS Code editor.
-2. Compile the model with PySysLinkToolkit.
-3. Run the generated model with PySysLinkBase.
-4. Inspect display signals and saved output in the editor or another tool.
-
-The editor model contains visual information, block properties, typed ports,
-links, and references to configuration files. The Toolkit resolves those
-references, validates connections, and produces low-level YAML. The runtime
-loads the required plugins, creates the blocks, advances the simulation, and
-writes output such as JSON or HDF5.
-
-This separation lets the editor and compiler evolve without putting visual
-metadata into the runtime model. It also means that a ``.pslk`` file is not
-usually a self-contained runtime input: its referenced configuration and plugin
-paths must be available when it is compiled and run.
-
-For the detailed lifecycle and plugin boundaries, see :doc:`architecture`.

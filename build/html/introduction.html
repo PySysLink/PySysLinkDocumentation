@@ -25,8 +25,8 @@
     <script src="_static/js/theme.js"></script>
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
-    <link rel="next" title="Library API" href="api/library_root.html" />
-    <link rel="prev" title="Solvers Example" href="solvers.html" /> 
+    <link rel="next" title="Supported Continuous Solvers" href="continuous_solvers.html" />
+    <link rel="prev" title="Solver Implementation and Testing" href="solvers_example.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -55,7 +55,7 @@
 <p class="caption" role="heading"><span class="caption-text">Examples</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="continuous_systems.html">Continuous Systems Examples</a></li>
-<li class="toctree-l1"><a class="reference internal" href="solvers.html">Solvers Example</a></li>
+<li class="toctree-l1"><a class="reference internal" href="solvers_example.html">Solver Implementation and Testing</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Concepts</span></p>
 <ul class="current">
@@ -64,15 +64,12 @@
 <li class="toctree-l2"><a class="reference internal" href="#key-features">Key Features</a></li>
 <li class="toctree-l2"><a class="reference internal" href="#pysyslink-structure">PySysLink Structure</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="#simulation-workflow">Simulation Workflow</a></li>
-<li class="toctree-l3"><a class="reference internal" href="#plugin-architecture">Plugin Architecture</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="#lowlevel-plugins-pysyslinkbase">1. Low‑Level Plug‑Ins (PySysLinkBase)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="#plugin-architecture">Plugin Architecture</a></li>
 </ul>
 </li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="#pysyslink-in-one-page">PySysLink in one page</a></li>
+<li class="toctree-l1"><a class="reference internal" href="continuous_solvers.html">Supported Continuous Solvers</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Reference</span></p>
 <ul>
@@ -169,45 +166,16 @@
 <h3>Plugin Architecture<a class="headerlink" href="#plugin-architecture" title="Link to this heading"></a></h3>
 <p>PySysLink’s power comes from its flexible plug‑in model, allowing you to extend both high and low‑level functionality without touching the core code:</p>
 <p><img alt="structure" src="_images/pysyslink_general_structure.drawio.png" /></p>
-<section id="lowlevel-plugins-pysyslinkbase">
-<h4>1. Low‑Level Plug‑Ins (PySysLinkBase)<a class="headerlink" href="#lowlevel-plugins-pysyslinkbase" title="Link to this heading"></a></h4>
-<ul class="simple">
-<li><p><strong>BlockTypeSupport Modules</strong></p></li>
-</ul>
 </section>
 </section>
-</section>
-</section>
-<section id="pysyslink-in-one-page">
-<h1>PySysLink in one page<a class="headerlink" href="#pysyslink-in-one-page" title="Link to this heading"></a></h1>
-<p>PySysLink is a block-based simulation framework. A model is edited as a
-<code class="docutils literal notranslate"><span class="pre">.pslk</span></code> document, compiled into a runtime model, and then executed by the
-PySysLinkBase simulation engine.</p>
-<p>The normal user path is:</p>
-<ol class="arabic simple">
-<li><p>Build or open a model in the VS Code editor.</p></li>
-<li><p>Compile the model with PySysLinkToolkit.</p></li>
-<li><p>Run the generated model with PySysLinkBase.</p></li>
-<li><p>Inspect display signals and saved output in the editor or another tool.</p></li>
-</ol>
-<p>The editor model contains visual information, block properties, typed ports,
-links, and references to configuration files. The Toolkit resolves those
-references, validates connections, and produces low-level YAML. The runtime
-loads the required plugins, creates the blocks, advances the simulation, and
-writes output such as JSON or HDF5.</p>
-<p>This separation lets the editor and compiler evolve without putting visual
-metadata into the runtime model. It also means that a <code class="docutils literal notranslate"><span class="pre">.pslk</span></code> file is not
-usually a self-contained runtime input: its referenced configuration and plugin
-paths must be available when it is compiled and run.</p>
-<p>For the detailed lifecycle and plugin boundaries, see :doc:<code class="docutils literal notranslate"><span class="pre">architecture</span></code>.</p>
 </section>
 
 
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="solvers.html" class="btn btn-neutral float-left" title="Solvers Example" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
-        <a href="api/library_root.html" class="btn btn-neutral float-right" title="Library API" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+        <a href="solvers_example.html" class="btn btn-neutral float-left" title="Solver Implementation and Testing" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="continuous_solvers.html" class="btn btn-neutral float-right" title="Supported Continuous Solvers" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
   <hr/>
