@@ -23,28 +23,39 @@ Installing PySysLinkBaseBundle in Ubuntu:
 .. code-block:: bash
 
     wget https://github.com/PySysLink/PySysLinkBaseBundle/releases/download/v0.2.0/PySysLinkBaseBundle-0.1.0-Linux-x86_64.deb
+
     sudo apt install ./PySysLinkBaseBundle-0.1.0-Linux-x86_64.deb
 
     PySysLinkBase --help
+
     which PySysLinkBase
 
 
-Create a Python environment and install the Toolkit:
+You also need the high level Python utilities installed on the Python interpreter you will be using. For example, let us create the one we will use for the tutorial.
+
+Create a folder for the tutorial, create a Python environment and install the Toolkit:
 
 .. code-block:: bash
 
+    mkdir ~/pysyslink_test
+    cd ~/pysyslink_test
+
     python -m venv venv
+
     source venv/bin/activate
+
     python -m pip install pysyslink-toolkit
 
     pysyslink --help
 
 .. note::
-    Make sure that the python interpreter *bin* folder is in *$PATH* 
+    Make sure that the python interpreter *bin* folder is in *$PATH*. If it is not, add it, for example with the following command:
     
-    (e.g. ``~/pysyslink/PySysLinkExamples/getting_started/venv/bin``)
+    .. code-block:: 
 
-Install the PySysLink editor extension from the VS Code Marketplace.
+        export PATH=$PATH:~/pysyslink_test/venv/bin
+
+Finally, install the PySysLink editor extension from the VS Code Marketplace.
 
 .. image:: _static/media/pysyslinkeditor_vscodemarket.png
 
@@ -54,7 +65,14 @@ First run
 .. note::
     The full code for the getting started example is available in `getting_started <https://github.com/PySysLink/PySysLinkExamples/tree/main/getting_started>`_.
 
-Open an empty folder in VS Code (or one containing just the python venv with pysyslink-toolkit installed).
+Open the ``pysyslink_test`` folder in VSCode:
+
+.. code-block::
+
+    cd ~/pysyslink_test
+    code .
+
+You need to select the Python interpreter to use. Select it with ``CTR+P`` -> ``Python: Select Interpreter`` -> ``venv (3.1X.X) ./venv/bin/python``.
 
 Create a file named ``model.pslk``, and open it. An editor canvas should appear:
 
@@ -73,19 +91,26 @@ Generate three new files, so that your folder looks like this:
     |-- init_script.py
 
 In the ``toolkit_config.yaml`` file the configuration of the high level ``pysyslink-toolkit`` is defined. 
-On it, the paths to discover block library plugins are defined: 
+On it, the paths to discover block library plugins are defined. Copy the following content to the file: 
 
 .. code-block:: yaml
 
     plugin_paths:
         - /lib/pysyslink_plugins
 
+
+And change the ``plugin_paths`` to point to your PySysLinkBase installation. 
+
 .. note:: 
-    Check your actual installation path with the ``which PySysLinkBase`` command. You will find the ``pysyslink_plugins`` folder on the ``../lib`` folder
+    Check your actual installation path with the ``which PySysLinkBase`` command. You will find the ``pysyslink_plugins`` folder on the ``../lib`` folder relative to the ``PySysLinkBase`` executable.
 
-    (e.g. ``/usr/local/bin/PySysLinkBase`` -> ``/usr/local/lib/pysyslink_plugins``)
+    e.g.:
 
-In the ``simulation_options.yaml`` file the configurations of the low level simulation are defined, used by ``PySysLinkBase``:
+    ``/usr/local/bin/PySysLinkBase`` -> ``/usr/local/lib/pysyslink_plugins``
+
+    ``/usr/bin/PySysLinkBase`` -> ``/usr/lib/pysyslink_plugins``
+
+In the ``simulation_options.yaml`` file the configurations of the low level simulation are defined, used by ``PySysLinkBase``. Copy this to the file:
 
 .. code-block:: yaml
 
@@ -109,6 +134,8 @@ In the ``simulation_options.yaml`` file the configurations of the low level simu
     SaveToJson: true
     OutputJsonFile: ./simulation_output.json
 
+And change the ``PluginDirs`` and the ``BasicCppSupport/libraryPluginPath`` paths to the correct ones, as before.
+
 In the ``init_script.py`` file variables and objects can be initialized to parametrize the high level model:
 
 .. code-block:: python
@@ -117,13 +144,19 @@ In the ``init_script.py`` file variables and objects can be initialized to param
 
     k = math.sqrt(2.0)
 
-Configure the file references on the ``model.pslk`` file using the file selectors on the top menu:
+Configure the file references on the ``model.pslk`` file using the file selectors on the top menu. Do so by clicking the browse buttons.
 
 .. image:: _static/media/configure_files.png
 
 Now, you should be able to click the ``Refresh Palette`` button and read the available block libraries:
 
 .. image:: _static/media/block_library.png
+
+.. tip::
+
+    If it fails, make sure that the Python interpreter is selected on VSCode, and that the ``pysyslink_toolkit`` is installed on the interpreter. 
+    
+    Close and open the ``model.pslk``, or close and open the VSCode window.
 
 Drag and drop the blocks from the block palette to the canvas. Connect the blocks to each other using links.
 You can build a model, for example the one below:

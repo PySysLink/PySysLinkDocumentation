@@ -4,7 +4,7 @@ PySysLink
 PySysLink is a block-based simulation framework for building and running
 dynamic system models.
 
-PySysLink Advantages
+PySysLink Features
 --------------------
 
 * **Model visually in VS Code:** 
@@ -33,12 +33,6 @@ each of the components on the framework.
 .. * :doc:`quickstart_editor` for visual model building.
 .. * :doc:`quickstart_toolkit` for compiling and running a model from the command line.
 .. * :doc:`architecture` for the system boundaries and generated files.
-
-.. note::
-
-   This documentation is an initial rewrite. Commands, release links, and
-   screenshots marked ``TODO: review`` or ``TODO: verify`` need confirmation
-   against the release you are using.
 
 .. toctree::
    :maxdepth: 2

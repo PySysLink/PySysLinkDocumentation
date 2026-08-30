@@ -223,3 +223,8 @@ This example demonstrates how PySysLink is capable of using different explicit o
 allowing different optimizations on stability, accuracy or compute time, and also allowing comparisons such as the ones above.
 
 See :doc:`continuous_solvers` for the complete reference and additional solver options.
+
+
+.. note::
+
+    This example is based on a lecture of Dr. I. Arredondo of EHU. Many thanks to him.
