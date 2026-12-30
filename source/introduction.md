@@ -32,7 +32,7 @@ Below is the end‑to‑end flow of a typical PySysLink simulation:
    - Outputs are written to JSON or HDF5 files for further analysis.
 
 4. **Result Visualization**  
-   - Back in VS Code, **PySysLinkEditor** shows the results in the scope and display blocks of the model, giving you immediate feedback on its behavior.
+   - Back in VS Code, **PySysLinkEditor** plots the results in the scope blocks of the model, giving you immediate feedback on its behavior.
 
 ## General Structure
 

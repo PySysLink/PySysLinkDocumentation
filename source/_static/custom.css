@@ -1,0 +1,14 @@
+/* The text of the tables goes on in the next line, instead of making the table wider than the page */
+.wy-table-responsive table td,
+.wy-table-responsive table th {
+    white-space: normal;
+}
+
+.wy-table-responsive table td code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+}
+
+.wy-table-responsive table td img {
+    max-width: none;
+}

@@ -1,0 +1,5379 @@
+{
+  "categories": [
+    {
+      "name": "Basic",
+      "blocks": [],
+      "subcategories": [
+        {
+          "name": "Sources",
+          "blocks": [
+            "core_BasicBlocks/Constant",
+            "composed_blocks/Step",
+            "composed_blocks/Ramp",
+            "composed_blocks/SignalGenerator",
+            "composed_blocks/Clock",
+            "core_BasicBlocks/RandomNumber",
+            "core_BasicBlocks/TableSource",
+            "composed_blocks/FromFile"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Sinks",
+          "blocks": [
+            "scope_library/scope",
+            "core_BasicBlocks/Display",
+            "core_BasicBlocks/StopSimulation"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Continuous",
+          "blocks": [
+            "core_BasicBlocks/Integrator",
+            "composed_blocks/Derivative",
+            "composed_blocks/TransferFunction",
+            "core_BasicBlocks/StateSpace",
+            "composed_blocks/PID",
+            "core_BasicBlocks/TransportDelay"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Discrete",
+          "blocks": [
+            "core_BasicBlocks/Delay",
+            "composed_blocks/DiscreteIntegrator",
+            "core_BasicBlocks/Accumulator",
+            "core_BasicBlocks/ContinuousToDiscrete",
+            "core_BasicBlocks/DiscreteToContinuous"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Math",
+          "blocks": [
+            "core_BasicBlocks/Adder",
+            "core_BasicBlocks/Gain",
+            "core_BasicBlocks/Product",
+            "composed_blocks/MathFunction",
+            "composed_blocks/Trigonometry",
+            "composed_blocks/Rounding",
+            "core_BasicBlocks/MinMax"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Matrix",
+          "blocks": [
+            "core_BasicBlocks/PackMatrix",
+            "core_BasicBlocks/UnpackMatrix",
+            "composed_blocks/Transpose",
+            "composed_blocks/MatrixInverse",
+            "composed_blocks/Reduce"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Logic",
+          "blocks": [
+            "core_BasicBlocks/LogicalOperator",
+            "core_BasicBlocks/RelationalOperator",
+            "composed_blocks/CompareToConstant",
+            "composed_blocks/EdgeDetector"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Nonlinear",
+          "blocks": [
+            "core_BasicBlocks/Saturation",
+            "composed_blocks/DeadZone",
+            "core_BasicBlocks/Relay",
+            "composed_blocks/Quantizer",
+            "composed_blocks/RateLimiter",
+            "core_BasicBlocks/LookupTable"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Routing",
+          "blocks": [
+            "routing_library/goto",
+            "routing_library/from",
+            "core_BasicBlocks/Switch",
+            "core_BasicBlocks/Concatenate",
+            "core_BasicBlocks/Selector",
+            "core_BasicBlocks/TypeConversion"
+          ],
+          "subcategories": []
+        }
+      ]
+    },
+    {
+      "name": "Structure",
+      "blocks": [],
+      "subcategories": [
+        {
+          "name": "Subsystems",
+          "blocks": [
+            "subsystems_library/subsystem",
+            "subsystems_library/submodel",
+            "subsystems_library/input_port",
+            "subsystems_library/output_port"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Annotations",
+          "blocks": [
+            "annotations_library/note"
+          ],
+          "subcategories": []
+        }
+      ]
+    },
+    {
+      "name": "External",
+      "blocks": [],
+      "subcategories": [
+        {
+          "name": "User code",
+          "blocks": [
+            "python_plugin/PythonBlockEmbedded",
+            "python_plugin/PythonFileBlock",
+            "shared_library_plugin/CppBlockEmbedded",
+            "shared_library_plugin/CMakeBlock"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Co-simulation",
+          "blocks": [
+            "fmu_library/FMU",
+            "ngspice_library/Ngspice",
+            "ghdl_library/GHDL"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "Communication",
+          "blocks": [
+            "core_BasicBlocksCommunication/OPCUAServer",
+            "core_BasicBlocksCommunication/ReadValue",
+            "core_BasicBlocksCommunication/WriteValue"
+          ],
+          "subcategories": []
+        }
+      ]
+    },
+    {
+      "name": "Uncategorized",
+      "blocks": [],
+      "subcategories": [
+        {
+          "name": "core_SharedLibraryBlocks",
+          "blocks": [
+            "core_SharedLibraryBlocks/SharedLibrary"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "core_GHDLBlocks",
+          "blocks": [
+            "core_GHDLBlocks/GHDL"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "core_BasicBlocksFMU",
+          "blocks": [
+            "core_BasicBlocksFMU/BasicFMU"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "core_NgspiceBlocks",
+          "blocks": [
+            "core_NgspiceBlocks/Ngspice"
+          ],
+          "subcategories": []
+        },
+        {
+          "name": "core_BasicBlocksPython",
+          "blocks": [
+            "core_BasicBlocksPython/BasicPython"
+          ],
+          "subcategories": []
+        }
+      ]
+    }
+  ],
+  "hidden": [
+    "core_SharedLibraryBlocks/SharedLibrary",
+    "core_GHDLBlocks/GHDL",
+    "core_BasicBlocksFMU/BasicFMU",
+    "core_NgspiceBlocks/Ngspice",
+    "core_BasicBlocksPython/BasicPython"
+  ],
+  "blocks": {
+    "annotations_library/note": {
+      "description": "Text in the diagram, that can have equations. It does not change the simulation.",
+      "properties": [
+        {
+          "name": "Text",
+          "type": "multiline",
+          "defaultValue": "Double click to edit. Equations are LaTeX: $e^{i\\pi} + 1 = 0$",
+          "description": "It is only shown in the diagram. The equations are LaTeX inside of $ or $$"
+        }
+      ],
+      "inputs": {
+        "number": 0
+      },
+      "outputs": {
+        "number": 0
+      }
+    },
+    "composed_blocks/Clock": {
+      "description": "The simulation time, in seconds.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        }
+      ],
+      "inputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/CompareToConstant": {
+      "description": "Compares the input with a constant. The output is true when the comparison is met. With matrices, each element is compared.",
+      "properties": [
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>"
+          ]
+        },
+        {
+          "name": "Operator",
+          "type": "enum",
+          "defaultValue": ">=",
+          "description": "Comparison of the input with the Constant",
+          "options": [
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "==",
+            "!="
+          ]
+        },
+        {
+          "name": "Constant",
+          "type": "DataType",
+          "defaultValue": 0
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly when the result changes"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type_expression": "\"matrix<bool>\" if \"matrix\" in DataType else \"bool\"",
+            "inheritance_group": 1
+          }
+        }
+      }
+    },
+    "composed_blocks/DeadZone": {
+      "description": "The output is zero when the input is between Start and End. Out of them, it is the difference between the input and the nearest one.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "double",
+            "matrix<double>"
+          ]
+        },
+        {
+          "name": "Start",
+          "type": "DataType",
+          "defaultValue": -0.5
+        },
+        {
+          "name": "End",
+          "type": "DataType",
+          "defaultValue": 0.5
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/Derivative": {
+      "description": "Derivative of the input. The continuous one has a first order filter, since the exact derivative of a signal can not be calculated. The discrete one is the difference with the previous sample, divided by the sample time.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        },
+        {
+          "name": "FilterTimeConstant",
+          "type": "double",
+          "defaultValue": 0.01,
+          "description": "Smaller values are closer to the exact derivative, but need shorter steps",
+          "unit": "s",
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "InitialInput",
+          "type": "double",
+          "defaultValue": 0,
+          "description": "Value of the input before the start"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/DiscreteIntegrator": {
+      "description": "Integral of a discrete signal, calculated with the forward Euler, backward Euler or trapezoidal method. The output can have limits.",
+      "properties": [
+        {
+          "name": "Method",
+          "type": "enum",
+          "defaultValue": "forward Euler",
+          "description": "With forward Euler, the output does not depend on the current input",
+          "options": [
+            "forward Euler",
+            "backward Euler",
+            "trapezoidal"
+          ]
+        },
+        {
+          "name": "InitialValue",
+          "type": "double",
+          "defaultValue": 0
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1
+        },
+        {
+          "name": "LimitOutput",
+          "type": "bool",
+          "defaultValue": false,
+          "description": "Keep the integral between LowerLimit and UpperLimit"
+        },
+        {
+          "name": "UpperLimit",
+          "type": "double",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "LimitOutput": true
+          }
+        },
+        {
+          "name": "LowerLimit",
+          "type": "double",
+          "defaultValue": -1,
+          "visibleWhen": {
+            "LimitOutput": true
+          }
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/EdgeDetector": {
+      "description": "Detects the changes of a boolean signal. The output is true only in the sample where the input changes.",
+      "properties": [
+        {
+          "name": "Edge",
+          "type": "enum",
+          "defaultValue": "rising",
+          "description": "rising is from false to true, and falling from true to false",
+          "options": [
+            "rising",
+            "falling",
+            "either"
+          ]
+        },
+        {
+          "name": "InitialValue",
+          "type": "bool",
+          "defaultValue": false,
+          "description": "Value of the input before the first sample"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "bool",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "bool",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/FromFile": {
+      "description": "Signal given by two columns of a text file, one with the times and another one with the values. The columns can be separated by commas, semicolons, tabs or spaces, and the file can start with lines of headers. It is used, for example, to simulate a model with measured data.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        },
+        {
+          "name": "File",
+          "type": "file",
+          "defaultValue": "",
+          "description": "Text file with columns of numbers, such as a CSV. It is read when the system is compiled",
+          "filters": {
+            "Text files": [
+              "csv",
+              "txt",
+              "dat",
+              "tsv"
+            ],
+            "All files": [
+              "*"
+            ]
+          }
+        },
+        {
+          "name": "TimeColumn",
+          "type": "int",
+          "defaultValue": 0,
+          "description": "Number of the column with the times, from 0",
+          "min": 0
+        },
+        {
+          "name": "ValueColumn",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of the column with the values, from 0",
+          "min": 0
+        },
+        {
+          "name": "Interpolation",
+          "type": "enum",
+          "defaultValue": "linear",
+          "options": [
+            "linear",
+            "hold"
+          ]
+        },
+        {
+          "name": "AfterEnd",
+          "type": "enum",
+          "defaultValue": "hold",
+          "description": "The signal after the last time of the file",
+          "options": [
+            "hold",
+            "extrapolate",
+            "repeat"
+          ]
+        }
+      ],
+      "inputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/MathFunction": {
+      "description": "Mathematical function of the input, such as an exponential, a logarithm, a square root or an absolute value. The functions pow, hypot, mod and rem have two inputs.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "complex_double",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Function",
+          "type": "enum",
+          "defaultValue": "exp",
+          "description": "Applied to each element of a matrix. There are only abs, sign, square, mod and rem for int, and not all of them for complex_double",
+          "options": [
+            "abs",
+            "sign",
+            "square",
+            "sqrt",
+            "reciprocal",
+            "exp",
+            "log",
+            "log10",
+            "log2",
+            "pow",
+            "hypot",
+            "mod",
+            "rem",
+            "conj"
+          ]
+        }
+      ],
+      "inputs": {
+        "number": "2 if Function in [\"pow\", \"hypot\", \"mod\", \"rem\"] else 1",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "int",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "complex_double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<int>",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<complex_double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[\"base\", \"exponent\"] if Function == \"pow\" else [\"x\", \"y\"] if PortCount == 2 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "int",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "complex_double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<int>",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<complex_double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/MatrixInverse": {
+      "description": "Inverse of a square matrix, or pseudo inverse of any matrix.",
+      "properties": [
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "matrix<double>",
+          "options": [
+            "matrix<double>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "PseudoInverse",
+          "type": "bool",
+          "defaultValue": false,
+          "description": "For matrices that are singular or not square"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/PID": {
+      "description": "Continuous or discrete PID controller, whose input is the error, or the setpoint and the measurement. The derivative term has a filter, and the output can have limits, with several methods to avoid the windup of the integral.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        },
+        {
+          "name": "Inputs",
+          "type": "enum",
+          "defaultValue": "error",
+          "options": [
+            "error",
+            "setpoint and measurement"
+          ]
+        },
+        {
+          "name": "Kp",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "Proportional gain"
+        },
+        {
+          "name": "Ki",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "Integral gain"
+        },
+        {
+          "name": "Kd",
+          "type": "double",
+          "defaultValue": 0,
+          "description": "Derivative gain"
+        },
+        {
+          "name": "FilterCoefficient",
+          "type": "double",
+          "defaultValue": 100,
+          "description": "N in the derivative term, Kd N s / (s + N)"
+        },
+        {
+          "name": "ProportionalSetpointWeight",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "Part of the setpoint in the proportional term",
+          "visibleWhen": {
+            "Inputs": "setpoint and measurement"
+          }
+        },
+        {
+          "name": "DerivativeSetpointWeight",
+          "type": "double",
+          "defaultValue": 0,
+          "description": "Part of the setpoint in the derivative term. With 0, the steps of the setpoint do not make peaks",
+          "visibleWhen": {
+            "Inputs": "setpoint and measurement"
+          }
+        },
+        {
+          "name": "InitialIntegral",
+          "type": "double",
+          "defaultValue": 0,
+          "description": "Integral term at the start"
+        },
+        {
+          "name": "LimitOutput",
+          "type": "bool",
+          "defaultValue": false,
+          "description": "Keep the output between LowerLimit and UpperLimit"
+        },
+        {
+          "name": "UpperLimit",
+          "type": "double",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "LimitOutput": true
+          }
+        },
+        {
+          "name": "LowerLimit",
+          "type": "double",
+          "defaultValue": -1,
+          "visibleWhen": {
+            "LimitOutput": true
+          }
+        },
+        {
+          "name": "AntiWindup",
+          "type": "enum",
+          "defaultValue": "back calculation",
+          "description": "What to do with the integral when the output is limited",
+          "options": [
+            "none",
+            "back calculation",
+            "limit integral"
+          ],
+          "visibleWhen": {
+            "LimitOutput": true
+          }
+        },
+        {
+          "name": "BackCalculationGain",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "How fast the integral follows the limited output",
+          "visibleWhen": {
+            "LimitOutput": true,
+            "AntiWindup": "back calculation"
+          }
+        }
+      ],
+      "inputs": {
+        "number": "1 if Inputs == \"error\" else 2",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[\"error\"] if Inputs == \"error\" else [\"setpoint\", \"measurement\"]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/Quantizer": {
+      "description": "Rounds the input to the nearest multiple of an interval, like an analog to digital converter.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "double",
+            "matrix<double>"
+          ]
+        },
+        {
+          "name": "Interval",
+          "type": "double",
+          "defaultValue": 0.5
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/Ramp": {
+      "description": "Constant until a start time, when it begins to grow with a constant slope.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        },
+        {
+          "name": "StartTime",
+          "type": "double",
+          "defaultValue": 0
+        },
+        {
+          "name": "InitialValue",
+          "type": "double",
+          "defaultValue": 0
+        },
+        {
+          "name": "Slope",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "Change of the output in each second"
+        }
+      ],
+      "inputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/RateLimiter": {
+      "description": "Limits the slope of the signal. When the input changes faster than the limits, the output follows it with the greatest slope that is allowed.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        },
+        {
+          "name": "RisingLimit",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "Greatest slope, in units per second"
+        },
+        {
+          "name": "FallingLimit",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Smallest slope, that is negative, in units per second"
+        },
+        {
+          "name": "InitialValue",
+          "type": "double",
+          "defaultValue": 0
+        },
+        {
+          "name": "TimeConstant",
+          "type": "double",
+          "defaultValue": 0.01,
+          "description": "The output follows the input with this delay when its rate is not limited",
+          "unit": "s",
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/Reduce": {
+      "description": "Reduces a matrix to one value, such as the sum of its elements, its norm or its determinant. Some functions can also give one value for each column or row.",
+      "properties": [
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "matrix<double>",
+          "options": [
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Function",
+          "type": "enum",
+          "defaultValue": "sum",
+          "description": "Only sum, product, min, max and trace for matrix<int>, and no min and max for matrix<complex_double>",
+          "options": [
+            "sum",
+            "product",
+            "mean",
+            "min",
+            "max",
+            "norm",
+            "trace",
+            "determinant"
+          ]
+        },
+        {
+          "name": "Dimension",
+          "type": "enum",
+          "defaultValue": "all",
+          "description": "One value for the whole matrix, or one for each column or row",
+          "options": [
+            "all",
+            "columns",
+            "rows"
+          ],
+          "visibleWhen": {
+            "Function": [
+              "sum",
+              "product",
+              "mean",
+              "min",
+              "max"
+            ]
+          }
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type_expression": "DataType if Dimension != \"all\" and Function in [\"sum\", \"product\", \"mean\", \"min\", \"max\"] else \"int\" if DataType == \"matrix<int>\" else \"double\" if DataType == \"matrix<double>\" else \"complex_double\"",
+            "inheritance_group": 1
+          }
+        }
+      }
+    },
+    "composed_blocks/Rounding": {
+      "description": "Rounds the input to an integer value, without changing its type.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "double",
+            "matrix<double>"
+          ]
+        },
+        {
+          "name": "Function",
+          "type": "enum",
+          "defaultValue": "round",
+          "description": "fix rounds towards zero",
+          "options": [
+            "round",
+            "floor",
+            "ceil",
+            "fix"
+          ]
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/SignalGenerator": {
+      "description": "Periodic signal with the shape of a sine, a square, a triangle or a sawtooth.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        },
+        {
+          "name": "Waveform",
+          "type": "enum",
+          "defaultValue": "sine",
+          "options": [
+            "sine",
+            "square",
+            "triangle",
+            "sawtooth"
+          ]
+        },
+        {
+          "name": "Amplitude",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "Greatest difference with the Offset"
+        },
+        {
+          "name": "Offset",
+          "type": "double",
+          "defaultValue": 0,
+          "description": "Added to the signal"
+        },
+        {
+          "name": "Frequency",
+          "type": "double",
+          "defaultValue": 1,
+          "unit": "Hz"
+        },
+        {
+          "name": "Phase",
+          "type": "double",
+          "defaultValue": 0,
+          "unit": "rad"
+        },
+        {
+          "name": "DutyCycle",
+          "type": "double",
+          "defaultValue": 0.5,
+          "description": "Part of the period with the high value",
+          "visibleWhen": {
+            "Waveform": "square"
+          }
+        }
+      ],
+      "inputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/Step": {
+      "description": "Changes from an initial value to a final one at a given time.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        },
+        {
+          "name": "StepTime",
+          "type": "double",
+          "defaultValue": 1
+        },
+        {
+          "name": "InitialValue",
+          "type": "double",
+          "defaultValue": 0
+        },
+        {
+          "name": "FinalValue",
+          "type": "double",
+          "defaultValue": 1
+        }
+      ],
+      "inputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/TransferFunction": {
+      "description": "Continuous or discrete linear system with one input and one output, given by the coefficients of its transfer function, or by its zeros, poles and gain. The order of the numerator can not be higher than the one of the denominator.",
+      "properties": [
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        },
+        {
+          "name": "Form",
+          "type": "enum",
+          "defaultValue": "coefficients",
+          "options": [
+            "coefficients",
+            "zeros and poles"
+          ]
+        },
+        {
+          "name": "Numerator",
+          "type": "double[]",
+          "defaultValue": [
+            1
+          ],
+          "description": "Coefficients, the one of the highest power first",
+          "visibleWhen": {
+            "Form": "coefficients"
+          }
+        },
+        {
+          "name": "Denominator",
+          "type": "double[]",
+          "defaultValue": [
+            1,
+            1
+          ],
+          "description": "Coefficients, the one of the highest power first",
+          "visibleWhen": {
+            "Form": "coefficients"
+          }
+        },
+        {
+          "name": "Zeros",
+          "type": "complex_double[]",
+          "defaultValue": [],
+          "description": "Complex ones like -1+2j, in conjugate pairs",
+          "visibleWhen": {
+            "Form": "zeros and poles"
+          }
+        },
+        {
+          "name": "Poles",
+          "type": "complex_double[]",
+          "defaultValue": [
+            "-1"
+          ],
+          "description": "Complex ones like -1+2j, in conjugate pairs",
+          "visibleWhen": {
+            "Form": "zeros and poles"
+          }
+        },
+        {
+          "name": "Gain",
+          "type": "double",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "Form": "zeros and poles"
+          }
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/Transpose": {
+      "description": "Transpose of a matrix. With complex numbers, it can also be the conjugate transpose.",
+      "properties": [
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "matrix<double>",
+          "options": [
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Conjugate",
+          "type": "bool",
+          "defaultValue": false,
+          "description": "Also conjugate the elements",
+          "visibleWhen": {
+            "DataType": "matrix<complex_double>"
+          }
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "composed_blocks/Trigonometry": {
+      "description": "Trigonometric and hyperbolic functions, and their inverses. The function atan2 has two inputs, and gives the angle of a vector in the four quadrants.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "double",
+            "complex_double",
+            "matrix<double>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Function",
+          "type": "enum",
+          "defaultValue": "sin",
+          "description": "The angles are in radians",
+          "options": [
+            "sin",
+            "cos",
+            "tan",
+            "asin",
+            "acos",
+            "atan",
+            "atan2",
+            "sinh",
+            "cosh",
+            "tanh",
+            "asinh",
+            "acosh",
+            "atanh"
+          ]
+        }
+      ],
+      "inputs": {
+        "number": "2 if Function == \"atan2\" else 1",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "int",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "complex_double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<int>",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<complex_double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[\"y\", \"x\"] if Function == \"atan2\" else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "int",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "complex_double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<int>",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<double>",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "matrix<complex_double>",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Accumulator": {
+      "description": "Sum of the input in all the previous samples, plus the initial value. The current sample is not in the sum until the next one.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "InitialValue",
+          "type": "DataType",
+          "defaultValue": 0
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Adder": {
+      "description": "Sum of the inputs, each one multiplied by its gain. A gain of -1 subtracts the input. The number of gains is the number of inputs.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Gains",
+          "type": "DataType[]",
+          "defaultValue": [
+            1,
+            1
+          ],
+          "description": "One for each input"
+        }
+      ],
+      "inputs": {
+        "number": "length(Gains)",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[\"+\" if gain == 1 else \"−\" if gain == -1 else str(gain) for gain in Gains]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Concatenate": {
+      "description": "Joins several matrices in a bigger one, one below the other (vertical) or one next to the other (horizontal).",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "matrix<double>",
+          "options": [
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Direction",
+          "type": "enum",
+          "defaultValue": "vertical",
+          "options": [
+            "vertical",
+            "horizontal"
+          ]
+        },
+        {
+          "name": "NumberOfInputs",
+          "type": "int",
+          "defaultValue": 2,
+          "min": 1
+        }
+      ],
+      "inputs": {
+        "number": "NumberOfInputs",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Constant": {
+      "description": "A constant value of any type. The value can be a number, a text, a matrix or an expression with the variables of the model.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Value",
+          "type": "DataType",
+          "defaultValue": 1
+        }
+      ],
+      "inputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/ContinuousToDiscrete": {
+      "description": "Samples a continuous signal, to use it in the discrete part of a model. The output has the value of the input at the last sample.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1
+        },
+        {
+          "name": "DiscreteSampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Time between two samples of the output, in seconds, or -1 to inherit it"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Delay": {
+      "description": "Delays a discrete signal a number of samples. With one sample, it is the unit delay, used to store the state of the discrete systems.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Samples",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of samples",
+          "min": 1
+        },
+        {
+          "name": "InitialValue",
+          "type": "DataType",
+          "defaultValue": 0,
+          "description": "Output until the first delayed sample arrives"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/DiscreteToContinuous": {
+      "description": "Continuous signal from a discrete one, to use it in the continuous part of a model. Between two samples, the output keeps the last value (zero order hold), or follows the line of the last two values (first order hold).",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Hold",
+          "type": "enum",
+          "defaultValue": "zero order",
+          "description": "The first order one is only for double and matrix<double>",
+          "options": [
+            "zero order",
+            "first order"
+          ]
+        },
+        {
+          "name": "DiscreteSampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Time between two samples of the input, in seconds, or -1 to inherit it"
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Display": {
+      "description": "Saves the input in the results of the simulation. It is not plotted in the editor: use it to process the values with other tools, and the scope block to see them.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Gain": {
+      "description": "Multiplies the input by a constant. With matrices, the gain can be another matrix, and the product can be the one of matrices, in any order, or the one of each element.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Gain",
+          "type": "DataType",
+          "defaultValue": 1
+        },
+        {
+          "name": "Multiplication",
+          "type": "enum",
+          "defaultValue": "input * gain",
+          "description": "Kind of product",
+          "options": [
+            "input * gain",
+            "gain * input",
+            "element-wise"
+          ],
+          "visibleWhen": {
+            "DataType": [
+              "matrix<int>",
+              "matrix<double>",
+              "matrix<complex_double>"
+            ]
+          }
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Integrator": {
+      "description": "Integral of the input over time, starting at an initial value. It is the basic block to build continuous systems, where its output is a state and its input is the derivative of that state. The output can have limits: the integral stops at a limit, and leaves it as soon as the sign of the input changes.",
+      "properties": [
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "double",
+            "matrix<double>"
+          ]
+        },
+        {
+          "name": "InitialValue",
+          "type": "DataType",
+          "defaultValue": 0,
+          "description": "With matrix<double>, it must have the size of the input"
+        },
+        {
+          "name": "LimitOutput",
+          "type": "bool",
+          "defaultValue": false,
+          "description": "Keep the integral between LowerLimit and UpperLimit"
+        },
+        {
+          "name": "UpperLimit",
+          "type": "double",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "LimitOutput": true
+          }
+        },
+        {
+          "name": "LowerLimit",
+          "type": "double",
+          "defaultValue": -1,
+          "visibleWhen": {
+            "LimitOutput": true
+          }
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly when the integrator value crosses zero, or reaches or leaves its limits"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/LogicalOperator": {
+      "description": "Logical operation between its inputs, that are boolean. With more than two inputs, XOR is true when an odd number of them are true. With matrices, it is calculated for each element.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "bool",
+          "options": [
+            "bool",
+            "matrix<bool>"
+          ]
+        },
+        {
+          "name": "Operator",
+          "type": "enum",
+          "defaultValue": "AND",
+          "options": [
+            "AND",
+            "OR",
+            "XOR",
+            "NAND",
+            "NOR",
+            "XNOR",
+            "NOT"
+          ]
+        },
+        {
+          "name": "NumberOfInputs",
+          "type": "int",
+          "defaultValue": 2,
+          "min": 1,
+          "visibleWhen": {
+            "Operator": [
+              "AND",
+              "OR",
+              "XOR",
+              "NAND",
+              "NOR",
+              "XNOR"
+            ]
+          }
+        }
+      ],
+      "inputs": {
+        "number": "1 if Operator == \"NOT\" else NumberOfInputs",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/LookupTable": {
+      "description": "Function of one or two inputs that is given by a table. The output for the values between the breakpoints is interpolated. In the table of two dimensions, the first input selects the row and the second one the column.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Dimensions",
+          "type": "int",
+          "defaultValue": 1,
+          "min": 1,
+          "max": 2
+        },
+        {
+          "name": "Breakpoints",
+          "type": "double[]",
+          "defaultValue": [
+            0,
+            1
+          ],
+          "description": "Values of the input, in ascending order",
+          "visibleWhen": {
+            "Dimensions": 1
+          }
+        },
+        {
+          "name": "Values",
+          "type": "double[]",
+          "defaultValue": [
+            0,
+            1
+          ],
+          "description": "Output for each of the Breakpoints",
+          "visibleWhen": {
+            "Dimensions": 1
+          }
+        },
+        {
+          "name": "RowBreakpoints",
+          "type": "double[]",
+          "defaultValue": [
+            0,
+            1
+          ],
+          "description": "Values of the first input for each row of the table",
+          "visibleWhen": {
+            "Dimensions": 2
+          }
+        },
+        {
+          "name": "ColumnBreakpoints",
+          "type": "double[]",
+          "defaultValue": [
+            0,
+            1
+          ],
+          "description": "Values of the second input for each column of the table",
+          "visibleWhen": {
+            "Dimensions": 2
+          }
+        },
+        {
+          "name": "Table",
+          "type": "matrix<double>",
+          "defaultValue": [
+            [
+              0,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "description": "Output for each row and column",
+          "visibleWhen": {
+            "Dimensions": 2
+          }
+        },
+        {
+          "name": "Interpolation",
+          "type": "enum",
+          "defaultValue": "linear",
+          "options": [
+            "linear",
+            "nearest",
+            "previous"
+          ]
+        },
+        {
+          "name": "Extrapolation",
+          "type": "enum",
+          "defaultValue": "clamp",
+          "description": "What to do when the input is out of the table",
+          "options": [
+            "clamp",
+            "linear",
+            "error"
+          ]
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly at the corners and jumps of the output"
+        }
+      ],
+      "inputs": {
+        "number": "Dimensions",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[\"row\", \"column\"] if Dimensions == 2 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/MinMax": {
+      "description": "Minimum or maximum of the inputs, that can be integers or real numbers. With matrices, it is calculated for each element.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Function",
+          "type": "enum",
+          "defaultValue": "min",
+          "options": [
+            "min",
+            "max"
+          ]
+        },
+        {
+          "name": "NumberOfInputs",
+          "type": "int",
+          "defaultValue": 2,
+          "min": 1
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly at the corners of the output"
+        }
+      ],
+      "inputs": {
+        "number": "NumberOfInputs",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/PackMatrix": {
+      "description": "Matrix made of one scalar signal for each element. It is used to join several signals in the column that the blocks with matrices need. The inputs are ordered by rows.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "description": "Type of the elements",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Rows",
+          "type": "int",
+          "defaultValue": 2
+        },
+        {
+          "name": "Columns",
+          "type": "int",
+          "defaultValue": 2
+        }
+      ],
+      "inputs": {
+        "number": "Rows * Columns",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[f\"{r},{c}\" for r in range(Rows) for c in range(Columns)]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "matrix<DataType>",
+            "inheritance_group": 1
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Product": {
+      "description": "Multiplies and divides its inputs, as given by the characters of Operations. For example, `**/` multiplies the first two inputs, and divides the result by the third one. With matrices, the product can be the one of each element or the one of matrices, where the division is the product by the inverse.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Operations",
+          "type": "string",
+          "defaultValue": "**",
+          "description": "One character for each input, * to multiply or / to divide"
+        },
+        {
+          "name": "Multiplication",
+          "type": "enum",
+          "defaultValue": "element-wise",
+          "description": "Kind of product",
+          "options": [
+            "element-wise",
+            "matrix"
+          ],
+          "visibleWhen": {
+            "DataType": [
+              "matrix<int>",
+              "matrix<double>",
+              "matrix<complex_double>"
+            ]
+          }
+        }
+      ],
+      "inputs": {
+        "number": "length(Operations)",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[\"÷\" if operation == \"/\" else \"×\" for operation in Operations]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/RandomNumber": {
+      "description": "Random numbers with a uniform or normal distribution, with a new one in each sample.",
+      "properties": [
+        {
+          "name": "Distribution",
+          "type": "enum",
+          "defaultValue": "uniform",
+          "options": [
+            "uniform",
+            "normal"
+          ]
+        },
+        {
+          "name": "Minimum",
+          "type": "double",
+          "defaultValue": 0,
+          "visibleWhen": {
+            "Distribution": "uniform"
+          }
+        },
+        {
+          "name": "Maximum",
+          "type": "double",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "Distribution": "uniform"
+          }
+        },
+        {
+          "name": "Mean",
+          "type": "double",
+          "defaultValue": 0,
+          "visibleWhen": {
+            "Distribution": "normal"
+          }
+        },
+        {
+          "name": "StandardDeviation",
+          "type": "double",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "Distribution": "normal"
+          }
+        },
+        {
+          "name": "Seed",
+          "type": "int",
+          "defaultValue": 0,
+          "description": "The same seed always gives the same numbers"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": 0.1
+        }
+      ],
+      "inputs": {
+        "number": 0
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/RelationalOperator": {
+      "description": "Compares two signals. The output is true when the comparison of the first input with the second one is met. With matrices, each element is compared.",
+      "properties": [
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>"
+          ]
+        },
+        {
+          "name": "Operator",
+          "type": "enum",
+          "defaultValue": ">=",
+          "description": "Comparison of A with B",
+          "options": [
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "==",
+            "!="
+          ]
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly when the result changes"
+        }
+      ],
+      "inputs": {
+        "number": 2,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "labels": [
+            "A",
+            "B"
+          ]
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type_expression": "\"matrix<bool>\" if \"matrix\" in DataType else \"bool\"",
+            "inheritance_group": 1
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Relay": {
+      "description": "Changes between two output values, with hysteresis. It turns on when the input reaches OnThreshold, and stays on until the input goes below OffThreshold.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OnThreshold",
+          "type": "double",
+          "defaultValue": 0.5,
+          "description": "Turns on when the input reaches this value"
+        },
+        {
+          "name": "OffThreshold",
+          "type": "double",
+          "defaultValue": -0.5,
+          "description": "Turns off when the input goes below this value"
+        },
+        {
+          "name": "OnValue",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "Output when it is on"
+        },
+        {
+          "name": "OffValue",
+          "type": "double",
+          "defaultValue": 0,
+          "description": "Output when it is off"
+        },
+        {
+          "name": "InitiallyOn",
+          "type": "bool",
+          "defaultValue": false,
+          "description": "State at the start when the input is between the thresholds"
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly at the jumps of the output"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Saturation": {
+      "description": "Limits the input between a lower and an upper value. With matrices, each element is limited.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "UpperSaturation",
+          "type": "DataType",
+          "defaultValue": 1
+        },
+        {
+          "name": "LowerSaturation",
+          "type": "DataType",
+          "defaultValue": -1
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly at the corners of the output"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/Selector": {
+      "description": "Takes some of the rows and columns of a matrix, in the given order.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "matrix<double>",
+          "options": [
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Rows",
+          "type": "int[]",
+          "defaultValue": [],
+          "description": "Numbers of the rows to take, from 0. Empty for all of them"
+        },
+        {
+          "name": "Columns",
+          "type": "int[]",
+          "defaultValue": [],
+          "description": "Numbers of the columns to take, from 0. Empty for all of them"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/StateSpace": {
+      "description": "Continuous or discrete linear system, given by its A, B, C and D matrices. It can have several inputs and outputs, with columns as the signals of its ports.",
+      "properties": [
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "description": "With matrix<double>, the input and output are columns with several signals",
+          "options": [
+            "double",
+            "matrix<double>"
+          ]
+        },
+        {
+          "name": "A",
+          "type": "matrix<double>",
+          "defaultValue": [
+            [
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "B",
+          "type": "matrix<double>",
+          "defaultValue": [
+            [
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "C",
+          "type": "matrix<double>",
+          "defaultValue": [
+            [
+              1.0
+            ]
+          ]
+        },
+        {
+          "name": "D",
+          "type": "matrix<double>",
+          "defaultValue": [
+            [
+              0.0
+            ]
+          ]
+        },
+        {
+          "name": "InitialState",
+          "type": "double[]",
+          "defaultValue": [],
+          "description": "Empty for zeros"
+        },
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/StopSimulation": {
+      "description": "Ends the simulation when its input has a given value, before its stop time. It can also make the simulation fail with a message, to detect conditions that must not happen.",
+      "properties": [
+        {
+          "name": "StopWhen",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Value of the input that stops the simulation"
+        },
+        {
+          "name": "Action",
+          "type": "enum",
+          "defaultValue": "stop",
+          "description": "End the simulation with its results, or make it fail",
+          "options": [
+            "stop",
+            "error"
+          ]
+        },
+        {
+          "name": "Message",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Text for the log"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "bool",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 0
+      }
+    },
+    "core_BasicBlocks/Switch": {
+      "description": "The output is one of the inputs, selected by the control, that is the first port. The control can be compared with a threshold to choose between two inputs, or be the number of the selected input.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Mode",
+          "type": "enum",
+          "defaultValue": "condition",
+          "description": "Select with a condition on the control, or use the control as the number of the input, from 0",
+          "options": [
+            "condition",
+            "index"
+          ]
+        },
+        {
+          "name": "NumberOfInputs",
+          "type": "int",
+          "defaultValue": 2,
+          "min": 1,
+          "visibleWhen": {
+            "Mode": "index"
+          }
+        },
+        {
+          "name": "Operator",
+          "type": "enum",
+          "defaultValue": ">=",
+          "description": "Comparison of the control with the threshold. It is not used with a bool control",
+          "options": [
+            "<",
+            "<=",
+            ">",
+            ">=",
+            "==",
+            "!="
+          ],
+          "visibleWhen": {
+            "Mode": "condition"
+          }
+        },
+        {
+          "name": "Threshold",
+          "type": "double",
+          "defaultValue": 0,
+          "visibleWhen": {
+            "Mode": "condition"
+          }
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly when the selected input changes",
+          "visibleWhen": {
+            "Mode": "condition"
+          }
+        }
+      ],
+      "inputs": {
+        "number": "3 if Mode == \"condition\" else NumberOfInputs + 1",
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          },
+          "0": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "double",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "int",
+                "inheritance_group": 0
+              },
+              {
+                "port_category": "FullySupportedSignalValue",
+                "signal_value_type": "bool",
+                "inheritance_group": 0
+              }
+            ],
+            "inheritance_group": 1
+          }
+        },
+        "labels": {
+          "generator": "[\"control\", \"true\", \"false\"] if Mode == \"condition\" else [\"control\"] + [f\"{i}\" for i in range(NumberOfInputs)]"
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/TableSource": {
+      "description": "Signal given by a list of times and values. Between two times the signal is a line, or keeps the last value. It can be repeated, for example to define a periodic signal with one of its periods. The solver makes a step at each one of the times, so the corners and jumps are exact.",
+      "properties": [
+        {
+          "name": "Times",
+          "type": "double[]",
+          "defaultValue": [
+            0,
+            1
+          ],
+          "description": "In ascending order. Two equal times make a jump"
+        },
+        {
+          "name": "Values",
+          "type": "double[]",
+          "defaultValue": [
+            0,
+            1
+          ],
+          "description": "One for each of the Times"
+        },
+        {
+          "name": "Interpolation",
+          "type": "enum",
+          "defaultValue": "linear",
+          "options": [
+            "linear",
+            "hold"
+          ]
+        },
+        {
+          "name": "BeforeStart",
+          "type": "enum",
+          "defaultValue": "hold",
+          "description": "The signal before the first of the Times",
+          "options": [
+            "hold",
+            "extrapolate"
+          ]
+        },
+        {
+          "name": "AfterEnd",
+          "type": "enum",
+          "defaultValue": "hold",
+          "description": "The signal after the last of the Times",
+          "options": [
+            "hold",
+            "extrapolate",
+            "repeat"
+          ]
+        },
+        {
+          "name": "Period",
+          "type": "double",
+          "defaultValue": 0,
+          "description": "0 is the time between the first and last Times",
+          "visibleWhen": {
+            "AfterEnd": "repeat"
+          }
+        },
+        {
+          "name": "MaximumInterval",
+          "type": "double",
+          "defaultValue": 0,
+          "description": "Longest time between two steps of the solver, or 0 for no limit",
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "TimeDomain",
+          "type": "enum",
+          "defaultValue": "continuous",
+          "options": [
+            "continuous",
+            "discrete",
+            "inherited"
+          ]
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "visibleWhen": {
+            "TimeDomain": "continuous"
+          }
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "visibleWhen": {
+            "TimeDomain": "discrete"
+          }
+        }
+      ],
+      "inputs": {
+        "number": 0
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/TransportDelay": {
+      "description": "Delays a continuous signal some time, like the flow through a pipe. The signal is saved at each step of the solver, and the values between two steps are interpolated.",
+      "properties": [
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "options": [
+            "double",
+            "matrix<double>"
+          ]
+        },
+        {
+          "name": "Delay",
+          "type": "double",
+          "defaultValue": 1,
+          "description": "In seconds, greater than 0"
+        },
+        {
+          "name": "InitialValue",
+          "type": "DataType",
+          "defaultValue": 0,
+          "description": "Output until the Delay has passed"
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1
+        },
+        {
+          "name": "ZeroCrossingDetection",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "Make the solver step exactly at the jumps of the output"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/TypeConversion": {
+      "description": "Converts a signal to another type, for example to connect the output of a block to an input of a different type.",
+      "properties": [
+        {
+          "name": "InputDataType",
+          "type": "enum",
+          "defaultValue": "int",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputDataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "description": "A scalar can only be converted to another scalar, and a matrix to another matrix",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Rounding",
+          "type": "enum",
+          "defaultValue": "nearest",
+          "description": "fix rounds towards zero",
+          "options": [
+            "nearest",
+            "floor",
+            "ceil",
+            "fix"
+          ],
+          "visibleWhen": {
+            "OutputDataType": [
+              "int",
+              "matrix<int>"
+            ]
+          }
+        },
+        {
+          "name": "ComplexPart",
+          "type": "enum",
+          "defaultValue": "real",
+          "description": "Part of the complex number that is converted",
+          "options": [
+            "real",
+            "imaginary",
+            "magnitude",
+            "phase"
+          ],
+          "visibleWhen": {
+            "InputDataType": [
+              "complex_double",
+              "matrix<complex_double>"
+            ]
+          }
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "InputDataType",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "OutputDataType",
+            "inheritance_group": 1
+          }
+        }
+      }
+    },
+    "core_BasicBlocks/UnpackMatrix": {
+      "description": "Separates a matrix in one scalar signal for each element. The outputs are ordered by rows.",
+      "properties": [
+        {
+          "name": "DataTypeCategory",
+          "type": "enum",
+          "defaultValue": "FullySupportedSignalValue",
+          "options": [
+            "Inherited",
+            "FullySupportedSignalValue"
+          ]
+        },
+        {
+          "name": "DataType",
+          "type": "enum",
+          "defaultValue": "double",
+          "description": "Type of the elements",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "Rows",
+          "type": "int",
+          "defaultValue": 2
+        },
+        {
+          "name": "Columns",
+          "type": "int",
+          "defaultValue": 2
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "DataTypeCategory",
+            "signal_value_type": "matrix<DataType>",
+            "inheritance_group": 1
+          }
+        }
+      },
+      "outputs": {
+        "number": "Rows * Columns",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "DataType",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[f\"{r},{c}\" for r in range(Rows) for c in range(Columns)]"
+        }
+      }
+    },
+    "core_BasicBlocksCommunication/OPCUAServer": {
+      "description": "Starts an OPC UA server during the simulation, to exchange variables with other programs, such as a PLC or a SCADA. Its output is the server, that is connected to the ReadValue and WriteValue blocks.",
+      "properties": [
+        {
+          "name": "VariableListFile",
+          "type": "file",
+          "defaultValue": "None",
+          "description": "JSON file with the names and types of the variables"
+        },
+        {
+          "name": "OPCUAServerPort",
+          "type": "int",
+          "defaultValue": 4840,
+          "description": "Port of the network",
+          "min": 1,
+          "max": 65535
+        }
+      ],
+      "inputs": {
+        "number": 0
+      },
+      "outputs": {
+        "number": 1
+      }
+    },
+    "core_BasicBlocksCommunication/ReadValue": {
+      "description": "Reads a variable of the server that is connected to its input. The output has the last value that other programs wrote.",
+      "properties": [
+        {
+          "name": "VariableName",
+          "type": "string",
+          "defaultValue": "None",
+          "description": "One of the variables of the server"
+        },
+        {
+          "name": "VariableType",
+          "type": "enum",
+          "defaultValue": "Double",
+          "description": "Type of the variable and of the output",
+          "options": [
+            "Double",
+            "Int",
+            "Bool",
+            "String"
+          ]
+        }
+      ],
+      "inputs": {
+        "number": 1
+      },
+      "outputs": {
+        "number": 1
+      }
+    },
+    "core_BasicBlocksCommunication/WriteValue": {
+      "description": "Writes its second input in a variable of the server that is connected to its first input, so that other programs can read it.",
+      "properties": [
+        {
+          "name": "VariableName",
+          "type": "string",
+          "defaultValue": "None",
+          "description": "One of the variables of the server"
+        },
+        {
+          "name": "VariableType",
+          "type": "enum",
+          "defaultValue": "Double",
+          "description": "Type of the variable and of the second input",
+          "options": [
+            "Double",
+            "Int",
+            "Bool",
+            "String"
+          ]
+        }
+      ],
+      "inputs": {
+        "number": 2
+      },
+      "outputs": {
+        "number": 0
+      }
+    },
+    "core_BasicBlocksFMU/BasicFMU": {
+      "description": "Simulates an FMU. It is the low level version of the FMU block.",
+      "properties": [
+        {
+          "name": "FMUPath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "File with the FMU",
+          "filters": {
+            "FMU files": [
+              "fmu"
+            ],
+            "All files": [
+              "*"
+            ]
+          }
+        },
+        {
+          "name": "InterfaceType",
+          "type": "enum",
+          "defaultValue": "Automatic",
+          "description": "With Automatic, it is CoSimulation if the FMU has it, and ModelExchange if not",
+          "options": [
+            "Automatic",
+            "CoSimulation",
+            "ModelExchange"
+          ]
+        },
+        {
+          "name": "FMUInputVariables",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Variables that are connected to the inputs, one for each port"
+        },
+        {
+          "name": "FMUOutputVariables",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Variables that are connected to the outputs, one for each port"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of the communication with CoSimulation, or -1 to inherit it. It must be -1 with ModelExchange"
+        }
+      ],
+      "inputs": {
+        "number": "length(FMUInputVariables)",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": "length(FMUOutputVariables)",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_BasicBlocksPython/BasicPython": {
+      "description": "Runs a function or a class of a Python file. It is the low level version of PythonBlockEmbedded and PythonFileBlock.",
+      "properties": [
+        {
+          "name": "PythonFilePath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "File with the code",
+          "filters": {
+            "Python files": [
+              "py"
+            ]
+          }
+        },
+        {
+          "name": "EntryPoint",
+          "type": "string",
+          "defaultValue": "compute_outputs",
+          "description": "Name of the function or class to run"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        },
+        {
+          "name": "Parameters",
+          "type": "string",
+          "defaultValue": "{}",
+          "description": "JSON object given to the class, for example {\"gain\": 2}"
+        },
+        {
+          "name": "PythonVersion",
+          "type": "enum",
+          "defaultValue": "default",
+          "description": "All Python blocks of a simulation must use the same version",
+          "options": [
+            "default",
+            "3.11",
+            "3.12",
+            "3.13",
+            "3.14"
+          ]
+        },
+        {
+          "name": "PythonEnvironment",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Virtual environment folder (optional)"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        }
+      }
+    },
+    "core_GHDLBlocks/GHDL": {
+      "description": "Simulates a VHDL design that is already elaborated with GHDL. It is the low level version of the GHDL block.",
+      "properties": [
+        {
+          "name": "SimulationExecutable",
+          "type": "file",
+          "defaultValue": "",
+          "description": "The elaborated design, or the ghdl command"
+        },
+        {
+          "name": "SimulationArguments",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Run options of GHDL"
+        },
+        {
+          "name": "TopEntity",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Top entity of the design"
+        },
+        {
+          "name": "ClockPort",
+          "type": "string",
+          "defaultValue": "clk",
+          "description": "Clock of the design"
+        },
+        {
+          "name": "ResetPort",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Only used at the beginning of the simulation (optional)"
+        },
+        {
+          "name": "ResetActiveLevel",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "true if the reset is active at high level"
+        },
+        {
+          "name": "ResetCycles",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of clock cycles with the reset active",
+          "min": 0
+        },
+        {
+          "name": "BooleanInputs",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Boolean ports of the entity for the inputs"
+        },
+        {
+          "name": "BooleanVectorInputs",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Bit vector ports of the entity for the inputs"
+        },
+        {
+          "name": "UnsignedInputs",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Unsigned ports of the entity for the inputs"
+        },
+        {
+          "name": "SignedInputs",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Signed ports of the entity for the inputs"
+        },
+        {
+          "name": "BooleanOutputs",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Boolean ports of the entity for the outputs"
+        },
+        {
+          "name": "BooleanVectorOutputs",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Bit vector ports of the entity for the outputs"
+        },
+        {
+          "name": "UnsignedOutputs",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Unsigned ports of the entity for the outputs"
+        },
+        {
+          "name": "SignedOutputs",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Signed ports of the entity for the outputs"
+        },
+        {
+          "name": "VpiLibraryPath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "File of the VPI module, or empty to use the installed one"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of the clock"
+        }
+      ],
+      "inputs": {
+        "number": "length(BooleanInputs) + length(BooleanVectorInputs) + length(UnsignedInputs) + length(SignedInputs)",
+        "types": {
+          "0-length(BooleanInputs)-1": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "bool",
+            "inheritance_group": 0
+          },
+          "length(BooleanInputs)-length(BooleanInputs)+length(BooleanVectorInputs)-1": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "matrix<bool>",
+            "inheritance_group": 1
+          },
+          "others": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 2
+          }
+        }
+      },
+      "outputs": {
+        "number": "length(BooleanOutputs) + length(BooleanVectorOutputs) + length(UnsignedOutputs) + length(SignedOutputs)",
+        "types": {
+          "0-length(BooleanOutputs)-1": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "bool",
+            "inheritance_group": 3
+          },
+          "length(BooleanOutputs)-length(BooleanOutputs)+length(BooleanVectorOutputs)-1": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "matrix<bool>",
+            "inheritance_group": 4
+          },
+          "others": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 5
+          }
+        }
+      }
+    },
+    "core_NgspiceBlocks/Ngspice": {
+      "description": "Simulates an electronic circuit with ngspice. It is the low level version of the Ngspice block.",
+      "properties": [
+        {
+          "name": "NetlistPath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "Netlist with a .tran analysis"
+        },
+        {
+          "name": "NgspiceLibraryPath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "File of the ngspice library, or empty to use the one that the system finds"
+        },
+        {
+          "name": "InputSources",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Sources of the netlist that are driven by the inputs, one for each port"
+        },
+        {
+          "name": "OutputVectors",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Vectors of ngspice for the outputs, like v(out) or i(Vdrive), one for each port"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputSources)",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": "length(OutputVectors)",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "core_SharedLibraryBlocks/SharedLibrary": {
+      "description": "Runs a function of a shared library that is already built. It is the low level version of CppBlockEmbedded and CMakeBlock.",
+      "properties": [
+        {
+          "name": "SharedLibraryPath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "File of the library (.so)"
+        },
+        {
+          "name": "ComputeFunctionName",
+          "type": "string",
+          "defaultValue": "computeBlock",
+          "description": "Exported function that calculates the outputs"
+        },
+        {
+          "name": "ZeroCrossingsFunctionName",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Exported function with the zero crossings of the block (optional)"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [],
+          "description": "Type of each input port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [],
+          "description": "Type of each output port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        }
+      }
+    },
+    "fmu_library/FMU": {
+      "description": "Simulates a model that was exported from another tool as an FMU, with the versions 1.0, 2.0 or 3.0 of the FMI standard. The block also has a property for each parameter of the FMU.",
+      "properties": [
+        {
+          "name": "FMUPath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "File with the FMU",
+          "filters": {
+            "FMU files": [
+              "fmu"
+            ],
+            "All files": [
+              "*"
+            ]
+          }
+        },
+        {
+          "name": "InterfaceType",
+          "type": "enum",
+          "defaultValue": "Automatic",
+          "description": "With Automatic, it is CoSimulation if the FMU has it, and ModelExchange if not",
+          "options": [
+            "Automatic",
+            "CoSimulation",
+            "ModelExchange"
+          ]
+        },
+        {
+          "name": "FMUInputVariables",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Variables that are connected to the inputs, one for each port"
+        },
+        {
+          "name": "FMUOutputVariables",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Variables that are connected to the outputs, one for each port"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of the communication with CoSimulation, or -1 to inherit it. It must be -1 with ModelExchange"
+        }
+      ],
+      "inputs": {
+        "number": "length(FMUInputVariables)",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[name for name in FMUInputVariables]"
+        }
+      },
+      "outputs": {
+        "number": "length(FMUOutputVariables)",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        },
+        "labels": {
+          "generator": "[name for name in FMUOutputVariables]"
+        }
+      }
+    },
+    "ghdl_library/GHDL": {
+      "description": "Simulates a digital design written in VHDL with GHDL, together with the rest of the model. The ports are the ones of the top entity, except its clock and reset, and each sample is a clock cycle.",
+      "properties": [
+        {
+          "name": "VhdlFiles",
+          "type": "file[]",
+          "defaultValue": [],
+          "description": "In the order in which they have to be analyzed, the top entity usually is in the last one",
+          "filters": {
+            "VHDL": [
+              "vhd",
+              "vhdl"
+            ]
+          }
+        },
+        {
+          "name": "TopEntity",
+          "type": "string",
+          "defaultValue": "",
+          "description": "By default, the last entity of the last file"
+        },
+        {
+          "name": "Generics",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Values for the generics of the top entity, like WIDTH=8"
+        },
+        {
+          "name": "VhdlStandard",
+          "type": "enum",
+          "defaultValue": "08",
+          "options": [
+            "93",
+            "02",
+            "08",
+            "19"
+          ]
+        },
+        {
+          "name": "ClockPort",
+          "type": "string",
+          "defaultValue": "clk",
+          "description": "Clock of the design"
+        },
+        {
+          "name": "ResetPort",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Only used at the beginning of the simulation (optional)"
+        },
+        {
+          "name": "ResetActiveLevel",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "true if the reset is active at high level"
+        },
+        {
+          "name": "ResetCycles",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of clock cycles with the reset active",
+          "min": 0
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of the clock"
+        }
+      ],
+      "inputs": {
+        "number": 0
+      },
+      "outputs": {
+        "number": 0
+      }
+    },
+    "ngspice_library/Ngspice": {
+      "description": "Simulates an electronic circuit with ngspice, together with the rest of the model. The inputs drive voltage or current sources of the netlist, and the outputs are voltages and currents of the circuit.",
+      "properties": [
+        {
+          "name": "NetlistPath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "Netlist with a .tran analysis"
+        },
+        {
+          "name": "InputSources",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Sources of the netlist that are driven by the inputs, one for each port"
+        },
+        {
+          "name": "OutputVectors",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "Vectors of ngspice for the outputs, like v(out) or i(Vdrive), one for each port"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputSources)",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": "length(OutputVectors)",
+        "types": {
+          "all": {
+            "port_category": "FullySupportedSignalValue",
+            "signal_value_type": "double",
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "python_plugin/PythonBlockEmbedded": {
+      "description": "Runs Python code that is written in the block. The code is a function that calculates the outputs, or a class if the block has parameters or a state.",
+      "properties": [
+        {
+          "name": "Code",
+          "type": "code",
+          "defaultValue": "def compute_outputs(sample_time, current_time, is_minor_step, u):\n    return u\n",
+          "language": "python"
+        },
+        {
+          "name": "EntryPoint",
+          "type": "string",
+          "defaultValue": "compute_outputs",
+          "description": "Name of the function or class to run"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        },
+        {
+          "name": "Parameters",
+          "type": "dict",
+          "defaultValue": "{}",
+          "description": "Dictionary given to the class, for example {\"gain\": K}. Can use model parameters"
+        },
+        {
+          "name": "PythonVersion",
+          "type": "enum",
+          "defaultValue": "default",
+          "description": "All Python blocks of a simulation must use the same version",
+          "options": [
+            "default",
+            "3.11",
+            "3.12",
+            "3.13",
+            "3.14"
+          ]
+        },
+        {
+          "name": "PythonEnvironment",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Virtual environment folder (optional)"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
+    "python_plugin/PythonFileBlock": {
+      "description": "Runs a function or a class of a Python file. It is like PythonBlockEmbedded, but the code can be used in several blocks and edited with other tools.",
+      "properties": [
+        {
+          "name": "FilePath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "Python file, absolute or relative to the .pslk file",
+          "filters": {
+            "Python files": [
+              "py"
+            ]
+          }
+        },
+        {
+          "name": "EntryPoint",
+          "type": "string",
+          "defaultValue": "compute_outputs",
+          "description": "Name of the function or class to run"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        },
+        {
+          "name": "Parameters",
+          "type": "dict",
+          "defaultValue": "{}",
+          "description": "Dictionary given to the class, for example {\"gain\": K}. Can use model parameters"
+        },
+        {
+          "name": "PythonVersion",
+          "type": "enum",
+          "defaultValue": "default",
+          "description": "All Python blocks of a simulation must use the same version",
+          "options": [
+            "default",
+            "3.11",
+            "3.12",
+            "3.13",
+            "3.14"
+          ]
+        },
+        {
+          "name": "PythonEnvironment",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Virtual environment folder (optional)"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
+    "routing_library/from": {
+      "description": "The signal of the goto block with the same tag, without drawing the link.",
+      "properties": [
+        {
+          "name": "Tag",
+          "type": "string",
+          "defaultValue": "S1",
+          "description": "The signal is the one of the goto block of the same system with this tag"
+        }
+      ],
+      "inputs": {
+        "number": 0
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "routing_library/goto": {
+      "description": "Gives its input to all the from blocks with the same tag, without drawing the links. It keeps the diagrams clear when a signal is used in many places.",
+      "properties": [
+        {
+          "name": "Tag",
+          "type": "string",
+          "defaultValue": "S1",
+          "description": "The from blocks of the same system with this tag have the signal of this block"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 0
+      }
+    },
+    "scope_library/scope": {
+      "description": "Plots its inputs against time. Double click on it after a simulation to see the plot, that is updated after each simulation while its window is open. The legend shows the names of the signals.",
+      "properties": [
+        {
+          "name": "InputPortNumber",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of signals"
+        },
+        {
+          "name": "PlotFormat",
+          "type": "enum",
+          "defaultValue": "interactive",
+          "label": "Plot format",
+          "description": "Interactive plots can be zoomed. Static plots support everything in matplotlib",
+          "options": [
+            "interactive",
+            "static"
+          ]
+        },
+        {
+          "name": "PlotTheme",
+          "type": "enum",
+          "defaultValue": "auto",
+          "label": "Plot theme",
+          "description": "Colors of the plot. With auto, they are the ones of the theme of the editor",
+          "options": [
+            "auto",
+            "light",
+            "dark"
+          ]
+        },
+        {
+          "name": "CustomPlot",
+          "type": "bool",
+          "defaultValue": false,
+          "label": "Custom plot",
+          "description": "Draw the plot with a matplotlib script"
+        },
+        {
+          "name": "PlotScript",
+          "type": "code",
+          "defaultValue": "# signals has one element for each input, with time, values and label.\n# plt, np and the variables of the initialization script can also be used.\n# plot_theme is 'light' or 'dark', to choose other colors than the default ones.\nfor signal in signals:\n    plt.plot(signal.time, signal.values, label=signal.label)\n\nif len(signals) > 1:\n    plt.legend()\n",
+          "label": "Plot script",
+          "language": "python",
+          "visibleWhen": {
+            "CustomPlot": true
+          }
+        }
+      ],
+      "inputs": {
+        "number": "InputPortNumber",
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "shared_library_plugin/CMakeBlock": {
+      "description": "Runs a function of a CMake project, that is built when the model is compiled. It is used for the C++ code that has several files, or that needs other libraries.",
+      "properties": [
+        {
+          "name": "ProjectDirectory",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Folder with the CMakeLists.txt"
+        },
+        {
+          "name": "TargetName",
+          "type": "string",
+          "defaultValue": "pysyslink_block",
+          "description": "Target with the shared library"
+        },
+        {
+          "name": "CMakeConfigureArguments",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "More arguments for CMake, like -DOPTION=ON"
+        },
+        {
+          "name": "ComputeFunctionName",
+          "type": "string",
+          "defaultValue": "computeBlock",
+          "description": "Exported function that calculates the outputs"
+        },
+        {
+          "name": "ZeroCrossingsFunctionName",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Exported function with the zero crossings of the block (optional)"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [],
+          "description": "Type of each input port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [],
+          "description": "Type of each output port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
+    "shared_library_plugin/CppBlockEmbedded": {
+      "description": "Runs C++ code that is written in the block. The code is compiled with CMake when the model is compiled, so it is as fast as the blocks of the libraries.",
+      "properties": [
+        {
+          "name": "Code",
+          "type": "code",
+          "defaultValue": "",
+          "description": "C++ code with the function computeOutputs",
+          "language": "cpp"
+        },
+        {
+          "name": "ComputeFunctionName",
+          "type": "string",
+          "defaultValue": "computeBlock",
+          "description": "Name of the exported function, that is generated"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [],
+          "description": "Type of each input port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [],
+          "description": "Type of each output port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
+    "subsystems_library/input_port": {
+      "description": "Input of the subsystem or submodel that contains it. Its output is the signal that is connected to that port from the outside.",
+      "properties": [
+        {
+          "name": "PortIndex",
+          "type": "int",
+          "defaultValue": 0,
+          "description": "Position of the port in the block, from 0"
+        }
+      ],
+      "inputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "subsystems_library/output_port": {
+      "description": "Output of the subsystem or submodel that contains it. The signal that is connected to it can be used from the outside.",
+      "properties": [
+        {
+          "name": "PortIndex",
+          "type": "int",
+          "defaultValue": 0,
+          "description": "Position of the port in the block, from 0"
+        }
+      ],
+      "inputs": {
+        "number": 1,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    },
+    "subsystems_library/submodel": {
+      "description": "A system saved in its own file, that can be used in any number of models. Its ports are the ones of the file, and its properties are the parameters that the submodel defines.",
+      "properties": [
+        {
+          "name": "SubmodelPath",
+          "type": "file",
+          "defaultValue": "",
+          "label": "Submodel",
+          "description": "File with the submodel. Its parameters appear when the change is applied.",
+          "filters": {
+            "Submodels": [
+              "spslk"
+            ]
+          }
+        }
+      ],
+      "inputs": {
+        "number": 0
+      },
+      "outputs": {
+        "number": 0
+      }
+    },
+    "subsystems_library/subsystem": {
+      "description": "Groups a part of the model in one block, to keep the diagrams simple. Its ports are the input_port and output_port blocks that it contains.",
+      "properties": [],
+      "inputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      },
+      "outputs": {
+        "number": 0,
+        "types": {
+          "all": {
+            "port_category": "Inherited",
+            "supported_port_types_for_inheritance": [
+              "FullySupportedSignalValueType.Any"
+            ],
+            "inheritance_group": 0
+          }
+        }
+      }
+    }
+  }
+}

@@ -41,10 +41,10 @@ Add the Blocks
 
 The blocks of the palette are grouped in categories. Drag these ones to the canvas, from left to right:
 
-* **Constant**, from *Sources*, which is the input :math:`u`;
-* **Adder** and **Gain**, from *Math*;
-* **Integrator**, from *Continuous*, whose output is the state :math:`x`;
-* **scope**, from *Sinks*, which stores its input to plot it.
+* :block:`Constant`, from *Sources*, which is the input :math:`u`;
+* :block:`Adder` and :block:`Gain`, from *Math*;
+* :block:`Integrator`, from *Continuous*, whose output is the state :math:`x`;
+* :block:`scope`, from *Sinks*, which stores its input to plot it.
 
 .. image:: _static/media/first_model/add_block.png
     :alt: Adder block dragged from the palette to the canvas
@@ -153,4 +153,4 @@ Next Steps
 
 * :doc:`introduction` describes the components of PySysLink, and what happens when a model is simulated.
 * :doc:`continuous_systems` and :doc:`solvers_example` are more complete examples.
-* :doc:`block_library_reference` lists the available blocks.
+* :doc:`block_library_reference` describes all the available blocks.

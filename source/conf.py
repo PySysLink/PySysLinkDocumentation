@@ -14,7 +14,13 @@ release = '0.4.0'
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
 
-extensions = ["breathe",
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).parent.parent / "extensions"))
+
+extensions = ["pysyslink_blocks",
+              "breathe",
               "exhale",
               "myst_parser",
               "sphinx_copybutton",
@@ -26,6 +32,13 @@ source_suffix = {
     ".rst": "restructuredtext",
     ".md": "markdown",
 }
+
+# The page of each block in the reference has links to the ones of these pages that use it
+pysyslink_example_pages = ["getting_started", "continuous_systems", "solvers_example", "example_*"]
+
+myst_enable_extensions = ["dollarmath"]
+# The Markdown pages of the blocks are a part of other pages, so they start with headings of the second level
+suppress_warnings = ["myst.header"]
 
 templates_path = ['_templates']
 # Drafts that are not finished yet. Remove each one from here when it is added to the index.
@@ -48,6 +61,7 @@ exclude_patterns = [
 
 html_theme = "sphinx_rtd_theme"
 html_static_path = ['_static']
+html_css_files = ["custom.css"]
 
 # -- Options for breathe extension ------------------------------------------
 
