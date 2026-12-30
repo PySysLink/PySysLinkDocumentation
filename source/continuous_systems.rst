@@ -7,61 +7,83 @@ Continuous Systems Examples
 
 Create a new model, as described on :doc:`getting_started`. The configuration files are optional.
 
-You can create systems with continuous states using integrator blocks:
+Integrators
+-----------
+
+You can create systems with continuous states using ``Integrator`` blocks. The integral of a constant is a ramp:
 
 .. image:: _static/media/continuous_systems/integrator.png
+    :alt: Integrator with a constant input
 
-You can combine them in different configurations in order to get the desired models, including feedback systems:
+.. image:: _static/media/continuous_systems/integrator_plot.png
+    :alt: Integral of the constant
+    :width: 80%
+
+You can combine them in different configurations in order to get the desired models, including feedback systems. The following model is a
+second order system with little damping:
+
+.. math::
+
+    \ddot{y} + 0.2 \, \dot{y} + y = u
 
 .. image:: _static/media/continuous_systems/three_integrators.png
+    :alt: Second order system built with integrators
 
-As an alternative, you can define continuous systems using ``StateSpace`` blocks:
+.. image:: _static/media/continuous_systems/three_integrators_plot.png
+    :alt: Step response of the second order system
+    :width: 80%
+
+.. tip::
+    To rotate a block, such as the ``Gain`` of the feedback, select it and press ``Ctrl+R``.
+
+State Space Systems
+-------------------
+
+As an alternative, you can define continuous systems using ``StateSpace`` blocks, whose properties are the matrices of the system:
+
+.. math::
+
+    \dot{x} = A x + B u, \quad y = C x + D u
 
 .. image:: _static/media/continuous_systems/siso_system_feedback.png
+    :alt: State space system with feedback
+
+.. image:: _static/media/continuous_systems/siso_system_feedback_plot.png
+    :alt: Response of the system with feedback
+    :width: 80%
+
+Several Inputs and Outputs
+~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 The same block can have several inputs and outputs. Set its ``DataType`` to ``matrix<double>``, and its input and output are columns with all the signals:
 
 .. image:: _static/media/continuous_systems/mimo_system.png
+    :alt: State space system with two inputs and two outputs
 
-The input column can be built with a ``PackMatrix`` block, and the output one separated with ``UnpackMatrix``. The properties of the blocks are some times better edited on the text view of the model, as shown in here :ref:`text-view-label`.
+The input column can be built with a ``PackMatrix`` block, and the output one separated with ``UnpackMatrix``. The two outputs of this system are:
+
+.. image:: _static/media/continuous_systems/mimo_system_first_output.png
+    :alt: First output of the system
+    :width: 80%
+
+.. image:: _static/media/continuous_systems/mimo_system_second_output.png
+    :alt: Second output of the system
+    :width: 80%
+
+The matrices can be edited item by item, or as an expression with a list for each row. Large ones are some times better edited on the text view of the model, as shown in here :ref:`text-view-label`.
 
 .. note:: 
     You can find the block you want to edit by copying the block ID from its properties editor window, and searching it on the text view of the model.
 
+The properties of this block are:
+
 .. code-block:: json
 
     {
-      "id": "tdpSsU75RqSecklvpXp63M9cLZwLAKSq",
-      "blockLibrary": "core_BasicBlocks",
-      "blockType": "StateSpace",
-      "label": "StateSpace",
-      "x": 920,
-      "y": 1330,
-      "rotation": 0,
-      "inputPorts": 1,
-      "outputPorts": 1,
-      "inputPortTypes": [
-        {
-          "port_category": "FullySupportedSignalValue",
-          "inheritance_group": 0,
-          "signal_value_type": "matrix<double>"
-        }
-      ],
-      "outputPortTypes": [
-        {
-          "port_category": "FullySupportedSignalValue",
-          "inheritance_group": 0,
-          "signal_value_type": "matrix<double>"
-        }
-      ],
       "properties": {
         "DataType": {
           "type": "enum",
-          "value": "matrix<double>",
-          "options": [
-            "double",
-            "matrix<double>"
-          ]
+          "value": "matrix<double>"
         },
         "A": {
           "type": "matrix<double>",
@@ -78,55 +100,7 @@ The input column can be built with a ``PackMatrix`` block, and the output one se
         "D": {
           "type": "matrix<double>",
           "value": "[[0.0, 0.0],[0.0, 0.0]]"
-        },
-        "InitialState": {
-          "type": "double[]",
-          "value": [
-            0,
-            0,
-            0,
-            0
-          ]
-        },
-        "ContinuousSampleTimeGroup": {
-          "type": "int",
-          "value": "1"
         }
-      },
-      "blockRenderInformation": {
-        "shape": "square",
-        "icon": "",
-        "text": "$\\dot{x} = Ax + Bu$",
-        "show_image_and_text": false,
-        "figure": null,
-        "default_width": 140,
-        "default_height": 60,
-        "min_width": 60,
-        "min_height": 20,
-        "max_width": 360,
-        "max_height": 160,
-        "input_ports": 1,
-        "output_ports": 1,
-        "input_port_types": [
-          {
-            "port_category": "FullySupportedSignalValue",
-            "inheritance_group": 0,
-            "signal_value_type": "matrix<double>"
-          }
-        ],
-        "output_port_types": [
-          {
-            "port_category": "FullySupportedSignalValue",
-            "inheritance_group": 0,
-            "signal_value_type": "matrix<double>"
-          }
-        ],
-        "input_port_labels": [
-          null
-        ],
-        "output_port_labels": [
-          null
-        ]
       }
     }
 
@@ -134,7 +108,7 @@ Initializing blocks from Python Control
 ---------------------------------------
 
 Any blocks properties can be initialized using the python initialization script, and so is possible with the ``StateSpace`` block. 
-The systems can be defined using `python-control <https://python-control.readthedocs.io/en/0.10.2/>`_ in the ``init_script.py`` (or your scripts name) file:
+The systems can be defined using `python-control <https://python-control.readthedocs.io/en/0.10.2/>`_ in the ``init_script.py`` (or your scripts name) file. Install it first in the environment of the toolkit, with ``python -m pip install control``:
 
 .. code-block:: python
 
@@ -175,4 +149,13 @@ The systems can be defined using `python-control <https://python-control.readthe
 
 And then these variables can be used to initialize the properties of the block, with ``A.tolist()``, ``B.tolist()``, ``C.tolist()`` and ``D.tolist()``:
 
+.. image:: _static/media/continuous_systems/python_control_properties.png
+    :alt: Properties of the StateSpace block with the matrices of python-control
+    :width: 70%
+
 .. image:: _static/media/continuous_systems/python_control.png
+    :alt: Model with the system of python-control
+
+.. image:: _static/media/continuous_systems/python_control_plot.png
+    :alt: Step response of the system
+    :width: 80%

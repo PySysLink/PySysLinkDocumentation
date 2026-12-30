@@ -126,8 +126,9 @@ Behavior with :math:`A = -20` and :math:`h = 0.01`:
 .. image:: _static/media/solvers_example/euler_forward_stable.png
     :alt: Euler Forward stable solution
     :align: center
+    :width: 80%
 
-The ``Input 1`` shows the exact solution, and the ``Input 2`` the euler forward approximation. Reducing the step size gives a lower error on the approximation.
+The ``Reference`` is almost the exact solution, calculated with a much smaller step. The ``Euler Forward`` approximation is below it, and the ``Euler Backward`` one, with the same step, is above. Reducing the step size gives a lower error on the approximation.
 
 Testing Euler Backward
 ----------------------
@@ -152,13 +153,14 @@ Create a second simulation with:
 .. image:: _static/media/solvers_example/euler_backward_stable.png
     :alt: Euler Backward stable solution
     :align: center
+    :width: 80%
 
-With such a large step size, the result is not very good, but stable nevertheless. 
+With such a large step size, the result of ``Euler Backward`` is not very good, but stable nevertheless. ``Euler Forward`` keeps the step of ``0.01`` in this plot.
 
 Comparison: Forward vs. Backward
 --------------------------------
 
-By assigning different integrators to different sample-time groups, we can run both solvers in parallel on the same system and compare:
+By assigning different integrators to different sample-time groups, we can run both solvers in parallel on the same system and compare. The group is the ``ContinuousSampleTimeGroup`` property of each integrator. The third system is the reference, with a step of 0.001:
 
 .. image:: _static/media/solvers_example/comparison_setup.png
     :alt: Euler Forward vs Backward comparison setup
@@ -169,6 +171,7 @@ With :math:`A = -20` and :math:`h = 0.08` (near stability boundary for ``Euler F
 .. image:: _static/media/solvers_example/euler_comparison.png
     :alt: Euler Forward vs Backward comparison
     :align: center
+    :width: 80%
 
 
 Key observations:
@@ -188,6 +191,7 @@ With :math:`A = -20` and :math:`h = 0.1` (at stability boundary for ``Euler Forw
 .. image:: _static/media/solvers_example/euler_forward_edge.png
     :alt: Euler Forward at stability boundary
     :align: center
+    :width: 80%
 
 The ``Euler Forward`` solver is in critical stability, with a sustained oscillation. The ``Euler Backward`` keeps being stable.
 
@@ -199,6 +203,7 @@ With :math:`A = -20` and :math:`h = 0.102` (exceeding boundary for ``Euler Forwa
 .. image:: _static/media/solvers_example/euler_forward_unstable.png
     :alt: Euler Forward unstable divergence
     :align: center
+    :width: 80%
 
 ``Euler Forward`` becomes unstable, growing exponentially.
 
