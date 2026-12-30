@@ -38,7 +38,7 @@ There are three ways of adding a block:
 .. image:: _static/media/user_guide/search.png
     :alt: Search of a block on the canvas
 
-A block that is dropped on a link is inserted in it, if it has at least one input and one output.
+A block with one input and one output that is dropped on a link is inserted in it.
 
 The palette also has a refresh button, which loads the libraries again, and the option **Show hidden blocks**. The hidden ones are low level
 versions of other blocks, which are not usually needed. All the blocks are described in :doc:`block_library_reference`.

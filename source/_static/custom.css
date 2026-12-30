@@ -12,3 +12,12 @@
 .wy-table-responsive table td img {
     max-width: none;
 }
+
+/* The long names of the field lists would push their text out of the page */
+html.writer-html5 .rst-content dl.field-list {
+    grid-template-columns: fit-content(30%) minmax(0, auto);
+}
+
+html.writer-html5 .rst-content dl.field-list > dt {
+    overflow-wrap: anywhere;
+}

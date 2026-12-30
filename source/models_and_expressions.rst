@@ -114,10 +114,11 @@ This file is only needed to use blocks of other libraries, or to organize the pa
 .. code-block:: yaml
 
     plugin_paths:
-      - /usr/local/lib/pysyslink_plugins
+      - /usr/lib/pysyslink_plugins
       - ./my_plugins
 
     block_palette_path: ./my_block_palette.yaml
 
 The paths are relative to the file. ``plugin_paths`` replaces the default folder, which is the one of the installed blocks, so it has to be added
-to keep them. Its path is ``/usr/local/lib/pysyslink_plugins`` or ``/usr/lib/pysyslink_plugins``, depending on the installation.
+to keep them. Its path is ``/usr/lib/pysyslink_plugins`` with the packages of the releases, and ``/usr/local/lib/pysyslink_plugins`` if the engine was built
+from its sources.

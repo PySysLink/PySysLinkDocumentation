@@ -34,23 +34,23 @@ The upper row is the first tank with its pump, and the lower one is the second t
 Pump
 ~~~~
 
-The pump is a ``Relay``, a block with hysteresis. It is switched on when the level goes below 0.8, and off when it goes above 1.2.
+The pump is a :block:`Relay`, a block with hysteresis. It is switched on when the level goes below 0.8, and off when it goes above 1.2.
 Its input is the difference between the middle level and the measured one, so the thresholds are half of the interval:
 
 .. image:: _static/media/water_tanks/pump.png
     :alt: Properties of the Relay block
     :width: 70%
 
-A ``RateLimiter`` represents that the flow of the pump can not change immediately.
+A :block:`RateLimiter` represents that the flow of the pump can not change immediately.
 
 Leak and Valves
 ~~~~~~~~~~~~~~~
 
-- ``Switch``: Selects between the leak and a flow of zero. Its control input is the ``Clock``, that is compared with ``leak_time``.
-- ``MathFunction``: The square root of the level.
-- ``LookupTable``: The opening of the second valve. Its ``Breakpoints`` are levels and its ``Values`` are openings, both defined in the
+- :block:`Switch`: Selects between the leak and a flow of zero. Its control input is the :block:`Clock`, that is compared with ``leak_time``.
+- :block:`MathFunction`: The square root of the level.
+- :block:`LookupTable`: The opening of the second valve. Its ``Breakpoints`` are levels and its ``Values`` are openings, both defined in the
   initialization script. The values between them are interpolated.
-- ``Product``: Multiplies the opening and the square root to get the outlet of the second tank.
+- :block:`Product`: Multiplies the opening and the square root to get the outlet of the second tank.
 
 Results
 -------

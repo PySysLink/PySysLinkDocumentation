@@ -27,7 +27,7 @@ System Model
 .. image:: _static/media/bouncing_ball/diagram.png
     :alt: Model with the FMU
 
-When a file is applied in the properties of the ``FMU`` block, the window shows its variables, and its parameters are added to the
+When a file is applied in the properties of the :block:`FMU` block, the window shows its variables, and its parameters are added to the
 properties:
 
 .. image:: _static/media/bouncing_ball/ball.png
@@ -49,7 +49,7 @@ is lost:
     restitution = sqrt(0.5)
     gravity = 1.62  # The one of the Moon
 
-The energy for each unit of mass is calculated by a ``PythonBlockEmbedded`` block with a function:
+The energy for each unit of mass is calculated by a :block:`PythonBlockEmbedded` block with a function:
 
 .. code-block:: python
 

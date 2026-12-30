@@ -49,7 +49,8 @@ Ports
 ~~~~~
 
 The ports are the blocks :block:`input_port` and :block:`output_port`. Add one of them to have another port. Its name is the label of the port, and its
-property ``PortIndex`` is the position, starting at 0. All the ports of a subsystem must be connected, inside and outside of it.
+property ``PortIndex`` is the position, starting at 0. All the ports of a subsystem must be connected inside of it, and its inputs also
+outside.
 
 .. _submodels:
 

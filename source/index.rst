@@ -48,10 +48,32 @@ Start with the :doc:`installation`, and then build your :doc:`first model <getti
 
 .. toctree::
    :maxdepth: 2
+   :caption: User Guide
+
+   editor
+   models_and_expressions
+   signals_and_ports
+   time
+   subsystems
+   simulation
+   external_code
+   troubleshooting
+
+.. toctree::
+   :maxdepth: 2
    :caption: Examples
 
    continuous_systems
    solvers_example
+   example_dc_motor
+   example_water_tanks
+   example_signal_filter
+   example_riccati_equation
+   example_embedded_code
+   example_rlc_circuit
+   example_vhdl_filter
+   example_bouncing_ball
+   example_pid_submodel
 
 .. toctree::
    :maxdepth: 2

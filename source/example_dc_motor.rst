@@ -44,7 +44,7 @@ The parameters are defined in ``init_script.py``, so the blocks use their names 
 System Model
 ------------
 
-The reference is a ``Step`` at 0.5 seconds, and the load torque is another one at 4 seconds:
+The reference is a :block:`Step` at 0.5 seconds, and the load torque is another one at 4 seconds:
 
 .. image:: _static/media/dc_motor/diagram.png
     :alt: Model of the motor with its controller
@@ -55,13 +55,13 @@ name.
 Motor
 ~~~~~
 
-The motor is a ``subsystem``. Double click on it to see its content, which has another two subsystems, one for each equation:
+The motor is a :block:`subsystem`. Double click on it to see its content, which has another two subsystems, one for each equation:
 
 .. image:: _static/media/dc_motor/motor.png
     :alt: Content of the subsystem of the motor
 
-The ``input_port`` and ``output_port`` blocks are the ports of the subsystem. The equations are built inside of the electrical and
-mechanical parts, with an ``Adder`` for the terms of the right side and an ``Integrator``. For example, the gains of the
+The :block:`input_port` and :block:`output_port` blocks are the ports of the subsystem. The equations are built inside of the electrical and
+mechanical parts, with an :block:`Adder` for the terms of the right side and an :block:`Integrator`. For example, the gains of the
 ``Adder`` of the electrical part are ``1 / inductance``, ``-motor_constant / inductance`` and ``-resistance / inductance``.
 
 .. tip::
@@ -70,7 +70,7 @@ mechanical parts, with an ``Adder`` for the terms of the right side and an ``Int
 Controller
 ~~~~~~~~~~
 
-The ``PID`` block has all the elements of the controller:
+The :block:`PID` block has all the elements of the controller:
 
 .. image:: _static/media/dc_motor/pid.png
     :alt: Properties of the PID block

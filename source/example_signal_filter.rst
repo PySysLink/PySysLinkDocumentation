@@ -39,34 +39,34 @@ System Model
 .. image:: _static/media/signal_filter/diagram.png
     :alt: Model of the digital filter
 
-The input is the sum of two ``SignalGenerator`` blocks: a sine of 1 Hz, and a square signal that adds sudden changes.
+The input is the sum of two :block:`SignalGenerator` blocks: a sine of 1 Hz, and a square signal that adds sudden changes.
 
 Sampling
 ~~~~~~~~
 
-The two sources are continuous. The ``ContinuousToDiscrete`` block takes a sample of its input every ``sample_time`` seconds, and the
+The two sources are continuous. The :block:`ContinuousToDiscrete` block takes a sample of its input every ``sample_time`` seconds, and the
 blocks after it work at that rate.
 
 Filter
 ~~~~~~
 
-The filter is a ``TransferFunction``. Its ``TimeDomain`` is ``discrete``, and its coefficients are the variables of the script, from the
+The filter is a :block:`TransferFunction`. Its ``TimeDomain`` is ``discrete``, and its coefficients are the variables of the script, from the
 highest power of :math:`z` to the lowest one:
 
 .. image:: _static/media/signal_filter/filter.png
     :alt: Properties of the TransferFunction block
     :width: 70%
 
-Its output also goes to a ``Quantizer``, that rounds it to multiples of 0.1 as a digital converter with few bits would do.
+Its output also goes to a :block:`Quantizer`, that rounds it to multiples of 0.1 as a digital converter with few bits would do.
 
 Counter
 ~~~~~~~
 
 The lower row counts the cycles of the filtered signal:
 
-* ``CompareToConstant`` is true while the signal is positive;
-* ``EdgeDetector`` is true only in the sample when that value changes from false to true;
-* ``TypeConversion`` converts the ``bool`` signal to a ``double`` one, because an ``Accumulator`` can not add logic values;
+* :block:`CompareToConstant` is true while the signal is positive;
+* :block:`EdgeDetector` is true only in the sample when that value changes from false to true;
+* :block:`TypeConversion` converts the ``bool`` signal to a ``double`` one, because an :block:`Accumulator` can not add logic values;
 * ``Accumulator`` adds all the values that it has received.
 
 Results

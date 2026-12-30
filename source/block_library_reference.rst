@@ -11,35 +11,26 @@ description, its ports and its properties, that are also shown in the properties
 Data types
 ----------
 
-The signals can have these types:
-
-* ``int``, ``double``, ``bool``, ``complex_double`` and ``string``, for a single value;
-* ``matrix<int>``, ``matrix<double>``, ``matrix<bool>`` and ``matrix<complex_double>``. A group of signals is a matrix with one column.
-
-A link can only connect ports of the same type. To connect different ones, use a :block:`TypeConversion` block between them.
-
-Many blocks have a ``DataType`` property with the type of their signals. When ``DataTypeCategory`` is ``Inherited``, the type is the one of
-the connected signals, and the port accepts any of the types of the block. Some blocks only support a part of the types of the list, and
-the simulation shows an error with the other ones.
+Many blocks have a ``DataType`` property with the type of their signals, that are described in :doc:`signals_and_ports`. Some blocks only
+support a part of the types of the list, and the simulation shows an error with the other ones.
 
 .. _basic-blocks-continuous-time:
 
 Sample times
 ------------
 
-The continuous blocks have a ``ContinuousSampleTimeGroup`` property, which is the number of the solver that computes
-them. Blocks that are connected must be in the same group.
+These properties are described in :doc:`time`:
 
-In the discrete blocks, a ``SampleTime`` of -1 means that it is inherited from the connected blocks.
-:block:`DiscreteIntegrator`, and the discrete forms of :block:`PID`, :block:`Derivative` and :block:`RateLimiter`, have the sample time in
-their equations and need its value.
+:SampleTime:
+    The period of a discrete block, in seconds. With -1, it is inherited from the connected blocks. :block:`DiscreteIntegrator`, and the
+    discrete forms of :block:`PID`, :block:`Derivative` and :block:`RateLimiter`, have the sample time in their equations and need its value.
 
-Zero crossings
---------------
+:ContinuousSampleTimeGroup:
+    The number of the solver that computes a continuous block. Blocks that are connected must be in the same group.
 
-The blocks with corners or jumps have a ``ZeroCrossingDetection`` property, active by default. With it, the solver makes
-a step exactly at each corner or jump, instead of making a big error on it or many small steps around it. It only has
-effect with continuous signals.
+:ZeroCrossingDetection:
+    Active by default in the blocks with corners or jumps. The solver makes a step exactly at each one of them, instead of making a big
+    error on it or many small steps around it. It only has effect with continuous signals.
 
 Alphabetical index
 ------------------

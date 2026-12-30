@@ -29,13 +29,13 @@ System Model
 .. image:: _static/media/embedded_code/diagram.png
     :alt: Model with the controller and the vehicle
 
-The controller is discrete and the vehicle is continuous. The ``ContinuousToDiscrete`` block samples the speed, and the
-``DiscreteToContinuous`` one keeps the control constant until the next sample.
+The controller is discrete and the vehicle is continuous. The :block:`ContinuousToDiscrete` block samples the speed, and the
+:block:`DiscreteToContinuous` one keeps the control constant until the next sample.
 
 Controller in Python
 ~~~~~~~~~~~~~~~~~~~~
 
-The ``PythonBlockEmbedded`` block has its code in its properties:
+The :block:`PythonBlockEmbedded` block has its code in its properties:
 
 .. image:: _static/media/embedded_code/controller.png
     :alt: Properties of the PythonBlockEmbedded block
@@ -66,7 +66,7 @@ The complete code is:
 Drag in C++
 ~~~~~~~~~~~
 
-The ``CppBlockEmbedded`` block is similar, but its code is compiled when the simulation starts. It returns a tuple with an element for
+The :block:`CppBlockEmbedded` block is similar, but its code is compiled when the simulation starts. It returns a tuple with an element for
 each output:
 
 .. code-block:: cpp
@@ -97,7 +97,7 @@ Results
     :alt: Speed of the vehicle
     :width: 80%
 
-The reference changes from 0 to 2 in the first second. The proportional part gives a fast response, and the integral removes the rest of
+The reference changes from 0 to 2 at 1 second. The proportional part gives a fast response, and the integral removes the rest of
 the error slowly. The control is only calculated every 0.2 seconds:
 
 .. image:: _static/media/embedded_code/control.png

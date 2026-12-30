@@ -51,7 +51,6 @@ exclude_patterns = [
     "quickstart_toolkit.rst",
     "signal_types.rst",
     "simulation_configuration.rst",
-    "troubleshooting.rst",
 ]
 
 

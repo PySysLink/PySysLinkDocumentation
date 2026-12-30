@@ -152,5 +152,6 @@ Next Steps
 ----------
 
 * :doc:`introduction` describes the components of PySysLink, and what happens when a model is simulated.
+* :doc:`editor` is the first page of the user guide, which describes all the features.
 * :doc:`continuous_systems` and :doc:`solvers_example` are more complete examples.
 * :doc:`block_library_reference` describes all the available blocks.

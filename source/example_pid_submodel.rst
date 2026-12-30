@@ -6,7 +6,7 @@ block with its own parameters, that can be used in any number of models.
 
 .. note::
     The full model is available in `pid_submodel <https://github.com/PySysLink/PySysLinkExamples/tree/main/pid_submodel>`_. The library also has a complete
-    ``PID`` block, that is used in :doc:`example_dc_motor`.
+    :block:`PID` block, that is used in :doc:`example_dc_motor`.
 
 System Description
 ------------------
@@ -29,13 +29,13 @@ Submodel
 Create a Submodel
 ~~~~~~~~~~~~~~~~~
 
-Add the ``submodel`` block of the palette to a model, and double click on it. Write the name of the new file, ``pid.spslk``, and click on
+Add the :block:`submodel` block of the palette to a model, and double click on it. Write the name of the new file, ``pid.spslk``, and click on
 **Open submodel**. The file is opened in the same editor, where its content is drawn as in any other model:
 
 .. image:: _static/media/pid_submodel/submodel.png
     :alt: Content of the submodel
 
-The ``input_port`` and ``output_port`` blocks are the ports of the submodel, and their names are shown next to the block that uses it.
+The :block:`input_port` and :block:`output_port` blocks are the ports of the submodel, and their names are shown next to the block that uses it.
 
 The **Context** is the block where the submodel is being used. Its variables and the results of its scopes are the ones that are shown
 while the submodel is edited.
@@ -69,7 +69,7 @@ The initialization script calculates other variables from them:
     # The noise of the measurement is filtered ten times faster than the derivative
     N = 10 / Td
 
-The blocks of the submodel use both. For example, the gain of the integral is ``Ki``, and the derivative is a ``TransferFunction`` whose
+The blocks of the submodel use both. For example, the gain of the integral is ``Ki``, and the derivative is a :block:`TransferFunction` whose
 numerator is ``[-Kd * N, 0]`` and its denominator ``[1, N]``. **Check mask** shows the errors and the value of the variables.
 
 System Model
@@ -90,7 +90,8 @@ They are calculated in the ``init_script.py`` of the model, to cancel the time c
 
 .. code-block:: python
 
-    # Two ovens with different sizes. Their gains are in degrees for each kW, and their time constants in seconds.
+    # Two ovens with different sizes.
+    # Their gains are in degrees for each kW, and their time constants in seconds.
     setpoint = 150.0
 
     small_gain, small_slow, small_fast = 100.0, 60.0, 5.0
@@ -98,7 +99,8 @@ They are calculated in the ``init_script.py`` of the model, to cancel the time c
 
 
     def tune(gain, slow, fast, response_time):
-        """Parameters of the PID that cancel the time constants of the oven, for a response of first order"""
+        """Parameters of the PID that cancel the time constants of the oven,
+        for a response of first order"""
         integral_time = slow + fast
         return {
             "Kp": integral_time / (gain * response_time),

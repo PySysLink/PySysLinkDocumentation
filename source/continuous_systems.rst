@@ -10,7 +10,7 @@ Create a new model, as described on :doc:`getting_started`. The configuration fi
 Integrators
 -----------
 
-You can create systems with continuous states using ``Integrator`` blocks. The integral of a constant is a ramp:
+You can create systems with continuous states using :block:`Integrator` blocks. The integral of a constant is a ramp:
 
 .. image:: _static/media/continuous_systems/integrator.png
     :alt: Integrator with a constant input
@@ -34,12 +34,12 @@ second order system with little damping:
     :width: 80%
 
 .. tip::
-    To rotate a block, such as the ``Gain`` of the feedback, select it and press ``Ctrl+R``.
+    To rotate a block, such as the :block:`Gain` of the feedback, select it and press ``Ctrl+R``.
 
 State Space Systems
 -------------------
 
-As an alternative, you can define continuous systems using ``StateSpace`` blocks, whose properties are the matrices of the system:
+As an alternative, you can define continuous systems using :block:`StateSpace` blocks, whose properties are the matrices of the system:
 
 .. math::
 
@@ -60,7 +60,7 @@ The same block can have several inputs and outputs. Set its ``DataType`` to ``ma
 .. image:: _static/media/continuous_systems/mimo_system.png
     :alt: State space system with two inputs and two outputs
 
-The input column can be built with a ``PackMatrix`` block, and the output one separated with ``UnpackMatrix``. The two outputs of this system are:
+The input column can be built with a :block:`PackMatrix` block, and the output one separated with :block:`UnpackMatrix`. The two outputs of this system are:
 
 .. image:: _static/media/continuous_systems/mimo_system_first_output.png
     :alt: First output of the system

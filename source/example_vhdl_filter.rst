@@ -38,7 +38,7 @@ System Model
 .. image:: _static/media/vhdl_filter/diagram.png
     :alt: Model with the VHDL filter
 
-When the file is applied in the properties of the ``GHDL`` block, its ports are read from the entity. The window shows the signal type of
+When the file is applied in the properties of the :block:`GHDL <ghdl_library/GHDL>` block, its ports are read from the entity. The window shows the signal type of
 each one:
 
 .. image:: _static/media/vhdl_filter/filter.png
@@ -51,7 +51,7 @@ each one:
   of the simulation, and here its active level is 0.
 - ``SampleTime``: The period of the clock.
 
-The ``enable`` port is a ``std_logic``, that needs a ``bool`` signal. A ``CompareToConstant`` block gets it from a square signal.
+The ``enable`` port is a ``std_logic``, that needs a ``bool`` signal. A :block:`CompareToConstant` block gets it from a square signal.
 
 Results
 -------

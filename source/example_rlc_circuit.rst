@@ -39,7 +39,7 @@ System Model
 .. image:: _static/media/rlc_circuit/diagram.png
     :alt: Model with the circuit
 
-Double click on the ``Ngspice`` block to select the netlist and its ports. When the netlist is applied, the window shows its content,
+Double click on the :block:`Ngspice <ngspice_library/Ngspice>` block to select the netlist and its ports. When the netlist is applied, the window shows its content,
 with the sources and the vectors that can be used:
 
 .. image:: _static/media/rlc_circuit/circuit.png
@@ -51,7 +51,7 @@ with the sources and the vectors that can be used:
 - ``SampleTime``: The values are exchanged between the circuit and the rest of the model with this period, 0.1 ms. The solver of Ngspice can use
   smaller steps.
 
-The other blocks calculate the power of the resistor, :math:`R i^2`, with a ``Product`` and a ``Gain``.
+The other blocks calculate the power of the resistor, :math:`R i^2`, with a :block:`Product` and a :block:`Gain`.
 
 Results
 -------

@@ -23,7 +23,8 @@ The matrices are ``numpy`` arrays, defined in ``init_script.py``:
 
 .. code-block:: python
 
-    # The differential Riccati equation P' = A' P + P A - P S P + Q, whose solution goes to the one of the LQR controller
+    # The differential Riccati equation P' = A' P + P A - P S P + Q,
+    # whose solution goes to the one of the LQR controller
     import numpy as np
 
     A = np.array([[0.0, 1.0], [2.0, -0.5]])
@@ -38,14 +39,14 @@ System Model
 .. image:: _static/media/riccati_equation/diagram.png
     :alt: Model of the Riccati equation
 
-All the blocks have ``matrix<double>`` as their ``DataType``. Each term of the equation is an input of the ``Adder``:
+All the blocks have ``matrix<double>`` as their ``DataType``. Each term of the equation is an input of the :block:`Adder`:
 
-* the ``Gain`` blocks calculate :math:`P A` and :math:`P S`. The product of matrices depends on the order, so their
+* the :block:`Gain` blocks calculate :math:`P A` and :math:`P S`. The product of matrices depends on the order, so their
   ``Multiplication`` is ``input * gain``;
-* :math:`A^T P` is the ``Transpose`` of :math:`P A`, because :math:`P` is symmetric;
-* a ``Product``, whose ``Multiplication`` is ``matrix``, calculates :math:`P S P`.
+* :math:`A^T P` is the :block:`Transpose` of :math:`P A`, because :math:`P` is symmetric;
+* a :block:`Product`, whose ``Multiplication`` is ``matrix``, calculates :math:`P S P`.
 
-The ``InitialValue`` of the ``Integrator`` is ``np.eye(2)``, that gives the size of the state. The gain of the regulator is another
+The ``InitialValue`` of the :block:`Integrator` is ``np.eye(2)``, that gives the size of the state. The gain of the regulator is another
 ``Gain``, this time with ``gain * input``.
 
 Results
