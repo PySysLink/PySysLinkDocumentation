@@ -1,15 +1,15 @@
 Solver Implementation and Testing
-==================================
+=================================
 
 This tutorial demonstrates how to configure and test different continuous solvers in PySysLink using a simple feedback system example. We'll explore :ref:`continuous-solvers-euler-forward` and :ref:`continuous-solvers-euler-backward` solvers, examining their stability properties and implementation differences.
 
 See :doc:`continuous_solvers` for the complete list of supported solvers and their configuration parameters.
 
 .. note::
-    The full code for this example is available in `solvers_example <https://github.com/PySysLink/PySysLinkExamples>`_.
+    The full code for this example is available in `solvers <https://github.com/PySysLink/PySysLinkExamples/tree/main/solvers>`_.
 
 System Description
--------------------
+------------------
 
 We'll test solvers using a simple first-order feedback system based on the state equation:
 
@@ -47,15 +47,12 @@ Configuration
 Simulation Options
 ~~~~~~~~~~~~~~~~~~
 
-Solvers are configured through the ``SolversConfiguration`` section in the simulation options YAML file. Each continuous sample-time group gets its own solver configuration. Let's create a configuration that tests both Euler Forward and Euler Backward on different sample-time groups:
+Solvers are configured through the ``SolversConfiguration`` section in the ``simulation_options.yaml`` file. Only the options that are different from their default values are needed. Each continuous sample-time group gets its own solver configuration. Let's create a configuration that tests both Euler Forward and Euler Backward on different sample-time groups:
 
 .. code-block:: yaml
 
-    StartTime: 0
     StopTime: 2
-    RunInNaturalTime: false
-    NaturalTimeSpeedMultiplier: 1
-    
+
     SolversConfiguration:
         1:
             Type[string]: EulerForward
@@ -65,23 +62,13 @@ Solvers are configured through the ``SolversConfiguration`` section in the simul
             Type[string]: EulerBackward
             FirstTimeStep[double]: 0.1
             ActivateEvents[bool]: false
-    
-    BlockIdsInputOrOutputAndIndexesToLog: []
-    PluginDirs:
-        - /usr/lib/pysyslink_plugins/block_type_supports
-    PluginConfiguration:
-        BasicCppSupport/libraryPluginPath[string]: /usr/lib/pysyslink_plugins
-        BasicPythonSupport/pythonModulePaths[vector<string>]:
-            - ./
-    SaveToJson: true
-    OutputJsonFile: ./simulation_output.json
 
 .. note::
     
-    The ``default:`` sample time group is used when no specific solver is configured for a given continuous sample-time group. If no ``default:`` solver is given, and a continuous sample-time group finds no configuration, an error will be thrown.
+    The ``default:`` sample time group is used when no specific solver is configured for a given continuous sample-time group. If no ``default:`` solver is given, it is ``odeint``, with the ``runge_kutta_dopri5`` stepper.
 
 Configuration Parameters Explained
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 :Type:
     Specifies which solver to use. Supported types: ``EulerForward``, ``EulerBackward``, ``odeint``.
@@ -95,10 +82,10 @@ Configuration Parameters Explained
 For additional parameters specific to each solver type, refer to :doc:`continuous_solvers`.
 
 Testing Euler Forward with Stable Configuration
--------------------------------------------------
+-----------------------------------------------
 
 Stability Analysis
-~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~
 
 For the system :math:`\frac{dx}{dt} = Ax`, the Euler Forward method approximates:
 
@@ -117,13 +104,13 @@ For :math:`A < 0`, this requires:
 **Example**: With :math:`A = -0.5`:
 
 - Stability bound: :math:`h < 4`
-- Safe step size: :math:`h = 0.1` ✓
+- Safe step size: :math:`h = 0.1`
 
 **Example**: With :math:`A = -20`:
 
 - Stability bound: :math:`h < 0.1`
-- Safe step size: :math:`h = 0.01` ✓
-- Unsafe step size: :math:`h = 0.15` ✗ (will produce oscillations)
+- Safe step size: :math:`h = 0.01`
+- Unsafe step size: :math:`h = 0.15` (the oscillations grow and the solution diverges)
 
 Simulation Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -143,7 +130,7 @@ Behavior with :math:`A = -20` and :math:`h = 0.01`:
 The ``Input 1`` shows the exact solution, and the ``Input 2`` the euler forward approximation. Reducing the step size gives a lower error on the approximation.
 
 Testing Euler Backward
----------------------
+----------------------
 
 The Euler Backward (implicit) method approximates:
 
@@ -163,13 +150,13 @@ Create a second simulation with:
 - Time step: ``0.15``
 
 .. image:: _static/media/solvers_example/euler_backward_stable.png
-    :alt: Euler Forward stable solution
+    :alt: Euler Backward stable solution
     :align: center
 
 With such a large step size, the result is not very good, but stable nevertheless. 
 
 Comparison: Forward vs. Backward
----------------------------------
+--------------------------------
 
 By assigning different integrators to different sample-time groups, we can run both solvers in parallel on the same system and compare:
 
@@ -177,7 +164,7 @@ By assigning different integrators to different sample-time groups, we can run b
     :alt: Euler Forward vs Backward comparison setup
     :align: center
 
-With :math:`A = -20` and :math:`h = 0.8` (near stability boundary for ``Euler Forward``):
+With :math:`A = -20` and :math:`h = 0.08` (near stability boundary for ``Euler Forward``):
 
 .. image:: _static/media/solvers_example/euler_comparison.png
     :alt: Euler Forward vs Backward comparison
@@ -191,12 +178,12 @@ Key observations:
 - **Computational cost**: Forward is faster (explicit), Backward requires iterative solve (implicit).
 
 Testing Stability Limits
--------------------------
+------------------------
 
 Edge Case: Maximum Step Size for Euler Forward
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-With :math:`A = -20` and :math:`h = 1` (at stability boundary for ``Euler Forward``):
+With :math:`A = -20` and :math:`h = 0.1` (at stability boundary for ``Euler Forward``):
 
 .. image:: _static/media/solvers_example/euler_forward_edge.png
     :alt: Euler Forward at stability boundary
@@ -205,9 +192,9 @@ With :math:`A = -20` and :math:`h = 1` (at stability boundary for ``Euler Forwar
 The ``Euler Forward`` solver is in critical stability, with a sustained oscillation. The ``Euler Backward`` keeps being stable.
 
 Unstable Case: Euler Forward Exceeds Stability Bound
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-With :math:`A = -20` and :math:`h = 1.02` (exceeding boundary for ``Euler Forward``):
+With :math:`A = -20` and :math:`h = 0.102` (exceeding boundary for ``Euler Forward``):
 
 .. image:: _static/media/solvers_example/euler_forward_unstable.png
     :alt: Euler Forward unstable divergence
@@ -217,7 +204,7 @@ With :math:`A = -20` and :math:`h = 1.02` (exceeding boundary for ``Euler Forwar
 
 
 Conclusions
--------
+-----------
 
 This example demonstrates how PySysLink is capable of using different explicit or implicit solvers for numeric integration. It has the advantage of being able to use different solvers for different parts of a model,
 allowing different optimizations on stability, accuracy or compute time, and also allowing comparisons such as the ones above.

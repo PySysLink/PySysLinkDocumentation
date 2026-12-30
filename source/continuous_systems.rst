@@ -1,11 +1,11 @@
 Continuous Systems Examples
-===================
+===========================
 
 .. note::
     The full code for the continuous systems examples is available in `continuous_systems <https://github.com/PySysLink/PySysLinkExamples/tree/main/continuous_system>`_.
 
 
-Create a new model, and configure the ``toolkit_config``, ``initialization_script`` and ``simulation_options`` files.
+Create a new model, as described on :doc:`getting_started`. The configuration files are optional.
 
 You can create systems with continuous states using integrator blocks:
 
@@ -15,15 +15,15 @@ You can combine them in different configurations in order to get the desired mod
 
 .. image:: _static/media/continuous_systems/three_integrators.png
 
-As an alternative, you can define continuous systems using ContinuousStateSpaceSISO blocks:
+As an alternative, you can define continuous systems using ``StateSpace`` blocks:
 
 .. image:: _static/media/continuous_systems/siso_system_feedback.png
 
-Or MIMO blocks:
+The same block can have several inputs and outputs. Set its ``DataType`` to ``matrix<double>``, and its input and output are columns with all the signals:
 
 .. image:: _static/media/continuous_systems/mimo_system.png
 
-Which can be defined with ``ContinuousStateSpaceMIMO``blocks. The properties of the blocks are some times better edited on the text view of the model, as shown in here :ref:`text-view-label`.
+The input column can be built with a ``PackMatrix`` block, and the output one separated with ``UnpackMatrix``. The properties of the blocks are some times better edited on the text view of the model, as shown in here :ref:`text-view-label`.
 
 .. note:: 
     You can find the block you want to edit by copying the block ID from its properties editor window, and searching it on the text view of the model.
@@ -33,8 +33,8 @@ Which can be defined with ``ContinuousStateSpaceMIMO``blocks. The properties of 
     {
       "id": "tdpSsU75RqSecklvpXp63M9cLZwLAKSq",
       "blockLibrary": "core_BasicBlocks",
-      "blockType": "ContinuousStateSpaceMIMO",
-      "label": "ContinuousStateSpaceMIMO",
+      "blockType": "StateSpace",
+      "label": "StateSpace",
       "x": 920,
       "y": 1330,
       "rotation": 0,
@@ -55,6 +55,14 @@ Which can be defined with ``ContinuousStateSpaceMIMO``blocks. The properties of 
         }
       ],
       "properties": {
+        "DataType": {
+          "type": "enum",
+          "value": "matrix<double>",
+          "options": [
+            "double",
+            "matrix<double>"
+          ]
+        },
         "A": {
           "type": "matrix<double>",
           "value": "[[0.0, 1.0, 0.01, 0.01],[-0.25, -1.0, 0.01, 0.01],[0.01, 0.01, 0.0, 1.0],[0.01, 0.01, -0.15625, -0.25]]"
@@ -88,7 +96,7 @@ Which can be defined with ``ContinuousStateSpaceMIMO``blocks. The properties of 
       "blockRenderInformation": {
         "shape": "square",
         "icon": "",
-        "text": "ContinuousStateSpaceMIMO",
+        "text": "$\\dot{x} = Ax + Bu$",
         "show_image_and_text": false,
         "figure": null,
         "default_width": 140,
@@ -125,7 +133,7 @@ Which can be defined with ``ContinuousStateSpaceMIMO``blocks. The properties of 
 Initializing blocks from Python Control
 ---------------------------------------
 
-Any blocks properties can be initialized using the python initialization script, and so is possible with the ``ContinuousStateSpaceSISO`` and ``ContinuousStateSpaceMIMO`` blocks. 
+Any blocks properties can be initialized using the python initialization script, and so is possible with the ``StateSpace`` block. 
 The systems can be defined using `python-control <https://python-control.readthedocs.io/en/0.10.2/>`_ in the ``init_script.py`` (or your scripts name) file:
 
 .. code-block:: python
@@ -165,7 +173,6 @@ The systems can be defined using `python-control <https://python-control.readthe
     print("D =", D)
 
 
-And then these variables can be used to initialize the properties of the block:
+And then these variables can be used to initialize the properties of the block, with ``A.tolist()``, ``B.tolist()``, ``C.tolist()`` and ``D.tolist()``:
 
 .. image:: _static/media/continuous_systems/python_control.png
-

@@ -9,7 +9,7 @@
 project = 'PySysLink'
 copyright = '2025, Pello Usabiaga'
 author = 'Pello Usabiaga'
-release = '0.1'
+release = '0.4.0'
 
 # -- General configuration ---------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#general-configuration
@@ -28,7 +28,18 @@ source_suffix = {
 }
 
 templates_path = ['_templates']
-exclude_patterns = []
+# Drafts that are not finished yet. Remove each one from here when it is added to the index.
+exclude_patterns = [
+    "architecture.rst",
+    "contributing.rst",
+    "model_format.rst",
+    "plugins.rst",
+    "quickstart_editor.rst",
+    "quickstart_toolkit.rst",
+    "signal_types.rst",
+    "simulation_configuration.rst",
+    "troubleshooting.rst",
+]
 
 
 

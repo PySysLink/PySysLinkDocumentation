@@ -14,8 +14,8 @@ are compatible.
 
 The type declaration and the block property type are separate. For example, a
 matrix-valued display declares its input as ``matrix<double>`` while a state
-space block may use matrix properties for its ``A``, ``B``, and ``C`` matrices
-and a scalar property for ``D``.
+space block uses matrix properties for its ``A``, ``B``, ``C`` and ``D`` matrices
+even when its input and output are scalars.
 
 .. note:: TODO: review
 

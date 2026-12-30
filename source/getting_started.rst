@@ -1,194 +1,156 @@
-Getting Started
-===============
+First Model
+===========
 
-The supported user workflow has three parts:
+In this tutorial a first order system is drawn, simulated and parametrized. It introduces the usual workflow of PySysLink, and needs
+the three parts described on :doc:`installation`.
 
-* the PySysLinkBase bundle, which provides the simulation runtime and plugins;
-* the ``pysyslink-toolkit`` Python package, which compiles high-level models;
-* the PySysLink VS Code extension, which edits ``.pslk`` files and starts simulations.
+The system follows its input :math:`u` with a speed proportional to the error, where :math:`k` is a constant gain:
 
-Installation
-------------
+.. math::
+
+    \frac{dx}{dt} = k \, (u - x), \quad x(0) = 0
 
 .. note::
-    Windows is not yet supported. You can test PySysLink on a Windows machine using wsl
+    The finished model is available in `getting_started <https://github.com/PySysLink/PySysLinkExamples/tree/main/getting_started>`_.
 
-Install the PySysLinkBase bundle using the release artifact for your platform.
-The bundle release provides ``tar.gz``, ``deb``, and ``rpm`` packages.
+Create the Model
+----------------
 
-You can find the artifacts on the releases of `PySysLinkBaseBundle <https://github.com/PySysLink/PySysLinkBaseBundle>`_.
-
-Installing PySysLinkBaseBundle in Ubuntu:
+Open the folder of the virtual environment in VS Code:
 
 .. code-block:: bash
-
-    wget https://github.com/PySysLink/PySysLinkBaseBundle/releases/download/v0.2.0/PySysLinkBaseBundle-0.1.0-Linux-x86_64.deb
-
-    sudo apt install ./PySysLinkBaseBundle-0.1.0-Linux-x86_64.deb
-
-    PySysLinkBase --help
-
-    which PySysLinkBase
-
-
-You also need the high level Python utilities installed on the Python interpreter you will be using. For example, let us create the one we will use for the tutorial.
-
-Create a folder for the tutorial, create a Python environment and install the Toolkit:
-
-.. code-block:: bash
-
-    mkdir ~/pysyslink_test
-    cd ~/pysyslink_test
-
-    python -m venv venv
-
-    source venv/bin/activate
-
-    python -m pip install pysyslink-toolkit
-
-    pysyslink --help
-
-.. note::
-    Make sure that the python interpreter *bin* folder is in *$PATH*. If it is not, add it, for example with the following command:
-    
-    .. code-block:: 
-
-        export PATH=$PATH:~/pysyslink_test/venv/bin
-
-Finally, install the PySysLink editor extension from the VS Code Marketplace.
-
-.. image:: _static/media/pysyslinkeditor_vscodemarket.png
-
-First run
----------
-
-.. note::
-    The full code for the getting started example is available in `getting_started <https://github.com/PySysLink/PySysLinkExamples/tree/main/getting_started>`_.
-
-Open the ``pysyslink_test`` folder in VSCode:
-
-.. code-block::
 
     cd ~/pysyslink_test
     code .
 
-You need to select the Python interpreter to use. Select it with ``CTR+P`` -> ``Python: Select Interpreter`` -> ``venv (3.1X.X) ./venv/bin/python``.
+Select the Python interpreter where the toolkit is installed: press ``Ctrl+Shift+P``, write ``Python: Select Interpreter``, and
+choose the one of ``./venv/bin/python``.
 
-Create a file named ``model.pslk``, and open it. An editor canvas should appear:
+Create an empty file named ``model.pslk``, and open it. The editor appears, with the canvas on the left and the block palette on
+the right:
 
-.. image:: _static/media/empty_pslk.png
+.. image:: _static/media/first_model/empty_model.png
+    :alt: Editor with an empty model
 
-Generate three new files, so that your folder looks like this:
+.. tip::
+    If the palette is empty, make sure that the Python interpreter is selected, and that ``pysyslink-toolkit`` is installed on it.
+    Then click on the refresh button of the palette, or close and open the file.
 
-.. code-block:: text
+Add the Blocks
+--------------
 
-    example/
-    |-- .venv/
-        |-- bin/activate
-    |-- model.pslk
-    |-- simulation_options.yaml
-    |-- toolkit_config.yaml
-    |-- init_script.py
+The blocks of the palette are grouped in categories. Drag these ones to the canvas, from left to right:
 
-In the ``toolkit_config.yaml`` file the configuration of the high level ``pysyslink-toolkit`` is defined. 
-On it, the paths to discover block library plugins are defined. Copy the following content to the file: 
+* **Constant**, from *Sources*, which is the input :math:`u`;
+* **Adder** and **Gain**, from *Math*;
+* **Integrator**, from *Continuous*, whose output is the state :math:`x`;
+* **scope**, from *Sinks*, which stores its input to plot it.
 
-.. code-block:: yaml
+.. image:: _static/media/first_model/add_block.png
+    :alt: Adder block dragged from the palette to the canvas
 
-    plugin_paths:
-        - /lib/pysyslink_plugins
+.. tip::
+    You can also double click on an empty place of the canvas, write part of the name of a block, and press ``Enter``.
 
+Edit the Properties
+-------------------
 
-And change the ``plugin_paths`` to point to your PySysLinkBase installation. 
+Double click on a block to open its properties. The ``Adder`` has a gain for each one of its inputs. Set the second one to ``-1``,
+in order to subtract it, and click on **Apply & Close**:
 
-.. note:: 
-    Check your actual installation path with the ``which PySysLinkBase`` command. You will find the ``pysyslink_plugins`` folder on the ``../lib`` folder relative to the ``PySysLinkBase`` executable.
+.. image:: _static/media/first_model/adder.png
+    :alt: Properties of the Adder block
+    :width: 80%
 
-    e.g.:
+In the same way, set the ``Gain`` property of the **Gain** block to ``2``.
 
-    ``/usr/local/bin/PySysLinkBase`` -> ``/usr/local/lib/pysyslink_plugins``
+Connect the Blocks
+------------------
 
-    ``/usr/bin/PySysLinkBase`` -> ``/usr/lib/pysyslink_plugins``
+Drag from the output of a block to the input of the next one to connect them with a link.
 
-In the ``simulation_options.yaml`` file the configurations of the low level simulation are defined, used by ``PySysLinkBase``. Copy this to the file:
+The output of the integrator is also the feedback of the system. To take it from the link that goes to the scope, keep ``Ctrl``
+pressed and drag from that link to the free input of the ``Adder``. This creates a branch, which carries the same signal:
 
-.. code-block:: yaml
+.. image:: _static/media/first_model/model.png
+    :alt: Finished model
 
-    StartTime: 0
-    StopTime: 5
-    RunInNaturalTime: false
-    NaturalTimeSpeedMultiplier: 1
-    SolversConfiguration:
-        default:
-            Type[string]: odeint
-            ControlledSolver[string]: rosenbrock4_controller
-            AbsoluteTolerance[double]: 1.0e-08
-            RelativeTolerance[double]: 1.0e-08
-    BlockIdsInputOrOutputAndIndexesToLog: []
-    PluginDirs:
-        - /lib/pysyslink_plugins/block_type_supports
-    PluginConfiguration:
-        BasicCppSupport/libraryPluginPath[string]: /lib/pysyslink_plugins
-        BasicPythonSupport/pythonModulePaths[vector<string>]:
-            - ./
-    SaveToJson: true
-    OutputJsonFile: ./simulation_output.json
+Run the Simulation
+------------------
 
-And change the ``PluginDirs`` and the ``BasicCppSupport/libraryPluginPath`` paths to the correct ones, as before.
+Click on the run button, on the top right of the editor. The model is saved and simulated in a terminal, where the messages of the
+simulation are shown. Two files are created next to the model:
 
-In the ``init_script.py`` file variables and objects can be initialized to parametrize the high level model:
+:model_low_level_system.yaml:
+    The compiled model, which is what the engine simulates.
+
+:model_simulation_output.json:
+    The results, with the signals of the scopes.
+
+When the simulation finishes, double click on the scope to see its plot:
+
+.. image:: _static/media/first_model/scope.png
+    :alt: Plot of the scope, with a gain of 2
+
+The output is the expected :math:`x(t) = 1 - e^{-2t}`. If the window of the scope stays open, the plot is updated after each
+simulation.
+
+Use Variables
+-------------
+
+The properties of the blocks can be Python expressions. Their variables are defined in an initialization script, that is executed
+each time the model is compiled. Create a file named ``init_script.py`` next to the model:
 
 .. code-block:: python
 
-    import math
+    time_constant = 0.4
 
-    k = math.sqrt(2.0)
+    k = 1 / time_constant
 
-Configure the file references on the ``model.pslk`` file using the file selectors on the top menu. Do so by clicking the browse buttons.
+And set the ``Gain`` property to ``k``:
 
-.. image:: _static/media/configure_files.png
+.. image:: _static/media/first_model/gain.png
+    :alt: Gain property set to the variable k
+    :width: 80%
 
-Now, you should be able to click the ``Refresh Palette`` button and read the available block libraries:
+Set the Simulation Options
+--------------------------
 
-.. image:: _static/media/block_library.png
+By default, a simulation takes 10 seconds. The options of the simulation are changed in another file, named
+``simulation_options.yaml``. Only the options that change are needed:
 
-.. tip::
+.. code-block:: yaml
 
-    If it fails, make sure that the Python interpreter is selected on VSCode, and that the ``pysyslink_toolkit`` is installed on the interpreter. 
-    
-    Close and open the ``model.pslk``, or close and open the VSCode window.
+    StopTime: 5
 
-Drag and drop the blocks from the block palette to the canvas. Connect the blocks to each other using links.
-You can build a model, for example the one below:
+The editor finds both files by their names, and shows them on the top controls. The block shows the value of the expression:
 
-.. image:: _static/media/quickstart_model.png
+.. image:: _static/media/first_model/variables.png
+    :alt: Model with the initialization script and the simulation options
 
-To edit the parameters of a block, double click on it:
+.. note::
+    These files are optional, and they are used by all the models of the folder. To use a file with another name or in another
+    folder, select it with the button next to its name.
 
-.. image:: _static/media/block_parameter_editor.png
+Run the simulation again. The response is now a bit faster, and it stops at 5 seconds:
 
-Run the simulation clicking the run button on the top right of the editor. This will compile the high level ``model.pslk`` 
-file, and generate the ``model_low_level_system.yaml`` file, containing the low level system description. This is simulated by 
-``PySysLinkBase``, and the ``simulation_output.json`` file will be generated, containing the output captured by ``scope`` or 
-``display`` blocks. Double click on the ``scope`` block to see the plot of the output:
-
-.. image:: _static/media/scope_output.png
-
+.. image:: _static/media/first_model/scope_variables.png
+    :alt: Plot of the scope, with a gain of 2.5
 
 .. _text-view-label:
 
-Text View of pslk file
+Text View of the Model
 ----------------------
 
-You can inspect or edit the ``model.pslk`` file-s underlying text model opening it with the integrated
-text editor:
+A ``.pslk`` file is a JSON document, so it can be compared and tracked with version control tools. You can inspect or edit it with
+the integrated text editor: right click on the file, and select **Open With...** and **Text Editor**.
 
 .. image:: _static/media/open_as_text.png
+    :alt: Open With menu of VS Code for a pslk file
 
+Next Steps
+----------
 
-.. Next steps
-.. ----------
-
-.. * Read :doc:`architecture` to understand the files and components involved.
-.. * Read :doc:`model_format` when writing or reviewing a ``.pslk`` file.
-.. * Read :doc:`troubleshooting` when plugin discovery or shared-library loading fails.
+* :doc:`introduction` describes the components of PySysLink, and what happens when a model is simulated.
+* :doc:`continuous_systems` and :doc:`solvers_example` are more complete examples.
+* :doc:`block_library_reference` lists the available blocks.

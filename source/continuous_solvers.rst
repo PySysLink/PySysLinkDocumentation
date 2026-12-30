@@ -25,11 +25,7 @@ Supported Controllers
     Fehlberg RK 7(8) method. Higher-order adaptive explicit solver.
 
 :rosenbrock4_controller:
-    Rosenbrock 4 implicit/stiff solver controller.
-    
-.. note::
-
-    This solver is present in the code but marked as "TODO: this does not seem to work." Use with caution.
+    Rosenbrock 4 implicit solver. Good choice for stiff systems.
 
 Configuration Parameters
 ~~~~~~~~~~~~~~~~~~~~~~~~
@@ -104,7 +100,11 @@ The following parameters are read by the simulation manager for each continuous 
     Enables event detection during integration. **Default:** ``true``
 
 :EventTolerance:
-    Tolerance used when handling events during integration. **Default:** ``1e-2``
+    Maximum time between an event and the time hit made for it. **Default:** ``1e-6``
+
+:MaximumTimeStep:
+    Longest step of the solver. Useful when the solver could go over a short change of a signal, and with
+    ``TransportDelay`` blocks. **Default:** no limit
 
 Supported Controllers Summary
 -----------------------------
