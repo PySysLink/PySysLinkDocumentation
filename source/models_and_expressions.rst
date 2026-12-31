@@ -102,7 +102,8 @@ If an expression can not be evaluated, the block shows it as it is written, and 
     :alt: Error of a Gain block with a variable that is not defined
     :width: 80%
 
-The same error stops the compilation when the model is simulated.
+The same error stops the compilation when the model is simulated. Until it is fixed, a block whose number of ports depends on the expression keeps
+the ports that it had, with their links.
 
 .. _toolkit-configuration:
 

@@ -25,6 +25,17 @@ Timing
   ``uic`` to the ``.tran`` line.
 * An input only changes the circuit after its sample. In a circuit without dynamics, like a voltage divider, the output has a delay of one
   sample.
+* The accuracy depends on the steps of ngspice. Their maximum duration is the fourth value of the ``.tran`` line, and by default the stop time
+  divided by 50 or the first value. ``SampleTime`` also limits it.
+
+Several circuits
+----------------
+
+A model can have several blocks, each one with its own netlist and its own copy of the library. The XSPICE code models are the exception: they
+are shared by all the blocks, so use them in only one.
+
+Library
+-------
 
 The library of ngspice must be installed, as explained in :ref:`optional-packages`. To use one that is in another folder, add its path to the
 ``toolkit_config.yaml`` file of the model:

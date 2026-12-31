@@ -115,7 +115,8 @@ The class can also have these methods, that are optional:
     Call the method of ``BlockLibraryPlugin`` first, and change its result.
 
 ``_get_block_html(self, high_level_block, pslk_path)``
-    HTML that is shown in the properties window, like the plots of the scopes.
+    HTML that is shown in the properties window, like the plots of the scopes. The text and the tables already have the colors of the editor. For the
+    images, ``high_level_block.theme`` is ``light`` or ``dark``.
 
 C++ Block Library
 -----------------

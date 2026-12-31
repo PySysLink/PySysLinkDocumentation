@@ -28,3 +28,15 @@ For example, this script draws a signal against another one, instead of against 
     plt.xlabel(x.label)
     plt.ylabel(y.label)
     plt.grid()
+
+Colors
+~~~~~~
+
+With ``PlotTheme`` as ``auto``, the plot has the colors of the theme of the editor. The ones that the script chooses are not changed, so a line
+with ``color="black"`` can not be seen in a dark plot. Use ``plot_theme`` for them:
+
+.. code-block:: python
+
+    plt.plot(x.time, x.values, color="white" if plot_theme == "dark" else "black")
+
+If the script has its own style, for example with ``plt.style.use("ggplot")``, set ``PlotTheme`` to ``light``.

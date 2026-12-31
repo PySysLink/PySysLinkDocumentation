@@ -98,6 +98,7 @@ Start with the :doc:`installation`, and then build your :doc:`first model <getti
    architecture
    creating_blocks
    block_library_syntax
+   contribution_guidelines
    contributing
    api/library_root
    roadmap

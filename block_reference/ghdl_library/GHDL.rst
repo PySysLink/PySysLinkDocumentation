@@ -17,7 +17,10 @@ The ports of the block are the ones of the entity, in the same order. The clock 
       - ``double``
 
 The numeric inputs are rounded to the nearest integer. A value that does not fit in its port is an error, so use a :block:`Saturation` block
-before it if this can happen. The ports of type ``inout``, ``real`` and records are not supported.
+before it if this can happen. They can have up to 53 bits, as the signals are of type ``double``.
+
+The ports of type ``inout``, ``real`` and records are not supported. For a design that has them, write another entity that contains it and
+converts its ports.
 
 Timing
 ------

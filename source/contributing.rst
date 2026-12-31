@@ -22,8 +22,8 @@ PySysLink is developed in the repositories of its `GitHub organization <https://
 
 Each part can be built independently, with the released version of the other ones. The parts are described in :doc:`architecture`.
 
-To contribute, open an issue in the repository to discuss the change, unless it is small, and send a pull request with its tests. There are ideas in the
-:doc:`roadmap`.
+The :doc:`contribution guidelines <contribution_guidelines>` explain how to propose a change, in which repository, and the
+license of the contributions. This page explains how to build and test each part. There are ideas in the :doc:`roadmap`.
 
 .. _build-engine:
 

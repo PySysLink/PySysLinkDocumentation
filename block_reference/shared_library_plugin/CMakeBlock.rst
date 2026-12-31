@@ -52,5 +52,34 @@ that is like the one of :block:`CppBlockEmbedded`:
         InvokeTypedFunction<&compute>(sampleTime, currentTime, isMinorStep, inputs, outputs);
     }
 
+``CMakeConfigureArguments`` has more options for CMake, such as ``-DMY_OPTION=ON``.
+
+Zero crossings
+--------------
+
+If the block changes its behavior suddenly in continuous time, export a second function and write its name in ``ZeroCrossingsFunctionName``. The
+solver stops at the instants when one of its values changes its sign:
+
+.. code-block:: cpp
+
+    std::vector<double> crossings(std::shared_ptr<PySysLinkBase::SampleTime> sampleTime, double currentTime, double input)
+    {
+        return {input - 1.0, input + 1.0};
+    }
+
+    extern "C" void zeroCrossingsOfBlock(
+        const std::shared_ptr<PySysLinkBase::SampleTime>& sampleTime,
+        double currentTime,
+        const std::vector<SignalValue>& inputs,
+        std::vector<double>& values)
+    {
+        InvokeTypedZeroCrossings<&crossings>(sampleTime, currentTime, inputs, values);
+    }
+
+It must always return the same number of values, and it must not change the state of the block.
+
+Requirements
+------------
+
 The compiler, CMake and Eigen are needed, as explained in :ref:`optional-packages`. The folder of the project can be relative to the one of
 the model.

@@ -39,6 +39,9 @@ The signals of type ``int``, ``double``, ``bool``, ``string`` and ``complex_doub
 and ``complex``. The matrices are NumPy arrays with two dimensions, and need NumPy in the selected environment. An output is not converted if
 information would be lost: for example, returning ``1.5`` in an ``int`` port is an error.
 
+The values of ``Parameters`` are converted to JSON, so a NumPy array is received as a list of lists. Use ``np.array`` in ``__init__`` to have it
+as a matrix again.
+
 Zero crossings
 ~~~~~~~~~~~~~~
 
@@ -68,3 +71,5 @@ simulation options:
     PluginConfiguration:
       BasicPythonSupport/pythonVersion[string]: "3.12"
       BasicPythonSupport/pythonEnvironment[string]: /path/to/venv
+
+A version that is not in the list of the block can be selected in these options. The free-threaded builds of Python are not supported.
