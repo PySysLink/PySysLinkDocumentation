@@ -121,4 +121,4 @@ This file is only needed to use blocks of other libraries, or to organize the pa
 
 The paths are relative to the file. ``plugin_paths`` replaces the default folder, which is the one of the installed blocks, so it has to be added
 to keep them. Its path is ``/usr/lib/pysyslink_plugins`` with the packages of the releases, and ``/usr/local/lib/pysyslink_plugins`` if the engine was built
-from its sources.
+from its sources. All its values, and the format of the palette, are described in :doc:`toolkit_configuration`.

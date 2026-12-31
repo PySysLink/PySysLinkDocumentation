@@ -1,0 +1,6 @@
+plugin_paths:
+  # The installed blocks: the first folder is the one of the packages, and the second one is the one of the builds from the sources
+  - /usr/lib/pysyslink_plugins
+  - /usr/local/lib/pysyslink_plugins
+  # The blocks of this example
+  - ./python_blocks

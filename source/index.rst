@@ -85,11 +85,19 @@ Start with the :doc:`installation`, and then build your :doc:`first model <getti
    :maxdepth: 2
    :caption: Reference
 
+   simulation_options
    continuous_solvers
-   api/library_root
+   toolkit_configuration
+   model_format
+   command_line
 
 .. toctree::
    :maxdepth: 2
    :caption: Development
 
+   architecture
+   creating_blocks
+   block_library_syntax
+   contributing
+   api/library_root
    roadmap

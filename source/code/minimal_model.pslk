@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "blocks": [
+    {
+      "id": "constant",
+      "label": "Constant",
+      "blockLibrary": "core_BasicBlocks",
+      "blockType": "Constant",
+      "x": 0,
+      "y": 0,
+      "rotation": 0,
+      "inputPorts": 0,
+      "inputPortTypes": [],
+      "outputPorts": 1,
+      "outputPortTypes": [{"port_category": "FullySupportedSignalValue", "signal_value_type": "double"}],
+      "properties": {
+        "Value": {"type": "double", "value": "2 * k"}
+      }
+    },
+    {
+      "id": "scope",
+      "label": "Result",
+      "blockLibrary": "scope_library",
+      "blockType": "scope",
+      "x": 200,
+      "y": 0,
+      "rotation": 0,
+      "inputPorts": 1,
+      "inputPortTypes": [{"port_category": "FullySupportedSignalValue", "signal_value_type": "double"}],
+      "outputPorts": 0,
+      "outputPortTypes": [],
+      "properties": {}
+    }
+  ],
+  "links": [
+    {
+      "id": "link",
+      "sourceId": "constant",
+      "sourcePort": 0,
+      "sourceX": 80,
+      "sourceY": 30,
+      "segmentNode": {"id": "segment", "orientation": "Horizontal", "xOrY": 30, "children": []},
+      "targetNodes": {
+        "segment": {"targetId": "scope", "port": 0, "x": 200, "y": 30}
+      }
+    }
+  ],
+  "subsystems": []
+}

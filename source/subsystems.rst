@@ -86,7 +86,7 @@ The mask has the parameters in YAML, and an optional Python script that calculat
 :blockShape, blockWidth and blockHeight:
     The shape of the block, which can be ``square``, ``triangle``, ``circle`` or ``tag``, and its size.
 
-**Check mask** shows the errors, and the value of all the variables.
+**Check mask** shows the errors, and the value of all the variables. All the options of the parameters are described in :ref:`block-properties`.
 
 Variables
 ~~~~~~~~~

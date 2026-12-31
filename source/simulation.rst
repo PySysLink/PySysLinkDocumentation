@@ -14,7 +14,8 @@ active:
 
     pysyslink run model.pslk
 
-``pysyslink compile`` only creates the compiled model, to check that it does not have errors or to inspect it.
+``pysyslink compile`` only creates the compiled model, to check that it does not have errors or to inspect it. The other commands and options are in
+:doc:`command_line`.
 
 .. note::
     If a simulation fails, the results of the previous one are kept. Check the terminal before looking at the scopes.
@@ -63,8 +64,7 @@ The options of the solvers have their type between brackets. An option that does
       - ``true``
       - Convert the signals between continuous and discrete blocks, as described in :doc:`time`
 
-The file with `all the options <https://github.com/PySysLink/PySysLinkToolkit/blob/main/src/pysyslink_toolkit/simulation_options/default_simulation_options.yaml>`_
-has their description and their default values.
+All of them are described in :doc:`simulation_options`.
 
 Choosing a Solver
 ~~~~~~~~~~~~~~~~~

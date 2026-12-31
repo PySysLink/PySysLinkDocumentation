@@ -42,15 +42,10 @@ suppress_warnings = ["myst.header"]
 
 templates_path = ['_templates']
 # Drafts that are not finished yet. Remove each one from here when it is added to the index.
+# Drafts that were replaced by other pages
 exclude_patterns = [
-    "architecture.rst",
-    "contributing.rst",
-    "model_format.rst",
     "plugins.rst",
-    "quickstart_editor.rst",
     "quickstart_toolkit.rst",
-    "signal_types.rst",
-    "simulation_configuration.rst",
 ]
 
 

@@ -39,7 +39,7 @@ The packages have been tested in Ubuntu 22.04, Ubuntu 24.04 and Fedora 44. Check
 
 All the versions are on the `releases of PySysLinkBaseBundle <https://github.com/PySysLink/PySysLinkBaseBundle/releases>`_,
 also as a ``tar.gz`` file. For other systems, the engine can be
-`built from its sources <https://github.com/PySysLink/PySysLinkBaseBundle>`_.
+:ref:`built from its sources <build-engine>`.
 
 Toolkit
 -------

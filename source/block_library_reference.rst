@@ -40,14 +40,4 @@ Alphabetical index
 Adding a block
 --------------
 
-The basic blocks are in two libraries, that are installed together:
-
-* ``BasicBlocks`` has the low level blocks, written in C++. In a ``.pslk`` file its name is ``core_BasicBlocks``.
-* ``composed_blocks`` has high level blocks written in Python. When the model is compiled, each one becomes one or more
-  blocks of ``BasicBlocks``, so they need nothing else in the simulation.
-
-The first one has a folder for each category in ``src``. The folder has a ``.cpp`` file, which registers the blocks for each
-data type, and a ``.yaml`` file, with what the editor shows. To add a low level block, write its class and add it to both files.
-
-To add a composed block, write in ``toolkit_composed_blocks_plugin`` a function that builds it with
-``BlockComposition``, and add its description to the ``.pslkblp.yaml`` file next to it.
+:doc:`creating_blocks` explains how to add your own blocks, and :doc:`contributing` how to add one to these libraries.

@@ -1,0 +1,23 @@
+pluginName: my_cpp_blocks
+pluginType: coreBlockLibrary
+blockType: BasicCpp
+blockLibraries:
+  - name: MyCppBlocks
+    blockTypes:
+      - name: PeakHold
+        description: >-
+          Highest value of the input since the start of the simulation.
+        configurationValues:
+          - name: InitialValue
+            defaultValue: 0
+            type: double
+            label: Initial value
+            description: Lowest value of the output
+        inputPortNumber: 1
+        outputPortNumber: 1
+        inputPortTypes:
+          all: {signal_value_type: double}
+        outputPortTypes:
+          all: {signal_value_type: double}
+        blockText: Peak
+        blockWidth: 80

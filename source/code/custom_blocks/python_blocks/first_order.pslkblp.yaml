@@ -1,0 +1,39 @@
+pluginName: first_order_plugin
+pluginType: highLevelBlockLibrary
+blockType: high_level
+metadata:
+  pythonFilename: first_order.py
+blockLibraries:
+  - name: my_python_blocks
+    blockTypes:
+      - name: FirstOrder
+        description: >-
+          First order system. Its output follows the input, multiplied by a gain, with a time constant.
+        configurationValues:
+          - name: Gain
+            defaultValue: 1
+            type: double
+          - name: TimeConstant
+            defaultValue: 1
+            type: double
+            label: Time constant
+            description: Time to reach 63% of a step
+            unit: s
+            min: 1.0e-9
+          - name: InitialValue
+            defaultValue: 0
+            type: double
+            label: Initial value
+            description: Output at the start of the simulation
+          - name: ContinuousSampleTimeGroup
+            defaultValue: 1
+            type: int
+            label: Solver group
+        inputPortNumber: 1
+        outputPortNumber: 1
+        inputPortTypes:
+          all: {signal_value_type: double}
+        outputPortTypes:
+          all: {signal_value_type: double}
+        blockText: '$\frac{K}{T s + 1}$'
+        blockWidth: 100

@@ -1,0 +1,57 @@
+pluginName: mixer_plugin
+pluginType: highLevelBlockLibrary
+blockType: high_level
+metadata:
+  pythonFilename: mixer.py
+
+commonBlocks:
+  - name: TypedBlock
+    configurationValues:
+      - name: DataTypeCategory
+        defaultValue: Inherited
+        type: enum
+        options: [Inherited, FullySupportedSignalValue]
+      - name: DataType
+        defaultValue: double
+        type: enum
+        options: [double, matrix<double>]
+        visibleWhen: {DataTypeCategory: FullySupportedSignalValue}
+
+blockLibraries:
+  - name: my_mixers
+    blockTypes:
+      - name: Mixer
+        description: >-
+          Sum of several channels, each one with its gain. The mute input sets the output to zero.
+        commonBlock: TypedBlock
+        configurationValues:
+          - name: Gains
+            defaultValue: [1, 1]
+            type: double[]
+            description: One for each channel
+          - name: Mute
+            defaultValue: true
+            type: bool
+            label: Mute input
+
+        # One input for each channel, and an optional one at the end
+        inputPortNumber: len(Gains) + (1 if Mute else 0)
+        outputPortNumber: 1
+        inputPortTypes:
+          0-len(Gains)-1:
+            port_category: DataTypeCategory
+            signal_value_type: DataType
+            supported_port_types_for_inheritance: &numbers
+              - signal_value_type: double
+              - signal_value_type: matrix<double>
+          others: {signal_value_type: bool}
+        outputPortTypes:
+          all:
+            port_category: DataTypeCategory
+            signal_value_type: DataType
+            supported_port_types_for_inheritance: *numbers
+
+        inputPortLabels:
+          generator: "[f'ch{i + 1}' if i < len(Gains) else 'mute' for i in range(PortCount)]"
+        blockTextExpression: "'Mixer' if len(Gains) < 4 else 'Mixer of ' + str(len(Gains))"
+        blockWidth: 120
