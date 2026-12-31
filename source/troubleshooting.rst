@@ -57,8 +57,9 @@ Compilation
 Simulation
 ----------
 
-``No such file or directory``, with the name ``PySysLinkBase``
-    The simulation engine is not installed, or its folder is not in the ``PATH`` of the terminal. See :doc:`installation`.
+``The simulation engine is not installed``
+    The command ``PySysLinkBase`` is not found. Install the engine, as described in :doc:`installation`. If it is in a folder of your own, add
+    its folder ``bin`` to the ``PATH`` of the terminal.
 
 ``Block ... has nothing connected to the input port 1``, and ``Sample time propagation failed``
     The first message has the block with a free input. Connect it, for example to a :block:`Constant`, or remove the input.
@@ -72,6 +73,9 @@ Simulation
 
 ``Block ..., that is continuous, is connected directly to block ..., that is discrete``
     It is only a warning. Add the block that the message proposes to remove it, as described in :doc:`time`.
+
+``Block ..., that is in the ContinuousSampleTimeGroup 1, is connected directly to block ..., that is in the 2``
+    The blocks have different solvers. Give them the same group, or exchange the signal with a fixed period, as described in :ref:`several-solvers`.
 
 ``The matrices do not have the same size``
     Check the dimensions of the signals that arrive to the block, and of its properties.
@@ -102,8 +106,9 @@ Plugins
 ``The plugin ... was built for an older version of PySysLinkBase``
     Install the last version of the engine. If the plugin is not part of it, build it again.
 
-``fmpy`` is not installed
-    It is a warning of the FMU blocks. It does not affect the other ones.
+``The FMU blocks need the Python package fmpy``
+    Install it in the environment of the toolkit, with ``pip install fmpy``. In version 0.4.0 this warning is shown also in the models without
+    FMU blocks, and it does not affect them.
 
 .. _log-messages:
 

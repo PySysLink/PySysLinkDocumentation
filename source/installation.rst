@@ -109,8 +109,7 @@ The blocks that use external code need the tools of that code. Install only the 
       - ``sudo dnf install ghdl``
 
 .. note::
-    Without ``fmpy``, each simulation shows a warning that says that the FMU blocks are not available. The other blocks are not
-    affected.
+    Without ``fmpy``, the models with FMU blocks can not be simulated. The other models do not need it.
 
 The Python blocks are executed by the engine with the shared library of Python 3.11 or later. It can be a different version from
 the one of the toolkit.

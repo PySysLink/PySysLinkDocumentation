@@ -139,4 +139,4 @@ Several Solvers
 ---------------
 
 Each number of ``ContinuousSampleTimeGroup`` is an independent solver. The options with the number of a group are only for that group, and the other ones
-use ``default``. The blocks that are connected must be in the same group, as explained in :doc:`time`.
+use ``default``. The blocks of different groups can not be connected directly, as explained in :ref:`several-solvers`.

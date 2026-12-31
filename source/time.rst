@@ -96,12 +96,43 @@ If a plot has too few points, or the solver goes over a short change of a signal
       default:
         MaximumTimeStep[double]: 0.01
 
+.. _several-solvers:
+
 Several Solvers
 ~~~~~~~~~~~~~~~
 
 The property ``ContinuousSampleTimeGroup`` of the continuous blocks is the number of the solver that calculates them. Two independent systems in
 the same model can have a solver each, with their own options, as in :doc:`solvers_example`.
 
-.. warning::
-    Do not connect blocks with different groups. The solver of a group does not know how the signals of the other one change between its own
-    steps, so the result can have a large error, and there is no message about it.
+Two continuous blocks with different groups can not be connected directly, because the steps of their solvers are not synchronized. The simulation
+ends with an error that has the names of the blocks. There are two solutions:
+
+* Use the same group in both blocks. It is the most accurate option, and the best one in most of the models.
+* Add a :block:`ContinuousToDiscrete` and a :block:`DiscreteToContinuous` block between them, with the same period. Each one has the group of the
+  continuous block that it is connected to. Both solvers stop at each sample to exchange the signal.
+
+In the second case, the period is a source of error, as the signal is only updated at the samples. The error is smaller with a shorter period, and
+with the option ``first order`` in the property ``Hold`` of :block:`DiscreteToContinuous`. For example, this is the largest error in 10 seconds of an
+oscillator with an amplitude of 1 and a period of 6.28 seconds, that is divided between two solvers:
+
+.. list-table::
+    :header-rows: 1
+    :widths: 30 35 35
+
+    * - Period of the exchange
+      - ``zero order``
+      - ``first order``
+    * - 0.1 s
+      - 0.61
+      - 0.034
+    * - 0.01 s
+      - 0.049
+      - 0.00034
+    * - 0.001 s
+      - 0.0048
+      - 0.0000034
+
+A constant or a discrete block can be connected to blocks of several groups, as its output does not change between its samples.
+
+.. note::
+    In version 0.4.0 and older, some of these models are simulated without any message, and their results are wrong.

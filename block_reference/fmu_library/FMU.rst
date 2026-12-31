@@ -6,7 +6,8 @@ Interface types
 
 :ModelExchange:
     The FMU only has the equations, and the solver of the simulation integrates its states. The block is continuous, so ``SampleTime`` has to
-    be -1. The events of the FMU are found exactly when ``ActivateEvents`` is true in the solver, as it is by default.
+    be -1. Its solver is the one of ``ContinuousSampleTimeGroup``, that has to be the same as in the continuous blocks that are connected to it.
+    The events of the FMU are found exactly when ``ActivateEvents`` is true in the solver, as it is by default.
 
 :Automatic:
     The default value. It is *CoSimulation* if the FMU has it, and *ModelExchange* if not.

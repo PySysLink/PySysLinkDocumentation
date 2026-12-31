@@ -26,7 +26,8 @@ These properties are described in :doc:`time`:
     discrete forms of :block:`PID`, :block:`Derivative` and :block:`RateLimiter`, have the sample time in their equations and need its value.
 
 :ContinuousSampleTimeGroup:
-    The number of the solver that computes a continuous block. Blocks that are connected must be in the same group.
+    The number of the solver that computes a continuous block. Two blocks that are connected must be in the same
+    group, as explained in :ref:`several-solvers`.
 
 :ZeroCrossingDetection:
     Active by default in the blocks with corners or jumps. The solver makes a step exactly at each one of them, instead of making a big
