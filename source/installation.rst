@@ -98,6 +98,9 @@ The blocks that use external code need the tools of that code. Install only the 
     * - Embedded C++
       - ``sudo apt install g++ cmake libeigen3-dev``
       - ``sudo dnf install gcc-c++ cmake eigen3-devel``
+    * - Julia
+      - The ones of embedded C++, and `Julia <https://julialang.org/downloads/>`_ with its official installer
+      - The same
     * - Python
       - ``sudo apt install libpython3.12`` in 24.04, ``libpython3.11`` in 22.04
       - ``sudo dnf install python3-libs``

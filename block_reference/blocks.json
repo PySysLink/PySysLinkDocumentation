@@ -143,7 +143,13 @@
             "python_plugin/PythonBlockEmbedded",
             "python_plugin/PythonFileBlock",
             "shared_library_plugin/CppBlockEmbedded",
-            "shared_library_plugin/CMakeBlock"
+            "shared_library_plugin/CMakeBlock",
+            "shared_library_plugin/CppBlockEmbeddedContinuous",
+            "shared_library_plugin/CMakeBlockContinuous",
+            "julia_blocks/JuliaBlockEmbedded",
+            "julia_blocks/JuliaFileBlock",
+            "julia_blocks/JuliaBlockEmbeddedContinuous",
+            "julia_blocks/JuliaFileBlockContinuous"
           ],
           "subcategories": []
         },
@@ -172,9 +178,9 @@
       "blocks": [],
       "subcategories": [
         {
-          "name": "core_SharedLibraryBlocks",
+          "name": "core_BasicBlocksFMU",
           "blocks": [
-            "core_SharedLibraryBlocks/SharedLibrary"
+            "core_BasicBlocksFMU/BasicFMU"
           ],
           "subcategories": []
         },
@@ -186,16 +192,10 @@
           "subcategories": []
         },
         {
-          "name": "core_BasicBlocksFMU",
+          "name": "core_SharedLibraryBlocks",
           "blocks": [
-            "core_BasicBlocksFMU/BasicFMU"
-          ],
-          "subcategories": []
-        },
-        {
-          "name": "core_NgspiceBlocks",
-          "blocks": [
-            "core_NgspiceBlocks/Ngspice"
+            "core_SharedLibraryBlocks/SharedLibrary",
+            "core_SharedLibraryBlocks/SharedLibraryWithContinuousStates"
           ],
           "subcategories": []
         },
@@ -205,16 +205,24 @@
             "core_BasicBlocksPython/BasicPython"
           ],
           "subcategories": []
+        },
+        {
+          "name": "core_NgspiceBlocks",
+          "blocks": [
+            "core_NgspiceBlocks/Ngspice"
+          ],
+          "subcategories": []
         }
       ]
     }
   ],
   "hidden": [
-    "core_SharedLibraryBlocks/SharedLibrary",
-    "core_GHDLBlocks/GHDL",
     "core_BasicBlocksFMU/BasicFMU",
-    "core_NgspiceBlocks/Ngspice",
-    "core_BasicBlocksPython/BasicPython"
+    "core_GHDLBlocks/GHDL",
+    "core_SharedLibraryBlocks/SharedLibrary",
+    "core_SharedLibraryBlocks/SharedLibraryWithContinuousStates",
+    "core_BasicBlocksPython/BasicPython",
+    "core_NgspiceBlocks/Ngspice"
   ],
   "blocks": {
     "annotations_library/note": {
@@ -4492,10 +4500,137 @@
           ]
         },
         {
+          "name": "UpdateFunctionName",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Exported function that changes the memory of the block (optional)"
+        },
+        {
+          "name": "InputsHaveDirectFeedthrough",
+          "type": "bool[]",
+          "defaultValue": [],
+          "description": "For each input, if the compute function uses it. An input that is not used there can be in a loop. Empty if all are used"
+        },
+        {
           "name": "SampleTime",
           "type": "double",
           "defaultValue": -1,
           "description": "Discrete sample time, or -1 to inherit it"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        }
+      }
+    },
+    "core_SharedLibraryBlocks/SharedLibraryWithContinuousStates": {
+      "description": "Runs the functions of a shared library that is already built, for a block with continuous states. It is the low level version of CppBlockEmbeddedContinuous and CMakeBlockContinuous.",
+      "properties": [
+        {
+          "name": "SharedLibraryPath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "File of the library (.so)"
+        },
+        {
+          "name": "InitialState",
+          "type": "double[]",
+          "defaultValue": [
+            0.0
+          ],
+          "description": "Initial value of each continuous state. It also sets the number of states"
+        },
+        {
+          "name": "ComputeFunctionName",
+          "type": "string",
+          "defaultValue": "computeBlock",
+          "description": "Exported function that calculates the outputs"
+        },
+        {
+          "name": "DerivativesFunctionName",
+          "type": "string",
+          "defaultValue": "computeDerivatives",
+          "description": "Exported function that calculates the derivatives of the states"
+        },
+        {
+          "name": "ZeroCrossingsFunctionName",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Exported function with the zero crossings of the block (optional)"
+        },
+        {
+          "name": "UpdateFunctionName",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Exported function that changes the states suddenly, or the memory of the block (optional)"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [],
+          "description": "Type of each input port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [],
+          "description": "Type of each output port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "InputsHaveDirectFeedthrough",
+          "type": "bool[]",
+          "defaultValue": [],
+          "description": "For each input, if the compute function uses it. An input that is not used there can be in a loop. Empty if all are used"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of the update function, or -1 to call it at each step of the solver"
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of the solver"
         }
       ],
       "inputs": {
@@ -4674,6 +4809,466 @@
       },
       "outputs": {
         "number": 0
+      }
+    },
+    "julia_blocks/JuliaBlockEmbedded": {
+      "description": "Runs Julia code that is written in the block. The code is a function that calculates the outputs, and it can have an object that keeps the memory of the block.",
+      "properties": [
+        {
+          "name": "Code",
+          "type": "code",
+          "defaultValue": "# u has the inputs, t is the time and p has the Parameters\nfunction compute_outputs(u, t, p)\n    return u[1]\nend\n",
+          "language": "julia"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        },
+        {
+          "name": "DirectFeedthrough",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "If compute_outputs uses the inputs. Without it, the block can be in a loop, and only update! must use them"
+        },
+        {
+          "name": "Parameters",
+          "type": "dict",
+          "defaultValue": "{}",
+          "description": "Dictionary with the values of p, for example {\"gain\": K}. Can use model parameters"
+        },
+        {
+          "name": "JuliaProject",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Folder with the Project.toml of the packages (optional). The same one in all the Julia blocks"
+        },
+        {
+          "name": "JuliaExecutable",
+          "type": "string",
+          "defaultValue": "julia",
+          "description": "Command of Julia. The same one in all the Julia blocks"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
+    "julia_blocks/JuliaBlockEmbeddedContinuous": {
+      "description": "Runs Julia code that is written in the block, for a system with continuous states. The code calculates their derivatives, and the solver integrates them.",
+      "properties": [
+        {
+          "name": "Code",
+          "type": "code",
+          "defaultValue": "# Mass with a spring and a damper. x has the states: position and speed\nfunction derivatives(x, u, t, p)\n    return [x[2], u[1] - 0.5 * x[2] - 2 * x[1]]\nend\n\nfunction compute_outputs(x, u, t, p)\n    return x[1]\nend\n",
+          "language": "julia"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "InitialState",
+          "type": "double[]",
+          "defaultValue": [
+            0.0,
+            0.0
+          ],
+          "description": "Initial value of each continuous state. It also sets the number of states"
+        },
+        {
+          "name": "DirectFeedthrough",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "If compute_outputs uses the inputs. Without it, the block can be in a loop, and compute_outputs must not use them"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of update!, or -1 to call it at each step of the solver"
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of the solver"
+        },
+        {
+          "name": "Parameters",
+          "type": "dict",
+          "defaultValue": "{}",
+          "description": "Dictionary with the values of p, for example {\"gain\": K}. Can use model parameters"
+        },
+        {
+          "name": "JuliaProject",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Folder with the Project.toml of the packages (optional). The same one in all the Julia blocks"
+        },
+        {
+          "name": "JuliaExecutable",
+          "type": "string",
+          "defaultValue": "julia",
+          "description": "Command of Julia. The same one in all the Julia blocks"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
+    "julia_blocks/JuliaFileBlock": {
+      "description": "Runs the functions of a Julia file, that can include other files.",
+      "properties": [
+        {
+          "name": "FilePath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "Julia file, absolute or relative to the .pslk file",
+          "filters": {
+            "Julia files": [
+              "jl"
+            ]
+          }
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Discrete sample time, or -1 to inherit it"
+        },
+        {
+          "name": "DirectFeedthrough",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "If compute_outputs uses the inputs. Without it, the block can be in a loop, and only update! must use them"
+        },
+        {
+          "name": "Parameters",
+          "type": "dict",
+          "defaultValue": "{}",
+          "description": "Dictionary with the values of p, for example {\"gain\": K}. Can use model parameters"
+        },
+        {
+          "name": "JuliaProject",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Folder with the Project.toml of the packages (optional). The same one in all the Julia blocks"
+        },
+        {
+          "name": "JuliaExecutable",
+          "type": "string",
+          "defaultValue": "julia",
+          "description": "Command of Julia. The same one in all the Julia blocks"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
+    "julia_blocks/JuliaFileBlockContinuous": {
+      "description": "Runs the functions of a Julia file, for a system with continuous states.",
+      "properties": [
+        {
+          "name": "FilePath",
+          "type": "file",
+          "defaultValue": "",
+          "description": "Julia file, absolute or relative to the .pslk file",
+          "filters": {
+            "Julia files": [
+              "jl"
+            ]
+          }
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "InitialState",
+          "type": "double[]",
+          "defaultValue": [
+            0.0,
+            0.0
+          ],
+          "description": "Initial value of each continuous state. It also sets the number of states"
+        },
+        {
+          "name": "DirectFeedthrough",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "If compute_outputs uses the inputs. Without it, the block can be in a loop, and compute_outputs must not use them"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of update!, or -1 to call it at each step of the solver"
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of the solver"
+        },
+        {
+          "name": "Parameters",
+          "type": "dict",
+          "defaultValue": "{}",
+          "description": "Dictionary with the values of p, for example {\"gain\": K}. Can use model parameters"
+        },
+        {
+          "name": "JuliaProject",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Folder with the Project.toml of the packages (optional). The same one in all the Julia blocks"
+        },
+        {
+          "name": "JuliaExecutable",
+          "type": "string",
+          "defaultValue": "julia",
+          "description": "Command of Julia. The same one in all the Julia blocks"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
       }
     },
     "ngspice_library/Ngspice": {
@@ -5182,6 +5777,143 @@
         }
       }
     },
+    "shared_library_plugin/CMakeBlockContinuous": {
+      "description": "Runs the functions of a CMake project, for a system with continuous states. The project is built when the model is compiled.",
+      "properties": [
+        {
+          "name": "ProjectDirectory",
+          "type": "directory",
+          "defaultValue": "",
+          "description": "Folder with the CMakeLists.txt"
+        },
+        {
+          "name": "TargetName",
+          "type": "string",
+          "defaultValue": "pysyslink_block",
+          "description": "Target with the shared library"
+        },
+        {
+          "name": "CMakeConfigureArguments",
+          "type": "string[]",
+          "defaultValue": [],
+          "description": "More arguments for CMake, like -DOPTION=ON"
+        },
+        {
+          "name": "ComputeFunctionName",
+          "type": "string",
+          "defaultValue": "computeBlock",
+          "description": "Exported function that calculates the outputs"
+        },
+        {
+          "name": "DerivativesFunctionName",
+          "type": "string",
+          "defaultValue": "computeDerivatives",
+          "description": "Exported function that calculates the derivatives of the states"
+        },
+        {
+          "name": "ZeroCrossingsFunctionName",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Exported function with the zero crossings of the block (optional)"
+        },
+        {
+          "name": "UpdateFunctionName",
+          "type": "string",
+          "defaultValue": "",
+          "description": "Exported function that changes the states suddenly, or the memory of the block (optional)"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "InitialState",
+          "type": "double[]",
+          "defaultValue": [
+            0.0
+          ],
+          "description": "Initial value of each continuous state. It also sets the number of states"
+        },
+        {
+          "name": "DirectFeedthrough",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "If the outputs use the inputs. Without it, the block can be in a loop, and the compute function must not use them"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of the update function, or -1 to call it at each step of the solver"
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of the solver"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
     "shared_library_plugin/CppBlockEmbedded": {
       "description": "Runs C++ code that is written in the block. The code is compiled with CMake when the model is compiled, so it is as fast as the blocks of the libraries.",
       "properties": [
@@ -5237,6 +5969,109 @@
           "type": "double",
           "defaultValue": -1,
           "description": "Discrete sample time, or -1 to inherit it"
+        }
+      ],
+      "inputs": {
+        "number": "length(InputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "InputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      },
+      "outputs": {
+        "number": "length(OutputPortTypes)",
+        "types": {
+          "by_configuration": {
+            "port_category": "FullySupportedSignalValue",
+            "inheritance_group": 0,
+            "configuration_value": "OutputPortTypes"
+          }
+        },
+        "labels": {
+          "generator": "[str(i + 1) for i in range(PortCount)] if PortCount != 1 else [\"\"]"
+        }
+      }
+    },
+    "shared_library_plugin/CppBlockEmbeddedContinuous": {
+      "description": "Runs C++ code that is written in the block, for a system with continuous states. The code calculates their derivatives, and the solver integrates them.",
+      "properties": [
+        {
+          "name": "Code",
+          "type": "code",
+          "defaultValue": "// Mass with a spring and a damper. The states are the position and the speed\nstd::vector<double> derivatives(\n    std::shared_ptr<PySysLinkBase::SampleTime> sampleTime,\n    double currentTime,\n    const std::vector<double>& states,\n    double force)\n{\n    return {states[1], force - 0.5 * states[1] - 2.0 * states[0]};\n}\n\nstd::tuple<double> computeOutputs(\n    std::shared_ptr<PySysLinkBase::SampleTime> sampleTime,\n    double currentTime,\n    bool isMinorStep,\n    const std::vector<double>& states,\n    double force)\n{\n    return {states[0]};\n}\n",
+          "description": "C++ code with the functions derivatives and computeOutputs. zeroCrossings and updateStates are optional",
+          "language": "cpp"
+        },
+        {
+          "name": "InputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each input port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "OutputPortTypes",
+          "type": "enum[]",
+          "defaultValue": [
+            "double"
+          ],
+          "description": "Type of each output port. They also set the number of ports",
+          "options": [
+            "int",
+            "double",
+            "bool",
+            "complex_double",
+            "string",
+            "matrix<int>",
+            "matrix<double>",
+            "matrix<bool>",
+            "matrix<complex_double>"
+          ]
+        },
+        {
+          "name": "InitialState",
+          "type": "double[]",
+          "defaultValue": [
+            0.0,
+            0.0
+          ],
+          "description": "Initial value of each continuous state. It also sets the number of states"
+        },
+        {
+          "name": "DirectFeedthrough",
+          "type": "bool",
+          "defaultValue": true,
+          "description": "If the outputs use the inputs. Without it, the block can be in a loop, and computeOutputs must not use them"
+        },
+        {
+          "name": "SampleTime",
+          "type": "double",
+          "defaultValue": -1,
+          "description": "Period of updateStates, or -1 to call it at each step of the solver"
+        },
+        {
+          "name": "ContinuousSampleTimeGroup",
+          "type": "int",
+          "defaultValue": 1,
+          "description": "Number of the solver"
         }
       ],
       "inputs": {

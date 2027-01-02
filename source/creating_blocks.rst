@@ -13,7 +13,7 @@ There are several ways to add a block. Use the first one of this table that is e
    * - Submodel
      - The block can be drawn with the blocks that exist
      - :ref:`submodels`
-   * - Python or C++ code in the model
+   * - Python, C++ or Julia code in the model
      - The code is only for some models
      - :doc:`external_code`
    * - Python block library

@@ -20,6 +20,10 @@ and any number of them can be combined in the same model.
       - Code that is executed in all the steps of the solver, or that already exists
       - :block:`CppBlockEmbedded`, :block:`CMakeBlock`
       - :doc:`example_embedded_code`
+    * - Julia
+      - Numerical algorithms, and systems that are easier to write as differential equations
+      - :block:`JuliaBlockEmbedded`, :block:`JuliaFileBlock`, :block:`JuliaBlockEmbeddedContinuous`, :block:`JuliaFileBlockContinuous`
+      - :doc:`example_inverted_pendulum`
     * - FMU
       - Models exported from other simulation tools
       - :block:`FMU <fmu_library/FMU>`
@@ -61,8 +65,10 @@ Each tool advances its own simulation, and exchanges its values with the model a
 
     * - Block
       - Sample time
-    * - Python and C++
+    * - Python, C++ and Julia
       - Discrete, or continuous if ``SampleTime`` is ``-1`` and the connected blocks are continuous
+    * - C++ and Julia with continuous states
+      - Continuous. Their derivatives are integrated by the solver of the simulation
     * - FMU of the type *ModelExchange*
       - Continuous. Its equations are solved by the solver of the simulation
     * - FMU of the type *CoSimulation*
@@ -79,10 +85,11 @@ short compared to the dynamics of the system. To check it, divide it by two and 
 
 .. warning::
     In continuous time, the solver calls the block several times in each step, and it can discard a step and repeat it with a shorter duration.
-    The code must depend only on its inputs and the time. If it keeps a state, use a discrete sample time.
+    The code must depend only on its inputs and the time. If it keeps a state, use a discrete sample time, or one of the blocks with continuous states.
 
 If the code changes suddenly with its inputs, for example with an ``if``, a continuous block can also define the function of its zero crossings, so
-that the solver makes a step at the change. It is described in :block:`PythonBlockEmbedded` and :block:`CppBlockEmbedded`.
+that the solver makes a step at the change. It is described in :block:`PythonBlockEmbedded`, :block:`CppBlockEmbedded` and
+:block:`JuliaBlockEmbedded`.
 
 Parameters
 ----------
@@ -91,6 +98,9 @@ The code can not use the variables of the initialization script directly. They a
 
 :Python:
     The property ``Parameters`` is a dictionary, such as ``{"kp": Kp}``, that is received by the class of the block.
+
+:Julia:
+    The property ``Parameters`` is a dictionary, such as ``{"kp": Kp}``, and the code uses ``p.kp``.
 
 :C++:
     Add an input to the block, and connect a :block:`Constant` with the variable.

@@ -27,8 +27,8 @@ PySysLink Features
    Group blocks in subsystems, or save them as submodels with their own parameters, 
    to use them in any number of models.
 * **Simulate external code together:** 
-   Python and C++ code, FMU files, SPICE circuits and VHDL designs can be blocks of 
-   the same model.
+   Python, C++ and Julia code, FMU files, SPICE circuits and VHDL designs can be 
+   blocks of the same model.
 * **Integrated with Python:** 
    Initialization scripts can define shared parameters and objects that are 
    available while the model is compiled.
@@ -78,6 +78,7 @@ Start with the :doc:`installation`, and then build your :doc:`first model <getti
    example_signal_filter
    example_riccati_equation
    example_embedded_code
+   example_inverted_pendulum
    example_rlc_circuit
    example_vhdl_filter
    example_bouncing_ball

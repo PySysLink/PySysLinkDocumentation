@@ -18,7 +18,7 @@ PySysLink is maintained by one person, so an answer can take some time. If you h
 |---|---|
 | Simulation engine and solvers | [PySysLinkBase](https://github.com/PySysLink/PySysLinkBase) |
 | Basic blocks, low level or composed | [BlockLibrariesBasicBlocksBasicCpp](https://github.com/PySysLink/BlockLibrariesBasicBlocksBasicCpp) |
-| Blocks in Python or C++, FMU, Ngspice, GHDL or communications | The `BlockTypeSupports...` repository of that type |
+| Blocks in Python, C++ or Julia, FMU, Ngspice, GHDL or communications | The `BlockTypeSupports...` repository of that type |
 | Compilation of the models, configuration, scopes and default block palette | [PySysLinkToolkit](https://github.com/PySysLink/PySysLinkToolkit) |
 | Block editor and VS Code extension | [PySysLinkEditor](https://github.com/PySysLink/PySysLinkEditor) |
 | Packages of the engine, and tests with complete models | [PySysLinkBaseBundle](https://github.com/PySysLink/PySysLinkBaseBundle) |

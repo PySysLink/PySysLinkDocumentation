@@ -68,7 +68,7 @@ that it executes:
    * - ``BlockTypeSupportsBasicPython``
      - Code of the :block:`PythonFileBlock` and :block:`PythonBlockEmbedded` blocks
    * - ``BlockTypeSupportsSharedLibrary``
-     - Shared libraries with a C interface, and the code of the :block:`CppBlockEmbedded` and :block:`CMakeBlock` blocks
+     - Shared libraries with a C interface, and the code of the :block:`CppBlockEmbedded`, :block:`CMakeBlock` and Julia blocks
    * - ``BlockTypeSupportsFMU``
      - FMU files
    * - ``BlockTypeSupportsNgspice``

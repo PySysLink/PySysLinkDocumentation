@@ -31,7 +31,6 @@ Plugins and Block Libraries
 * Communication support: support serial interface, mqtt, sockets, maybe ROS or EPICS. OPC UA is already available
 * FMU export
 * Open Modelica
-* Julia
 * Matlab/Octave/Scilab
 * Maybe side project of state machines visual programming
 
