@@ -4,8 +4,15 @@ PySysLink
 PySysLink is a block-based simulation framework for building and running
 dynamic system models.
 
-.. image:: _static/media/first_model/model.png
-    :alt: Model of a first order system in the PySysLink editor
+.. image:: _static/media/pendulum/diagram.png
+    :alt: Model of a damped pendulum in the PySysLink editor
+    :target: example_pendulum.html
+
+.. image:: _static/media/pendulum/phase_portrait.png
+    :alt: Speed of the pendulum against its angle
+    :target: example_pendulum.html
+    :width: 60%
+    :align: center
 
 PySysLink Features
 --------------------
@@ -65,6 +72,7 @@ Start with the :doc:`installation`, and then build your :doc:`first model <getti
 
    continuous_systems
    solvers_example
+   example_pendulum
    example_dc_motor
    example_water_tanks
    example_signal_filter
