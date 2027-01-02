@@ -18,7 +18,7 @@ and any number of them can be combined in the same model.
       - :doc:`example_embedded_code`
     * - C++
       - Code that is executed in all the steps of the solver, or that already exists
-      - :block:`CppBlockEmbedded`, :block:`CMakeBlock`
+      - :block:`CppBlockEmbedded`, :block:`CMakeBlock`, :block:`CppBlockEmbeddedContinuous`, :block:`CMakeBlockContinuous`
       - :doc:`example_embedded_code`
     * - Julia
       - Numerical algorithms, and systems that are easier to write as differential equations
